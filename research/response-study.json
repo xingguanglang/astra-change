@@ -1,0 +1,98 @@
+{
+  "platform": "Windows",
+  "session": "one synthetic Git session with three worktrees",
+  "declared_paths": 30,
+  "actual_writers": 2,
+  "actual_shared_files": 1,
+  "requested_characters": 256,
+  "prompt_included_answer": false,
+  "scoring": "Exact file path and both actual writer names as three fields in any order after stripping commas, backticks and whitespace.",
+  "caveat": "One controlled case. The first stable Codex run aggregated progress and final messages. A separate stable control supplied its final-only score.",
+  "order": [
+    "stable",
+    "candidate",
+    "codexcontrol"
+  ],
+  "trials": [
+    {
+      "name": "stable",
+      "release": "v0.4.0",
+      "artifact_sha256": "ee6bc9bd7c74af138092262723be373b130e85e28331502a9ad6bf7e8c7e6742",
+      "payload_sha256": "a7ea7b0ce4d1622975ac90b425a3fc0d47e5ea9150e236135183484054290eb4",
+      "results": [
+        {
+          "client": "codex",
+          "tool_calls": 1,
+          "chars": 256,
+          "payload_matched": true,
+          "full_response_match": false,
+          "final_answer_match": null
+        },
+        {
+          "client": "claude",
+          "tool_calls": 1,
+          "chars": 256,
+          "payload_matched": true,
+          "full_response_match": false,
+          "final_answer_match": false
+        },
+        {
+          "client": "antigravity",
+          "tool_calls": 1,
+          "chars": 256,
+          "payload_matched": true,
+          "full_response_match": false,
+          "final_answer_match": false
+        }
+      ]
+    },
+    {
+      "name": "candidate",
+      "release": "76d33a7",
+      "artifact_sha256": "294897405bbcadb8f2ad71ac0c26b1a4c7e5cc4bba0b7caeb2723661ceb218a8",
+      "payload_sha256": "94556cc7bdb721daeb9ab219b4a996a18839fd7f1c51062782e657f5ce2f4973",
+      "results": [
+        {
+          "client": "codex",
+          "tool_calls": 1,
+          "chars": 256,
+          "payload_matched": true,
+          "full_response_match": false,
+          "final_answer_match": true
+        },
+        {
+          "client": "claude",
+          "tool_calls": 1,
+          "chars": 256,
+          "payload_matched": true,
+          "full_response_match": true,
+          "final_answer_match": true
+        },
+        {
+          "client": "antigravity",
+          "tool_calls": 1,
+          "chars": 256,
+          "payload_matched": true,
+          "full_response_match": true,
+          "final_answer_match": true
+        }
+      ]
+    },
+    {
+      "name": "codexcontrol",
+      "release": "v0.4.0",
+      "artifact_sha256": "ee6bc9bd7c74af138092262723be373b130e85e28331502a9ad6bf7e8c7e6742",
+      "payload_sha256": "a7ea7b0ce4d1622975ac90b425a3fc0d47e5ea9150e236135183484054290eb4",
+      "results": [
+        {
+          "client": "codex",
+          "tool_calls": 1,
+          "chars": 256,
+          "payload_matched": true,
+          "full_response_match": false,
+          "final_answer_match": false
+        }
+      ]
+    }
+  ]
+}

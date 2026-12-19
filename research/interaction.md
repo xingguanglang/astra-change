@@ -63,6 +63,20 @@ We varied the active path and editor pair in the same status to produce 30 × 3 
 
 [Budget data](context-budget.json) · [Experiment](context_budget.py). Run `python -I research/context_budget.py` with the MCP extra installed in a clone of this branch. Token counts require tiktoken and a locally cached o200k_base vocabulary. Otherwise the count fields are null.
 
+## Did the clients identify the right editors?
+
+A separate disposable Git session had three workers declaring 30 files. Two actually edited one shared file with a randomized name. Each client started in a fresh empty directory and was asked to use a single 256-character `team_status` response to identify the exact path and both editors. The prompt omitted the answer. Scoring required all three fields and ignored order, whitespace, backticks and commas.
+
+| Final answer | v0.4.0 | Research build 76d33a7 |
+| --- | --- | --- |
+| Claude Code | Miss | Match |
+| Codex CLI | Miss on repeat | Match |
+| Antigravity CLI | Miss | Match |
+
+Both rounds used the same Git state and question, with the stable build first. The initial stable Codex measurement included progress messages, so we repeated that control after the research round to score its final message separately. All seven calls matched the requested budget, response length and expected response digest. The stable payload omitted the target path. This single visibility case cannot estimate long-term accuracy or rank the models. [Sanitized observations](response-study.json)
+
+The code revision [76d33a7](https://github.com/xingguanglang/astra-change/actions/runs/50488610144) passed 215 tests locally on Windows with zero skips.
+
 ## Run locally
 
 Use a clone of this research branch that contains the v0.4.0 Git objects. Review the code first. Tests run with your local permissions. Temporary directories do not provide a security sandbox.
