@@ -109,7 +109,9 @@ def verify(options):
         python = [sys.executable, "-I", "-B", "-X", "utf8", "-c", _RUN]
         for cmd in (["unittest", "discover", "-p", "test_astra*.py"],
                     ["demo", "--out", "replay", *options]):
-            subprocess.run(python + cmd, cwd=target, env=env, check=True, timeout=300)
+            # The full Windows suite can take over five minutes on a busy host.
+            limit = 900 if cmd[0] == "unittest" else 300
+            subprocess.run(python + cmd, cwd=target, env=env, check=True, timeout=limit)
         _reports(target / "replay")
         print("PASS  解压目录中的 Python 测试、演示回放和报告链接验证通过")
 

@@ -29,7 +29,7 @@ TESTS = (
     "test_astra_observed", "test_astra_pipeline", "test_astra_sarif", "test_astra_coverlet",
     "test_astra_memory", "test_astra_extensions", "test_astra_doctor", "test_astra_release",
     "test_astra_team", "test_astra_team_merge", "test_astra_team_mcp", "test_astra_team_demo",
-    "test_astra_team_plugin", "test_astra_team_zip", "test_astra_team_connect",
+    "test_astra_team_plugin", "test_astra_team_zip", "test_astra_team_connect", "test_astra_status_perf",
 )
 EXAMPLE = (
     "astra.toml", "run-tests.ps1", "Api/RewardController.cs",

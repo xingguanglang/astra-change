@@ -23,11 +23,19 @@ def _value(repo, *args):
     return git(repo, *args).decode("utf-8").rstrip("\r\n")
 
 
-def _workspace(repo):
+def _workspace(repo, *, expected_branch=None):
     repo = Path(repo).resolve(strict=True)
-    root = Path(_value(repo, "rev-parse", "--show-toplevel")).resolve(strict=True)
-    common = Path(_value(root, "rev-parse", "--path-format=absolute", "--git-common-dir")).resolve(strict=True)
-    return root, common
+    extra = ("--symbolic-full-name", "HEAD") if expected_branch else ()
+    raw = git(repo, "rev-parse", "--path-format=absolute", "--show-toplevel", "--git-common-dir", *extra)
+    # Git prints one unescaped value per line. Reject ambiguous paths rather
+    # than splitting a newline in a directory name into a different field.
+    rows = raw.decode().removesuffix("\n").split("\n")
+    if len(rows) != (3 if extra else 2) or b"\r" in raw:
+        raise ValueError("Unexpected Git workspace identity.")
+    root, common = map(Path, rows[:2])
+    if not root.is_absolute() or not common.is_absolute() or (extra and rows[2] != expected_branch):
+        raise ValueError("Invalid Git workspace or worker branch.")
+    return root.resolve(strict=True), common.resolve(strict=True)
 
 
 def _folder(common, name):
@@ -126,8 +134,7 @@ def _load(repo, session):
         path = Path(row["path"])
         if (not path.is_absolute() or not path.is_dir() or path.is_symlink() or path.is_junction()
                 or registered.get("refs/heads/" + branch) != path
-                or _workspace(path) != (path, common)
-                or _value(path, "symbolic-ref", "-q", "HEAD") != "refs/heads/" + branch):
+                or _workspace(path, expected_branch="refs/heads/" + branch) != (path, common)):
             raise ValueError(f"{agent} is missing or on a different branch. Check git worktree list.")
     return root, folder, state
 
@@ -165,14 +172,34 @@ def note(worktree: Path, session: str, message: str, files: list[str]):
     return data
 
 
+def _tips(root, state):
+    branches = {state["integration"], *(row["branch"] for row in state["workers"].values())}
+    refs = {"refs/heads/" + name: name for name in branches}
+    raw = git(root, "for-each-ref", "--format=%(refname)%00%(objectname)%00%(objecttype)%00%(symref)",
+              *sorted(refs))
+    tips = {}
+    for line in raw.splitlines():
+        fields = line.decode().split("\0")
+        if (len(fields) != 4 or fields[0] not in refs or fields[2:] != ["commit", ""]
+                or not re.fullmatch(r"[a-f0-9]{40}(?:[a-f0-9]{24})?", fields[1])):
+            raise ValueError("Team branches must refer directly to commits.")
+        tips[refs.pop(fields[0])] = fields[1]
+    if refs:
+        raise ValueError("Missing team branch.")
+    return tips
+
+
 def status(repo: Path, session: str):
     root, folder, state = _load(repo, session)
-    head = _value(root, "rev-parse", "--verify", "refs/heads/" + state["integration"])
+    tips = _tips(root, state)
+    head = tips[state["integration"]]
     touched = defaultdict(set)
     for agent, row in state["workers"].items():
-        tip = _value(root, "rev-parse", "--verify", "refs/heads/" + row["branch"])
-        behind, ahead = map(int, _value(root, "rev-list", "--left-right", "--count",
-                                         head + "..." + tip).split())
+        tip = tips[row["branch"]]
+        behind = ahead = 0
+        if tip != head:
+            behind, ahead = map(int, _value(root, "rev-list", "--left-right", "--count",
+                                             head + "..." + tip).split())
         dirty = _dirty(Path(row["path"]))
         changed = []
         if ahead:
