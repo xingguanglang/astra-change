@@ -7,10 +7,42 @@ import sys
 from tempfile import TemporaryDirectory
 
 
+def _checkout_options(repo, env):
+    """Honor Git's line-ending policy without enabling global hooks, filters or drivers."""
+    query = subprocess.run(
+        ["git", "-C", str(repo), "--no-pager", "config", "--null", "--get-regexp",
+         r"^core\.(autocrlf|eol)$"],
+        input=b"", stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env, timeout=15,
+    )
+    if query.returncode not in (0, 1):
+        raise ValueError("Unable to determine Git line-ending settings.")
+    allowed = {
+        b"core.autocrlf": {b"true", b"false", b"input", b"yes", b"no", b"on", b"off", b"1", b"0", b""},
+        b"core.eol": {b"native", b"crlf", b"lf"},
+    }
+    effective = {}
+    for row in query.stdout.split(b"\0"):
+        if row:
+            key, sep, value = row.partition(b"\n")
+            effective[key] = value.lower() if sep else b"true"
+    options = []
+    for key, value in effective.items():
+        if value not in allowed.get(key, ()):
+            raise ValueError("Invalid Git line-ending setting.")
+        options.extend(["-c", (key + b"=" + value).decode("ascii")])
+    return options
+
+
 def run_git(repo: Path, *args: str, stdin: bytes | None = None, ok=(0,),
             _objects=None, _timestamp=None) -> subprocess.CompletedProcess[bytes]:
     """Run local Git with explicit identity and no inherited Git overrides."""
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
+    options = []
+    if args[:2] == ("worktree", "add") or args[0] in {"status", "merge", "add", "commit"}:
+        try:
+            options = _checkout_options(repo, env)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise ValueError("Unable to check Git line-ending settings.") from exc
     env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_ATTR_NOSYSTEM="1",
                GIT_NO_LAZY_FETCH="1", GIT_ALLOW_PROTOCOL="", GIT_TERMINAL_PROMPT="0",
                GIT_NO_REPLACE_OBJECTS="1", GIT_OPTIONAL_LOCKS="0", LC_ALL="C")
@@ -25,7 +57,7 @@ def run_git(repo: Path, *args: str, stdin: bytes | None = None, ok=(0,),
     cmd = ["git", "-C", str(repo), "-c", f"core.hooksPath={sys.executable}",
            "-c", f"core.attributesFile={os.devnull}",
            "-c", "core.fsmonitor=false", "-c", "commit.gpgSign=false",
-           "-c", "gc.auto=0", "-c", "maintenance.auto=false", *args]
+           "-c", "gc.auto=0", "-c", "maintenance.auto=false", *options, *args]
     try:
         # An MCP server owns stdin. Do not give Git its client's protocol stream.
         result = subprocess.run(cmd, input=stdin if stdin is not None else b"", stdout=subprocess.PIPE,

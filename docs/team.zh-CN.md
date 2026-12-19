@@ -156,6 +156,8 @@ git diff HEAD..astra/shipping/integration -- DeliveryFees.cs
 | `dirty` | 在列出的工作树中检查尚未提交的内容，提交需要保留的改动后再试 |
 | `conflict` | 集成分支没有前移，先协调冲突再重试 |
 
+在 Windows 上，Astra 检出文件、检查改动和快进时会读取 Git 当前生效的 `core.autocrlf` 与 `core.eol`。仓库配置优先于用户默认值。若提交后仍看到 `dirty`，先在对应工作树查看 `git status --short` 和 `git ls-files --eol`，核对项目的 `.gitattributes`。Astra 不会改写你的 Git 配置。
+
 下一轮开始前，在**三个干净的工作树中各执行一次**下面的命令。它只让当前成员的本地分支快进，不会从远程拉取。
 
 ```sh

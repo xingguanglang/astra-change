@@ -2,6 +2,7 @@
 from contextlib import redirect_stdout
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -15,6 +16,38 @@ from tools.demo_team import fixture, FILE, head
 
 
 class SessionTests(unittest.TestCase):
+    def test_external_git_crlf_commits_are_clean_but_real_edits_block_sync(self):
+        with fixture() as (repo, work, _):
+            home = repo.parent / "isolated-home"
+            home.mkdir()
+            (home / ".gitconfig").write_text("[core]\n  autocrlf = true\n[commit]\n  gpgSign = true\n")
+            team.git(repo, "config", "--unset", "core.autocrlf")
+            with patch.dict(os.environ, HOME=str(home), XDG_CONFIG_HOME=str(home)):
+                team.start(repo, "lines", directory=work, agents=["a", "b"])
+                file = work / "a" / FILE
+                self.assertIn(b"\r\n", file.read_bytes())
+                file.write_bytes(file.read_bytes().replace(b"100;", b"101;"))
+                # Use a separate Git invocation as an editor would. The fixture
+                # disables global config, so give this client its CRLF setting.
+                subprocess.run(["git", "-C", str(file.parent), "-c", "core.autocrlf=true",
+                                "commit", "-qam", "edit in client"], check=True, input=b"")
+                os.utime(file, (1_700_000_000, 1_700_000_000))
+                self.assertEqual(team.sync(repo, "lines", publish=True)["status"], "merged")
+                team.pull(work / "b", "lines")
+                self.assertEqual((work / "b" / FILE).read_bytes(), file.read_bytes())
+                file.write_bytes(file.read_bytes() + b"// new edit\r\n")
+                self.assertEqual(team.sync(repo, "lines")["status"], "dirty")
+
+    def test_repository_line_endings_take_precedence_over_user_defaults(self):
+        with fixture() as (repo, work, _):
+            home = repo.parent / "isolated-home"
+            home.mkdir()
+            (home / ".gitconfig").write_text("[core]\n  autocrlf = true\n")
+            with patch.dict(os.environ, HOME=str(home), XDG_CONFIG_HOME=str(home)):
+                # The fixture explicitly sets core.autocrlf=false.
+                team.start(repo, "local", directory=work, agents=["a", "b"])
+                self.assertNotIn(b"\r", (work / "a" / FILE).read_bytes())
+
     def cli(self, *args, code=0):
         out = subprocess.run([sys.executable, "-B", "-m", "astra", "team", *args, "--json"],
                              capture_output=True)

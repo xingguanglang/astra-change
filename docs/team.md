@@ -156,6 +156,8 @@ git diff HEAD..astra/shipping/integration -- DeliveryFees.cs
 | `dirty` | Review and commit intended edits in the listed workers, then retry. |
 | `conflict` | Resolve competing edits before applying again. The integration ref has not advanced. |
 
+On Windows, Astra reads the effective `core.autocrlf` and `core.eol` settings for checkout, status and fast-forward operations. Repository overrides take precedence over user defaults. If a worker still appears dirty after a commit, inspect `git status --short` and `git ls-files --eol` inside that worktree. Check the project's `.gitattributes` before changing any settings. Astra does not rewrite your Git configuration.
+
 In **each clean worker**, run the following command before the next round. This is a local fast-forward. It does not fetch from a remote.
 
 ```sh

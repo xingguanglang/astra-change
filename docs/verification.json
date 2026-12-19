@@ -1,11 +1,11 @@
 {
   "version": "0.3.0",
-  "started_utc": "2026-12-19T11:16:12+00:00",
+  "started_utc": "2026-12-19T11:26:57+00:00",
   "platform": "Windows",
   "python": "3.12.4",
-  "duration_seconds": 84.947,
-  "tests_run": 177,
-  "passed": 177,
+  "duration_seconds": 85.112,
+  "tests_run": 179,
+  "passed": 179,
   "failures": 0,
   "errors": 0,
   "skipped": 0,
@@ -34,7 +34,7 @@
     "test_astra_release": 4,
     "test_astra_report": 5,
     "test_astra_sarif": 8,
-    "test_astra_team": 4,
+    "test_astra_team": 6,
     "test_astra_team_demo": 2,
     "test_astra_team_mcp": 6,
     "test_astra_team_merge": 5,
@@ -42,5 +42,5 @@
     "test_astra_team_zip": 3,
     "test_astra_timings": 8
   },
-  "source_digest": "2d19eb3631c5b566ac7d56aec7e9ee34aafe56e39d9c697975411644686c998b"
+  "source_digest": "15b9e3fda4d93a9624cb6429cf740b954b0217b011c888070cf041588a812276"
 }

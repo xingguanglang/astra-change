@@ -4,7 +4,7 @@
 
 ## Release checks
 
-**177 of 177 tests passed** on Windows with Python 3.12.4 in 84.947 seconds. There were no failures, errors or skips. The suite also runs the standalone team archive with site packages disabled and connects to a status-only MCP server over stdio.
+**179 of 179 tests passed** on Windows with Python 3.12.4 in 85.112 seconds. There were no failures, errors or skips. The suite also runs the standalone team archive with site packages disabled and connects to a status-only MCP server over stdio.
 
 The Windows release run covers the CLI, a live MCP stdio connection, Git operations in disposable repositories, the bundled Roslyn helper, evidence import and report generation. [The machine record](verification.json) gives the UTC start time, Python version, elapsed time, source fingerprint and exact pass counts. CI creates a fresh record per operating system. Optional compiler tests can be skipped when the toolchain is absent.
 
