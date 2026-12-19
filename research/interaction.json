@@ -1,0 +1,321 @@
+{
+  "platform": "Windows",
+  "source_release": "0.4.0",
+  "experiment": "controlled note compatibility trial",
+  "live_clients": {
+    "before": {
+      "process_overlap_seconds": 13.536,
+      "edits": [
+        {
+          "client": "codex",
+          "path": "astra/team_cli.py",
+          "before": "8dc63c6ff049f03bf64f5b56cdb812eea1f76aafdf466a35371248675874ec8c",
+          "after": "654a6728895f539cda3fd570e39cfce9b5620fc2ef715f37c805a4eb46bda114",
+          "started": "2026-12-19T12:22:22.838+00:00",
+          "first_write_observed": "2026-12-19T12:22:37.173+00:00",
+          "ended": "2026-12-19T12:22:40.639+00:00",
+          "mcp_status_before_write": true,
+          "local_commit": "09d9dafecbc1ceb88fddfbb4741c0e33a4821b62"
+        },
+        {
+          "client": "claude",
+          "path": "astra/team.py",
+          "before": "d1a298154d1a9af3e641b42fe838468cb2f3e7fd0423232546ed0a1f35691935",
+          "after": "10262382ed700f0bcffb86bb219e895ac9cb2dfe9c84890afa4a17bdf7791d7e",
+          "started": "2026-12-19T12:22:22.838+00:00",
+          "first_write_observed": "2026-12-19T12:22:32.154+00:00",
+          "ended": "2026-12-19T12:22:36.374+00:00",
+          "mcp_status_before_write": true,
+          "local_commit": "697470ae5f1c033851990b7037c38a22547667a6"
+        },
+        {
+          "client": "antigravity",
+          "path": "astra/team_mcp.py",
+          "before": "a344a5753242f661f9d1b14816d994c0e74b8d616ed6b25892d572d03f7ef306",
+          "after": "b4be438c4270979731bb295b4dacdd5c005be49168d5ebe2224e23add2511e14",
+          "started": "2026-12-19T12:22:22.838+00:00",
+          "first_write_observed": "2026-12-19T12:23:00.942+00:00",
+          "ended": "2026-12-19T12:23:11.188+00:00",
+          "mcp_status_before_write": true,
+          "local_commit": "949eb8697f6a330e40d6b35ac894f09ca94b8719"
+        }
+      ],
+      "overlaps": [],
+      "git_preview": "ready",
+      "result": {
+        "status": "possible_interaction",
+        "commit": "9c44ddff43fe235d583074de6878b8a637e9b8d9",
+        "previous": "0dc181e13c32e717c8af4d82db0238a259a2f91f",
+        "checks": [
+          {
+            "kind": "baseline",
+            "agents": [],
+            "commit": "0dc181e13c32e717c8af4d82db0238a259a2f91f",
+            "exit_code": 0,
+            "outcome": "passed",
+            "elapsed_ms": 5703
+          },
+          {
+            "kind": "worker",
+            "agents": [
+              "antigravity"
+            ],
+            "commit": "b0a497727f008aa645ff255a26cf9c6dd26afe47",
+            "exit_code": 0,
+            "outcome": "passed",
+            "elapsed_ms": 4109
+          },
+          {
+            "kind": "worker",
+            "agents": [
+              "claude"
+            ],
+            "commit": "b27ba70316e7f466984889abaaa456861721014c",
+            "exit_code": 0,
+            "outcome": "passed",
+            "elapsed_ms": 3391
+          },
+          {
+            "kind": "worker",
+            "agents": [
+              "codex"
+            ],
+            "commit": "6b359473b89d96ef4460074ad5ba877a75ebf30c",
+            "exit_code": 0,
+            "outcome": "passed",
+            "elapsed_ms": 3094
+          },
+          {
+            "kind": "candidate",
+            "agents": [
+              "antigravity",
+              "claude",
+              "codex"
+            ],
+            "commit": "9c44ddff43fe235d583074de6878b8a637e9b8d9",
+            "exit_code": 1,
+            "outcome": "failed",
+            "elapsed_ms": 1250
+          },
+          {
+            "kind": "pair",
+            "agents": [
+              "antigravity",
+              "claude"
+            ],
+            "commit": "e5aafe2e0f6f88e4503ab03f9dc8f8347d6fb54e",
+            "exit_code": 0,
+            "outcome": "passed",
+            "elapsed_ms": 3094
+          },
+          {
+            "kind": "pair",
+            "agents": [
+              "antigravity",
+              "codex"
+            ],
+            "commit": "6af72fce04ef68fb62f8fcc8fc4c929f59597350",
+            "exit_code": 0,
+            "outcome": "passed",
+            "elapsed_ms": 3250
+          },
+          {
+            "kind": "pair",
+            "agents": [
+              "claude",
+              "codex"
+            ],
+            "commit": "6da339518a40a9c478e8ef66d2f7008451cd43c9",
+            "exit_code": 1,
+            "outcome": "failed",
+            "elapsed_ms": 1344
+          }
+        ],
+        "pairs": "completed",
+        "failing_pairs": [
+          [
+            "claude",
+            "codex"
+          ]
+        ],
+        "verified_ref_unchanged": true,
+        "contract_sha256": "5f8819cef92ddf47d0ab9ecde09b214b76568e608210e5a547fd25fd8750fb35",
+        "program_sha256": "e4c0b7b083af67ad1a4642d2ed96341cf7edbbee75c8b888cc678b695892495e"
+      }
+    },
+    "after": {
+      "process_overlap_seconds": null,
+      "edits": [
+        {
+          "client": "codex",
+          "path": "astra/team_cli.py",
+          "before": "654a6728895f539cda3fd570e39cfce9b5620fc2ef715f37c805a4eb46bda114",
+          "after": "73de87cdf4a8f95f6ddacdf6222be8ada8eb7101926bad7697936922dd606268",
+          "started": "2026-12-19T12:24:17.415+00:00",
+          "first_write_observed": "2026-12-19T12:24:33.870+00:00",
+          "ended": "2026-12-19T12:24:36.884+00:00",
+          "mcp_status_before_write": true,
+          "local_commit": "231d16f8cbb4e44742e6347ddda4a6315bd1eb8a"
+        }
+      ],
+      "overlaps": [],
+      "git_preview": "ready",
+      "result": {
+        "status": "passed",
+        "commit": "a8724cd6bee98ab3d5226953f6229f6fc45d93e2",
+        "previous": "0dc181e13c32e717c8af4d82db0238a259a2f91f",
+        "checks": [
+          {
+            "kind": "baseline",
+            "agents": [],
+            "commit": "0dc181e13c32e717c8af4d82db0238a259a2f91f",
+            "exit_code": 0,
+            "outcome": "passed",
+            "elapsed_ms": 3265
+          },
+          {
+            "kind": "worker",
+            "agents": [
+              "antigravity"
+            ],
+            "commit": "b0a497727f008aa645ff255a26cf9c6dd26afe47",
+            "exit_code": 0,
+            "outcome": "passed",
+            "elapsed_ms": 3125
+          },
+          {
+            "kind": "worker",
+            "agents": [
+              "claude"
+            ],
+            "commit": "b27ba70316e7f466984889abaaa456861721014c",
+            "exit_code": 0,
+            "outcome": "passed",
+            "elapsed_ms": 3172
+          },
+          {
+            "kind": "worker",
+            "agents": [
+              "codex"
+            ],
+            "commit": "cb1b81484f6f4a1cabe7e40a96bf3049431413d2",
+            "exit_code": 0,
+            "outcome": "passed",
+            "elapsed_ms": 3110
+          },
+          {
+            "kind": "candidate",
+            "agents": [
+              "antigravity",
+              "claude",
+              "codex"
+            ],
+            "commit": "a8724cd6bee98ab3d5226953f6229f6fc45d93e2",
+            "exit_code": 0,
+            "outcome": "passed",
+            "elapsed_ms": 3093
+          }
+        ],
+        "pairs": "not_applicable",
+        "failing_pairs": [],
+        "verified_ref_unchanged": true,
+        "contract_sha256": "5f8819cef92ddf47d0ab9ecde09b214b76568e608210e5a547fd25fd8750fb35",
+        "program_sha256": "e4c0b7b083af67ad1a4642d2ed96341cf7edbbee75c8b888cc678b695892495e"
+      }
+    },
+    "final": {
+      "integration": "a8724cd6bee98ab3d5226953f6229f6fc45d93e2",
+      "original": "0dc181e13c32e717c8af4d82db0238a259a2f91f",
+      "unchanged": true,
+      "workers": {
+        "codex": "a8724cd6bee98ab3d5226953f6229f6fc45d93e2",
+        "claude": "a8724cd6bee98ab3d5226953f6229f6fc45d93e2",
+        "antigravity": "a8724cd6bee98ab3d5226953f6229f6fc45d93e2"
+      },
+      "all_clean": true
+    },
+    "repaired_snapshot_tests": {
+      "python": "3.12.4",
+      "tests_run": 193,
+      "passed": 193,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "source_digest": "a44fd79ae3a8ee198c7765b1b13305c7f53ede15ff4882c627f636530166d666"
+    }
+  },
+  "read_only_connectivity": {
+    "release": "0.4.0",
+    "markers_provided_in_prompt": false,
+    "results": [
+      {
+        "client": "claude",
+        "exit": 0,
+        "tool_event": true,
+        "markers_matched": 3,
+        "seconds": 10.885
+      },
+      {
+        "client": "codex",
+        "exit": 0,
+        "tool_event": true,
+        "markers_matched": 3,
+        "seconds": 12.261
+      },
+      {
+        "client": "antigravity",
+        "exit": 0,
+        "tool_event": true,
+        "markers_matched": 3,
+        "seconds": 24.153
+      }
+    ],
+    "notes_cleared": true
+  },
+  "scripted_controls": {
+    "removed_test": {
+      "snapshot_suite": {
+        "status": "passed",
+        "tests_per_check": [
+          5,
+          5,
+          4,
+          5,
+          4
+        ]
+      },
+      "strict": {
+        "status": "suite_changed",
+        "tests_per_check": [
+          5,
+          5,
+          4,
+          5,
+          4
+        ]
+      },
+      "fixed_external_suite": {
+        "status": "possible_interaction",
+        "tests_per_check": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      }
+    }
+  },
+  "research_branch_tests": {
+    "python": "3.12.4",
+    "tests_run": 212,
+    "passed": 212,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "source_digest": "943a83ca20b3c08b446773ca74c59b46aba3ea31896a553ed4f83d7a77d6c9b1"
+  }
+}

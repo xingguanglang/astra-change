@@ -1,0 +1,58 @@
+# Three agents edited three files. Why did the merge fail?
+
+[简体中文](interaction.zh-CN.md) · [Measurements](interaction.json) · [Status performance](status-measurements.json) · [Usage](../docs/team.md) · [Offline replay](replay_interaction.py)
+
+Claude Code, Codex CLI and Antigravity CLI each edited a different file in a disconnected copy of [Astra Change v0.4.0](https://github.com/xingguanglang/astra-change/tree/0dc181e13c32e717c8af4d82db0238a259a2f91f). There were no overlapping paths. Git reported a `ready` preview. An external regression test found that a 250-character note could no longer be saved.
+
+**This was a controlled compatibility experiment.** The coordinator supplied the assignments and repair decision, reviewed actual file changes, committed each proposal and managed preview, testing and integration. Each client read the session over read-only MCP before editing its own worktree. The three processes overlapped for 13.536 seconds. File changes were polled about every 150 milliseconds. These observations establish concurrency in one run and cannot rank model speed.
+
+| Client | Actual change | Tested individually against integration |
+| --- | --- | --- |
+| Claude Code | Reduced the note limit from 1,000 characters to 256 in `astra/team.py` | Passed |
+| Codex | Prefixed nonempty notes with seven characters, `[team] `, on save in `astra/team_cli.py` | Passed |
+| Antigravity | Reduced the filename display cap from 200 to 160 in `astra/team_mcp.py` | Passed |
+
+## One regression test across eight combinations
+
+The test creates a temporary Git session, saves a note through the CLI parser and real handler, reads it back and clears it. It checks that all 250 original characters remain and allows an additional label. The test driver was kept outside the repository. Its digest was unchanged across both rounds.
+
+| Version | Outcome |
+| --- | --- |
+| Previous integration | Passed |
+| Individual proposals | All three passed |
+| Claude + Antigravity and Codex + Antigravity | Both passed |
+| Claude + Codex | Failed. 250 + 7 = 257 exceeded the limit of 256. |
+| Full candidate | Failed for the same reason |
+
+`team verify` returned `possible_interaction`. Only the Claude + Codex pair reproduced the failure. The coordinator withheld candidate `9c44ddf` and asked Codex to display the prefix without persisting it. Codex revised its worktree. The baseline, all three individual proposals and the new candidate passed. The coordinator applied the reviewed commit by its full ID and fast-forwarded all workers to `a8724cd`. Repeating the sync returned `unchanged`. The original branch remained at `0dc181e`. The repaired snapshot passed all **193 original tests on Windows with zero skips**. Experiment commits are local to the disposable repository.
+
+This contract covers 250 characters and clearing the note. The experimental 256-character limit still rejects old notes containing 257–1,000 characters. The released product retains its original limit. A real migration would need tests for stored notes, exact boundaries and the intended compatibility range.
+
+## What if a worker removes the test?
+
+A separate **scripted control** combined two discounts that exceeded a shared cap. A third worker removed the test covering the cap. Three checks examined the exact same candidate.
+
+| Method | Observation |
+| --- | --- |
+| Snapshot-specific test commands, exit codes only | The test count fell from five to four. The result was `passed`. |
+| Compare the unittest IDs that started | The result was `suite_changed`, requiring review. |
+| Run all five baseline tests from outside the project | The combined discounts breached the cap. The result was `possible_interaction`. |
+
+Matching test names do not guarantee matching assertions. Environment differences and flaky tests can also affect results. Keep independent contract tests for critical interfaces. Verification runs on explicit request. Other Git operations can still bypass it.
+
+## Checks on the tool itself
+
+The research branch passed **212 tests with zero skips** on Windows with Python 3.12.4. This and the 193 tests on the repaired snapshot cover different revisions and should be reported separately. A separate read-only check on the stable app confirmed that each live client returned all three random markers via MCP. The prompts omitted their values. The coordinator cleared the notes afterward.
+
+We compared v0.4.0 with performance commit `8855317` on the same three clean worktrees. After one warmup each, 10 paired queries alternated execution order. The outputs matched for every pair. Git subprocesses fell from 25 to 12 per query. Median elapsed time fell from 1,760 ms to 945 ms. The local measurement covers only the Python `status()` call. It cannot predict end-to-end development time or model latency.
+
+## Run locally
+
+Use a clone of this research branch that contains the v0.4.0 Git objects. Review the code first. Tests run with your local permissions. Temporary directories do not provide a security sandbox.
+
+```sh
+python -I -S research/replay_interaction.py
+python -I -S tools/demo_team_verify.py
+```
+
+The first command reconstructs verified source files and edits. The second runs the scripted discounts example. Both work without model accounts. Build the research app with `python tools/package_team.py --out results/astra-team-research.pyz`. The stable v0.4.0 app includes coordination and previews. Verification and connection probes are additions on this branch.

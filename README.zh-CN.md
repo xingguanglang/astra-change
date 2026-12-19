@@ -3,6 +3,8 @@
 [![Astra 验证](https://github.com/xingguanglang/astra-change/actions/workflows/astra.yml/badge.svg)](https://github.com/xingguanglang/astra-change/actions/workflows/astra.yml)
 **v0.4.0** · Python 3.12+ · [MIT](LICENSE) · [English](README.md)
 
+> **研究分支** · [三个客户端各改一个文件，Git 无冲突，合在一起却失败](https://github.com/xingguanglang/astra-change/blob/research/verify-preview/research/interaction.zh-CN.md)。从本分支源码运行 `python -I -S tools/demo_team_verify.py`。新命令 `team verify` 和 `team probe` 尚未进入 v0.4.0 下载包。
+
 Astra 是本地运行的 C# 代码分析工具，提供命令行和只读 MCP 服务。改代码前，输入任务和字符预算，找出可复用的方法、调用关系、项目规则和相关测试。改完后，对照 Git 基线检查公开接口和旧测试的变化，安排首批回归测试。
 
 [使用指南](docs/guide.zh-CN.md) · [架构](docs/architecture.zh-CN.md) · [测试报告](docs/test-report.zh-CN.md) · [参与贡献](CONTRIBUTING.md)

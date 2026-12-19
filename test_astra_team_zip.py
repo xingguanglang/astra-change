@@ -34,7 +34,7 @@ class TeamZipTests(unittest.TestCase):
         self.assertEqual(first, self.app.read_bytes())
         members = {"LICENSE", "astra/__init__.py", "astra/team.py", "astra/team_cli.py",
                    "astra/team_merge.py", "astra/team_mcp.py", "astra/team_entry.py", "astra/storage.py",
-                   "astra/team_connect.py"}
+                   "astra/team_connect.py", "astra/team_verify.py", "astra/team_unittest.py"}
         with ZipFile(self.app) as archive:
             self.assertEqual(archive.namelist(), sorted(members | {"__main__.py"}))
             for name in members:

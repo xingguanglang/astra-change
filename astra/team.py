@@ -220,6 +220,11 @@ def sync(repo: Path, session: str, *, publish=False, expect: str | None = None, 
     if expect is not None and not publish:
         raise ValueError("--expect requires --apply.")
     state = status(repo, session)
+    return _sync_state(repo, state, publish=publish, expect=expect, require_changes=require_changes)
+
+
+def _sync_state(repo, state, *, publish=False, expect=None, require_changes=()):
+    """Use one status snapshot for delivery checks and the exact tips passed to Git."""
     rows = state["workers"]
     if not isinstance(require_changes, (list, tuple)) or not all(
             isinstance(agent, str) and agent in rows for agent in require_changes):
@@ -234,7 +239,7 @@ def sync(repo: Path, session: str, *, publish=False, expect: str | None = None, 
         return dict(status="incomplete", missing=missing, commit=None, conflicts=[],
                     previous=state["integration_head"])
     tips = {a: row["head"] for a, row in rows.items()}
-    return integrate(Path(repo).resolve(), session, state["base"], tips, publish=publish,
+    return integrate(Path(repo).resolve(), state["session"], state["base"], tips, publish=publish,
                      expect=expect, basis=state["integration_head"])
 
 

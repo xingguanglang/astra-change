@@ -224,3 +224,40 @@ To reproduce round 2, start after all three workers have pulled round 1. Give ea
 Stop watchers and clients. Inspect `git worktree list` in the original checkout and `git status --short --ignored` in every worker. Keep anything uncommitted, untracked or ignored that you need. Confirm each worker's commits reached integration using `git branch --merged astra/shipping/integration`.
 
 Leaving the worktrees in place is safe. If you retire them later, first back up local-only files, verify the exact paths and use Git's normal worktree management for clean directories. Retain the original branch, worker branches and integration branch. A session requires all its registered worktrees. Removing one ends that workflow and does not free the session name. Choose a new name and fresh directory for the next session.
+
+## Test the preview before applying it
+
+**Tests run with your local permissions, without a sandbox.** Review the command, code and tests in every branch and intermediate combination first. They can read environment variables, access the network and modify files outside the temporary directory.
+
+Replace `<full-preview-commit>` with the full ID from the reviewed preview. Put all verification options before `--run`. Everything after it is the trusted foreground command, invoked directly without a shell.
+
+```sh
+python -m astra team verify . shipping --expect <full-preview-commit> --pairs-on-failure --timeout 120 --json --run python -m unittest -q
+```
+
+Tests start only for a matching `ready` preview. Use `--require-changes` to require committed file changes from named workers. Astra runs the same command sequentially on fresh snapshots of the current integration, each worker with new commits merged separately into that integration, then the full candidate. Snapshots contain tracked regular files without `.git`. Symlinks and submodules are rejected.
+
+Optional `--pairs-on-failure` tests pairs only when 3–6 workers participate and only the full candidate fails. Each invocation succeeds only on exit code 0. Test discovery can differ across snapshots. Check which tests ran before interpreting a failure. Pair results cannot establish causation or coverage.
+
+Test output stays hidden unless `--show-output` sends it to stderr. Only `status=passed` gives `verify` exit code 0. Other outcomes return 1 or 2. Integration stays in place. After review, apply separately with `python -m astra team sync . shipping --apply --expect <full-preview-commit>`.
+
+### Check that the original tests actually ran
+
+The research branch adds `verify` and `probe` after v0.4.0. Run from this source tree or build a separate app with `python tools/package_team.py --out results/astra-team-research.pyz`.
+
+```sh
+python -m astra team verify . shipping --expect <full-preview-commit> --pairs-on-failure --json --unittest-pattern "test_*.py"
+```
+
+Strict mode uses the current interpreter to discover Python tests. It compares the IDs of unittest cases that actually started in each snapshot. It counts duplicates, ignores order and records only counts and a digest. Removing, renaming or adding cases triggers `suite_changed` for review. Zero tests, skips, expected failures, unexpected successes, errors and missing evidence also prevent a pass. The same test ID may hide changed assertions. For critical contracts, keep a separate trusted test driver outside the project.
+
+| Result | Interpretation |
+| --- | --- |
+| `possible_interaction` | Baseline and individual changes passed, candidate failed. Review the test and environment. |
+| `baseline_failed` or `worker_failed` | Check the baseline or the individual change against the current integration first. |
+| `suite_changed` or `inconclusive` | Test discovery or execution evidence needs review. |
+| `stale` | Refresh and verify again after branch or worktree changes. |
+
+`--run` provides `exit_code_only` evidence. Exit 1 counts as a failure. Other nonzero statuses or a timeout need review. Use an executable on PATH or an absolute interpreter path and a snapshot-relative script. Snapshots use raw Git bytes, capped at 64 MiB per file, without export or line-ending conversions. Timeouts control the foreground process only. Pair checks support up to six contributors. Even if all pairs pass, the full candidate must still pass.
+
+Run `python -I -S tools/demo_team_verify.py` from a trusted source tree to exercise two discounts that exceed a shared cap when combined, followed by the repair and application. This scripted example uses a disposable repository and makes no model calls.

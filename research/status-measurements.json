@@ -1,0 +1,247 @@
+{
+  "paired.json": {
+    "description": "Three synchronized worktrees of the live trial after recovery. One warmup per implementation. Ten alternating pairs on the same machine, timing status() only. No AI invocation.",
+    "versions": {
+      "v040": "d1a298154d1a9af3e641b42fe838468cb2f3e7fd0423232546ed0a1f35691935",
+      "prototype": "14d936e76067d3867696c8f76be492019ce44c864ef2ca6f71aed18ca4aaf5cb"
+    },
+    "summary": {
+      "v040": {
+        "median_ms": 1759.632,
+        "calls": [
+          25
+        ]
+      },
+      "prototype": {
+        "median_ms": 945.1545000000001,
+        "calls": [
+          12
+        ]
+      }
+    },
+    "pairs": [
+      {
+        "v040": {
+          "milliseconds": 1638.859,
+          "git_calls": 25
+        },
+        "prototype": {
+          "milliseconds": 918.157,
+          "git_calls": 12
+        }
+      },
+      {
+        "prototype": {
+          "milliseconds": 855.059,
+          "git_calls": 12
+        },
+        "v040": {
+          "milliseconds": 1655.503,
+          "git_calls": 25
+        }
+      },
+      {
+        "v040": {
+          "milliseconds": 2538.874,
+          "git_calls": 25
+        },
+        "prototype": {
+          "milliseconds": 1163.8,
+          "git_calls": 12
+        }
+      },
+      {
+        "prototype": {
+          "milliseconds": 972.152,
+          "git_calls": 12
+        },
+        "v040": {
+          "milliseconds": 1969.241,
+          "git_calls": 25
+        }
+      },
+      {
+        "v040": {
+          "milliseconds": 2354.421,
+          "git_calls": 25
+        },
+        "prototype": {
+          "milliseconds": 1222.926,
+          "git_calls": 12
+        }
+      },
+      {
+        "prototype": {
+          "milliseconds": 1031.111,
+          "git_calls": 12
+        },
+        "v040": {
+          "milliseconds": 2175.642,
+          "git_calls": 25
+        }
+      },
+      {
+        "v040": {
+          "milliseconds": 1863.761,
+          "git_calls": 25
+        },
+        "prototype": {
+          "milliseconds": 1049.122,
+          "git_calls": 12
+        }
+      },
+      {
+        "prototype": {
+          "milliseconds": 674.818,
+          "git_calls": 12
+        },
+        "v040": {
+          "milliseconds": 1433.586,
+          "git_calls": 25
+        }
+      },
+      {
+        "v040": {
+          "milliseconds": 1329.416,
+          "git_calls": 25
+        },
+        "prototype": {
+          "milliseconds": 627.038,
+          "git_calls": 12
+        }
+      },
+      {
+        "prototype": {
+          "milliseconds": 646.075,
+          "git_calls": 12
+        },
+        "v040": {
+          "milliseconds": 1351.023,
+          "git_calls": 25
+        }
+      }
+    ]
+  },
+  "scale-pair.json": {
+    "description": "Synthetic one-file repositories, different worker counts and branch states. One sample per scenario. Timing is diagnostic only.",
+    "rows": [
+      {
+        "workers": 2,
+        "phase": "clean",
+        "stable": {
+          "calls": 18,
+          "seconds": 0.899
+        },
+        "prototype": {
+          "calls": 9,
+          "seconds": 0.458
+        },
+        "equal": true
+      },
+      {
+        "workers": 2,
+        "phase": "unsaved_in_git",
+        "stable": {
+          "calls": 18,
+          "seconds": 0.886
+        },
+        "prototype": {
+          "calls": 9,
+          "seconds": 0.491
+        },
+        "equal": true
+      },
+      {
+        "workers": 2,
+        "phase": "committed_and_pending",
+        "stable": {
+          "calls": 19,
+          "seconds": 1.466
+        },
+        "prototype": {
+          "calls": 11,
+          "seconds": 0.652
+        },
+        "equal": true
+      },
+      {
+        "workers": 3,
+        "phase": "clean",
+        "stable": {
+          "calls": 25,
+          "seconds": 1.835
+        },
+        "prototype": {
+          "calls": 12,
+          "seconds": 1.233
+        },
+        "equal": true
+      },
+      {
+        "workers": 3,
+        "phase": "unsaved_in_git",
+        "stable": {
+          "calls": 25,
+          "seconds": 1.889
+        },
+        "prototype": {
+          "calls": 12,
+          "seconds": 0.935
+        },
+        "equal": true
+      },
+      {
+        "workers": 3,
+        "phase": "committed_and_pending",
+        "stable": {
+          "calls": 26,
+          "seconds": 1.915
+        },
+        "prototype": {
+          "calls": 14,
+          "seconds": 0.902
+        },
+        "equal": true
+      },
+      {
+        "workers": 10,
+        "phase": "clean",
+        "stable": {
+          "calls": 74,
+          "seconds": 5.401
+        },
+        "prototype": {
+          "calls": 33,
+          "seconds": 2.324
+        },
+        "equal": true
+      },
+      {
+        "workers": 10,
+        "phase": "unsaved_in_git",
+        "stable": {
+          "calls": 74,
+          "seconds": 4.867
+        },
+        "prototype": {
+          "calls": 33,
+          "seconds": 2.543
+        },
+        "equal": true
+      },
+      {
+        "workers": 10,
+        "phase": "committed_and_pending",
+        "stable": {
+          "calls": 75,
+          "seconds": 5.376
+        },
+        "prototype": {
+          "calls": 35,
+          "seconds": 2.316
+        },
+        "equal": true
+      }
+    ]
+  }
+}

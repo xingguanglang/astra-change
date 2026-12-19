@@ -1,4 +1,5 @@
 """Explicit local coordination commands. No background daemon or repository publishing."""
+import argparse
 import json
 from pathlib import Path
 import sys
@@ -25,6 +26,7 @@ def configure(team):
         ("probe", "Test the local read-only MCP connection / 自检本地只读 MCP 连接"),
         ("watch", "Watch for changes until interrupted / 持续查看重叠改动"),
         ("sync", "Preview committed changes, optionally update the local integration branch / 预览或应用"),
+        ("verify", "Test a reviewed preview in temporary directories / 分别测试单方改动及合并候选"),
         ("pull", "Fast-forward the clean calling worker / 快进当前工作树"),
     ):
         cmd = subcommands.add_parser(name, help=help_text)
@@ -47,6 +49,17 @@ def configure(team):
                                   help="With --apply, require the full commit ID of the reviewed preview")
     commands["sync"].add_argument("--require-changes", nargs="+", metavar="WORKER", default=(),
                                   help="Require a committed file change from each named worker")
+    check = commands["verify"]
+    check.add_argument("--expect", required=True, metavar="COMMIT", help="Full ID of the reviewed ready preview")
+    check.add_argument("--require-changes", nargs="+", metavar="WORKER", default=())
+    check.add_argument("--timeout", type=int, default=120, help="Seconds per foreground test command (1–3600)")
+    check.add_argument("--show-output", action="store_true", help="Forward trusted test output to stderr")
+    check.add_argument("--pairs-on-failure", action="store_true", help="Also check pairs for 3–6 contributors")
+    runner = check.add_mutually_exclusive_group(required=True)
+    runner.add_argument("--run", nargs=argparse.REMAINDER,
+                        help="Last option. Trusted foreground test command, exit codes only. No sandbox.")
+    runner.add_argument("--unittest-pattern", metavar="PATTERN",
+                        help="Discover trusted Python tests and compare executed test IDs. No sandbox.")
     return subcommands
 
 
@@ -98,6 +111,13 @@ def run_team(args):
             return 0
     elif args.operation == "pull":
         result = team.pull(repo, session)
+    elif args.operation == "verify":
+        from .team_verify import verify
+        result = verify(repo, session, args.expect, args.run, timeout=args.timeout,
+                        require_changes=args.require_changes, pairs=args.pairs_on_failure,
+                        show_output=args.show_output, unittest_pattern=args.unittest_pattern)
+        _display(result, args.json)
+        return int(result["status"] != "passed")
     elif args.operation == "sync":
         result = team.sync(repo, session, publish=args.apply, expect=getattr(args, "expect", None),
                            require_changes=getattr(args, "require_changes", ()))

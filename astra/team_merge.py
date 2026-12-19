@@ -7,6 +7,10 @@ import sys
 from tempfile import TemporaryDirectory
 
 
+class PreviewMoved(ValueError):
+    """At least one source ref no longer identifies the inspected candidate."""
+
+
 def _checkout_options(repo, env):
     """Honor Git's line-ending policy without enabling global hooks, filters or drivers."""
     query = subprocess.run(
@@ -85,7 +89,7 @@ def _previous(repo, branch, workers):
             raise ValueError("协作分支必须直接指向提交。")
         current[fields[0]] = fields[1]
     if branch not in current or any(current.get(ref) != sha for ref, sha in workers.items()):
-        raise ValueError("协作分支不存在或已移动，请刷新后重试。")
+        raise PreviewMoved("协作分支不存在或已移动，请刷新后重试。")
     return current[branch]
 
 
@@ -156,7 +160,7 @@ def integrate(repo: Path, session: str, base: str, tips: dict[str, str], *,
     workers = {prefix + agent: sha for agent, sha in tips.items()}
     previous = _previous(repo, branch, workers)
     if basis is not None and basis != previous:
-        raise ValueError("Integration moved during the status check. Refresh and preview again.")
+        raise PreviewMoved("Integration moved during the status check. Refresh and preview again.")
     result = dict(status="unchanged", previous=previous, commit=previous,
                   conflicts=[], conflict_markers=[], agent=None)
 

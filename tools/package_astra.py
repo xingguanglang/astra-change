@@ -19,7 +19,7 @@ MODULES = (
     "__init__", "__main__", "cli", "compiler", "conventions", "csharp", "demo_page",
     "graph", "index", "mcp_server", "pair", "pair_page", "planner", "policy",
     "prioritize", "report", "timings", "observed", "sarif", "coverlet", "doctor",
-    "team", "team_merge", "team_cli", "team_connect", "team_entry", "team_mcp", "storage",
+    "team", "team_merge", "team_cli", "team_connect", "team_entry", "team_mcp", "team_verify", "team_unittest", "storage",
 )
 TESTS = (
     "test_astra", "test_astra_compiler", "test_astra_conventions", "test_astra_csharp", "test_astra_demo_page",
@@ -30,6 +30,7 @@ TESTS = (
     "test_astra_memory", "test_astra_extensions", "test_astra_doctor", "test_astra_release",
     "test_astra_team", "test_astra_team_merge", "test_astra_team_mcp", "test_astra_team_demo",
     "test_astra_team_plugin", "test_astra_team_zip", "test_astra_team_connect", "test_astra_status_perf",
+    "test_astra_team_verify",
 )
 EXAMPLE = (
     "astra.toml", "run-tests.ps1", "Api/RewardController.cs",
@@ -45,6 +46,7 @@ FILES = (
     "docs/guide.md", "docs/guide.zh-CN.md", "docs/architecture.md", "docs/architecture.zh-CN.md",
     "docs/test-report.md", "docs/test-report.zh-CN.md", "docs/verification.json",
     "tools/run_checks.py", "tools/package_team.py",
+    "tools/fixtures/team_semantic/fixture.py", "tools/demo_team_verify.py",
     "docs/team.md", "docs/team.zh-CN.md", "docs/team-demo.json", "tools/demo_team.py",
     "docs/live-trial.md", "docs/live-trial.zh-CN.md", "docs/live-trial.json",
     "tools/replay_clients.py", "test_astra_live_replay.py", "docs/fixtures/team_cli_v030.txt",

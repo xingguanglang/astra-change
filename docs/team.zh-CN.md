@@ -228,3 +228,40 @@ python -m astra team pull . shipping
 停止监听并关闭客户端。在原仓库检查 `git worktree list`，在每个成员工作树检查 `git status --short --ignored`。妥善保存仍需要的未提交、未跟踪或被忽略的文件。用 `git branch --merged astra/shipping/integration` 确认各成员分支的提交已被集成。
 
 可以保留全部工作树，以后继续使用。若决定退役，先备份只存在于本机的内容，逐个核对完整路径，再通过 Git 的工作树管理功能清理已确认干净的目录。保留原分支、成员分支和集成分支。会话需要所有已登记的工作树，移除任何一个后就无法沿用这套流程，原会话名也不会自动释放。下一次请使用新的会话名和空目录。
+
+## 应用前验证预览
+
+**测试以你的本机权限运行，没有沙箱。** 请先审查命令、各分支及中间组合中的代码和测试，确认可信后再运行。测试可以读取环境变量、访问网络，也能修改临时目录以外的文件。
+
+把 `<full-preview-commit>` 替换成已审查预览的完整提交编号。所有验证选项都要放在 `--run` 之前。其后的内容是你明确指定的可信前台命令，Astra 直接启动它，不经过 shell。
+
+```sh
+python -m astra team verify . shipping --expect <full-preview-commit> --pairs-on-failure --timeout 120 --json --run python -m unittest -q
+```
+
+只有预览状态为 `ready` 且提交编号匹配时才运行测试。可用 `--require-changes` 要求指定成员提交实际文件改动。Astra 先测试当前集成版本，再把有新增提交的成员分别单独合入同一集成版本进行测试，最后测试全体候选。每次都在新的临时快照中依次运行同一命令。快照只包含已跟踪的普通文件，没有 `.git`，遇到符号链接或子模块会拒绝验证。
+
+`--pairs-on-failure` 为可选项。仅当有 3 至 6 名成员参与且只有全体候选失败时，才追加两两组合测试。每次命令只有退出码为 0 才算成功。各快照发现的测试集可能不同，请先核对实际运行的测试。两两结果不能证明因果关系或测试覆盖率。
+
+默认隐藏测试输出，加 `--show-output` 可将其转发到标准错误流。仅 `status=passed` 时 `verify` 返回 0，其他情况返回 1 或 2。验证不会移动集成分支。复核后另行执行 `python -m astra team sync . shipping --apply --expect <full-preview-commit>` 应用结果。
+
+### 确认老测试确实跑了
+
+本节及 `probe` 属于研究分支。请从本分支源码运行，或用 `python tools/package_team.py --out results/astra-team-research.pyz` 构建。v0.4.0 发布包没有这两个命令。
+
+```sh
+python -m astra team verify . shipping --expect <full-preview-commit> --pairs-on-failure --json --unittest-pattern "test_*.py"
+```
+
+严格模式使用当前 Python 解释器重新发现测试。它比较每份快照实际启动的 unittest 用例 ID，保留重复项并忽略运行顺序。报告只包含数量和摘要。删改用例名或加入新用例都会触发 `suite_changed`，留给维护者复核。无用例、跳过、预期失败、意外成功、运行错误或证据缺失也不放行。用例名不变时，断言内容仍可能被修改。重要的兼容性检查宜在仓库之外单独保存，使用固定测试入口。
+
+| 结果 | 如何解释 |
+| --- | --- |
+| `possible_interaction` | 基线与单方通过，合并候选失败，需复查失败用例和运行环境 |
+| `baseline_failed` 或 `worker_failed` | 先复查基线或单方。落后的成员会先与本轮集成点试合并 |
+| `suite_changed` 或 `inconclusive` | 测试集或执行证据不足以作出通过结论 |
+| `stale` | 工作区或提交已经变化，重新预览并验证 |
+
+`--run` 只根据进程结果判定，报告标为 `exit_code_only`。返回 1 视为失败，其他非零状态或超时需复查。请使用 PATH 中的命令或解释器绝对路径，脚本路径相对于各快照。快照读取原始 Git 内容，单个文件不超过 64 MiB，不应用换行转换或导出规则。超时只管理前台进程。两两检查最多覆盖 6 位成员。即使全部两两检查通过，完整候选失败仍然阻止验证通过。
+
+可在受信任的源码副本运行 `python -I -S tools/demo_team_verify.py`。它在临时仓库中演示两项折扣单独有效、叠加后超过上限，再修复并应用。过程使用脚本，不调用模型。

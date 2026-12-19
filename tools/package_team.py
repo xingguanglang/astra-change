@@ -28,6 +28,8 @@ FILES = (
     "astra/team_entry.py",
     "astra/team_mcp.py",
     "astra/team_merge.py",
+    "astra/team_verify.py",
+    "astra/team_unittest.py",
 )
 ENTRY = b"from astra.team_entry import main\n\nraise SystemExit(main())\n"
 

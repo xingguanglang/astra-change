@@ -3,6 +3,8 @@
 [![Astra verification](https://github.com/xingguanglang/astra-change/actions/workflows/astra.yml/badge.svg)](https://github.com/xingguanglang/astra-change/actions/workflows/astra.yml)
 **v0.4.0** · Python 3.12+ · [MIT](LICENSE) · [简体中文](README.zh-CN.md)
 
+> **Research branch** · [Three clients, three files, a clean Git merge and a broken contract](https://github.com/xingguanglang/astra-change/blob/research/verify-preview/research/interaction.md). Run `python -I -S tools/demo_team_verify.py` from this checkout. The new `team verify` and `team probe` commands are not included in the v0.4.0 downloads.
+
 Astra is a local CLI and read-only MCP server for reviewing C# changes. Give it a task and a character budget to find relevant methods, callers, project rules and tests. After editing, compare the working tree with a Git commit to see which contracts changed and which tests to run first.
 
 [User guide](docs/guide.md) · [Architecture](docs/architecture.md) · [Test report](docs/test-report.md) · [Contributing](CONTRIBUTING.md)
