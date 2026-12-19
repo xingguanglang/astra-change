@@ -1,0 +1,76 @@
+{
+  "model_calls": 0,
+  "token_encoding": "o200k_base",
+  "baseline": "0dc181e13c32e717c8af4d82db0238a259a2f91f",
+  "description": "One Git fixture and 90 projections from the same status. Response text only.",
+  "before": {
+    "real_worktrees": {
+      "first_path_chars": 1820,
+      "first_attribution_chars": 3641,
+      "stable_attribution_chars_through_4000": 3658,
+      "stable_response_tokens": 1731,
+      "default_response_tokens": 1874
+    },
+    "projections": [
+      {
+        "budget": 256,
+        "paths_visible": 9,
+        "writers_identified": 0,
+        "projections": 90
+      },
+      {
+        "budget": 512,
+        "paths_visible": 21,
+        "writers_identified": 0,
+        "projections": 90
+      },
+      {
+        "budget": 1024,
+        "paths_visible": 48,
+        "writers_identified": 0,
+        "projections": 90
+      },
+      {
+        "budget": 4000,
+        "paths_visible": 90,
+        "writers_identified": 30,
+        "projections": 90
+      }
+    ]
+  },
+  "after": {
+    "real_worktrees": {
+      "first_path_chars": 256,
+      "first_attribution_chars": 256,
+      "stable_attribution_chars_through_4000": 256,
+      "stable_response_tokens": 137,
+      "default_response_tokens": 1870
+    },
+    "projections": [
+      {
+        "budget": 256,
+        "paths_visible": 90,
+        "writers_identified": 90,
+        "projections": 90
+      },
+      {
+        "budget": 512,
+        "paths_visible": 90,
+        "writers_identified": 90,
+        "projections": 90
+      },
+      {
+        "budget": 1024,
+        "paths_visible": 90,
+        "writers_identified": 90,
+        "projections": 90
+      },
+      {
+        "budget": 4000,
+        "paths_visible": 90,
+        "writers_identified": 90,
+        "projections": 90
+      }
+    ]
+  }
+}

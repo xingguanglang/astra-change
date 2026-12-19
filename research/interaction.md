@@ -42,9 +42,26 @@ Matching test names do not guarantee matching assertions. Environment difference
 
 ## Checks on the tool itself
 
-The research branch passed **212 tests with zero skips** on Windows with Python 3.12.4. This and the 193 tests on the repaired snapshot cover different revisions and should be reported separately. A separate read-only check on the stable app confirmed that each live client returned all three random markers via MCP. The prompts omitted their values. The coordinator cleared the notes afterward.
+Research commit [282ae9a](https://github.com/xingguanglang/astra-change/actions/runs/50487863194) passed **212 tests with zero skips** on Windows with Python 3.12.4 locally. This and the 193 tests on the repaired snapshot cover different revisions and should be reported separately. A separate read-only check on the stable app confirmed that each live client returned all three random markers via MCP. The prompts omitted their values. The coordinator cleared the notes afterward.
 
 We compared v0.4.0 with performance commit `8855317` on the same three clean worktrees. After one warmup each, 10 paired queries alternated execution order. The outputs matched for every pair. Git subprocesses fell from 25 to 12 per query. Median elapsed time fell from 1,760 ms to 945 ms. The local measurement covers only the Python `status()` call. It cannot predict end-to-end development time or model latency.
+
+## Finding the editors in a shorter response
+
+Three Git worktrees declared the same 30 files. Only two workers edited the last path in lexical order. The original view listed overlapping paths before individual changes. The research version brings paths with multiple editors to the front and separates actual editors from workers who only announced an edit. Clients must request a smaller `budget` to get a short response.
+
+| Same Git status | v0.4.0 | Research version |
+| --- | ---: | ---: |
+| Smallest character budget showing the path | 1820 | 256 |
+| Smallest budget identifying both writers at every setting through 4000 | 3658 | 256 |
+| Response tokens at that budget, o200k_base | 1731 | 137 |
+| Response tokens at the default 4000-character budget | 1874 | 1870 |
+
+The old view first identified both writers at 3641 characters but some larger budgets clipped the last line. The research version also fixes a missing truncation warning when the budget fits a line exactly.
+
+We varied the active path and editor pair in the same status to produce 30 × 3 projections with one actively shared path each. At 256 characters, 0/90 projections identified both writers directly before the change and 90/90 did afterward. No model was called. This does not measure comprehension or cover many active paths or very long names. Token counts cover response text only, excluding tool schemas, conversation history and model output.
+
+[Budget data](context-budget.json) · [Experiment](context_budget.py). Run `python -I research/context_budget.py` with the MCP extra installed in a clone of this branch. Token counts require tiktoken and a locally cached o200k_base vocabulary. Otherwise the count fields are null.
 
 ## Run locally
 

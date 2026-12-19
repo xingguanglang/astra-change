@@ -96,12 +96,54 @@ class TeamMCPTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("同文件重叠 4 项 · 多人已改 2 项", result)
         lines = [line for line in result.splitlines() if line.startswith("重叠 ")]
         self.assertEqual(lines, [
-            '重叠 "shared.cs" · alpha + beta + gamma · 2 人已改，1 人仅预告',
-            '重叠 "only-one.cs" · alpha + beta + gamma · 1 人已改，2 人仅预告',
-            '重叠 "planned.cs" · alpha + beta + gamma · 3 人仅预告',
-            '重叠 "committed.cs" · alpha + beta + gamma · 2 人已改，1 人仅预告',
+            '重叠 "shared.cs" · 2 人已改 alpha + beta · 1 人仅预告 gamma',
+            '重叠 "committed.cs" · 2 人已改 alpha + beta · 1 人仅预告 gamma',
+            '重叠 "only-one.cs" · 1 人已改 alpha · 2 人仅预告 beta + gamma',
+            '重叠 "planned.cs" · 3 人仅预告 alpha + beta + gamma',
         ])
         self.assertNotIn("冲突", result)
+
+    async def test_many_plans_cannot_hide_the_real_edit_at_minimum_budget(self):
+        names = list(self.data["workers"])
+        real = "zzz/PriceRule.py"
+        paths = [f"a/plan{i:02d}.py" for i in range(30)] + [real]
+        self.data["overlaps"] = [dict(path=p, agents=names) for p in paths]
+        for worker in self.data["workers"].values():
+            worker.update(files=paths, dirty=[], changed=[])
+        self.data["workers"]["alpha"].update(dirty=[real], changed=[real])
+        self.data["workers"]["gamma"].update(changed=[real])
+        text = await self.call(budget=256)
+        self.assertLessEqual(len(text), 256)
+        self.assertIn('重叠 "zzz/PriceRule.py" · 2 人已改 alpha + gamma · 1 人仅预告 beta', text)
+        self.assertIn("多人已改 1 项", text)
+        self.assertEqual(self.data["overlaps"][0]["path"], paths[0])
+        self.assertEqual(self.data["overlaps"][-1]["path"], real)
+
+    async def test_shortened_paths_retain_distinguishing_filenames(self):
+        prefix = "long-segment/" * 10
+        paths = [prefix + name for name in ("invoice.py", "refund.py")]
+        self.data["overlaps"] = [dict(path=p, agents=["alpha", "beta"]) for p in paths]
+        for name in ("alpha", "beta"):
+            self.data["workers"][name].update(dirty=paths)
+        text = await self.call(budget=512)
+        self.assertLessEqual(len(text), 512)
+        self.assertIn("invoice.py", text)
+        self.assertIn("refund.py", text)
+        self.assertNotIn(prefix, text)
+
+    async def test_truncation_marker_survives_an_exact_line_boundary(self):
+        self.data["workers"]["alpha"]["note"] = "x" * 300
+        for budget in range(256, 350):
+            with self.subTest(budget=budget):
+                text = await self.call(budget=budget)
+                self.assertLessEqual(len(text), budget)
+                self.assertTrue(text.endswith("（达到字符上限，内容未显示完）"))
+        self.data = fixture()
+        self.status.return_value = self.data
+        self.data["workers"]["alpha"]["note"] = "x" * 30
+        complete = await self.call()
+        self.assertGreater(len(complete), 256)
+        self.assertEqual(await self.call(budget=len(complete)), complete)
 
     async def test_note_only_becomes_real_overlap_without_a_new_session(self):
         workers = self.data["workers"]
@@ -189,7 +231,7 @@ class TeamStdioTests(unittest.IsolatedAsyncioTestCase):
                 response = await session.call_tool("team_status", {})
                 self.assertFalse(response.isError, response.content)
                 text = response.content[0].text
-                for token in ("Fees.cs", "antigravity + claude + codex", "Review the fee calculation",
+                for token in ("Fees.cs", "2 人已改 antigravity + claude", "1 人仅预告 codex", "Review the fee calculation",
                               "claude 1 个提交", "antigravity 1 个提交"):
                     self.assertIn(token, text)
                 self.assertNotIn("codex 1 个提交", text)

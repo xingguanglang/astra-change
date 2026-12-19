@@ -132,6 +132,8 @@ The generated command runs the **same Python interpreter** with `-I` and the arc
 
 Ask the client to call `team_status` and inspect the tool result. This server exposes only that read-only tool. It distinguishes workers with committed or pending edits from workers who only named the file in a note. A worker with both kinds of edits counts once per path. Call again for fresh status. Review filenames and shared notes before sharing them with a hosted model.
 
+In the research version, try `team_status` with `{"budget":256}` for an initial check. Paths with multiple editors come first, followed by paths with one editor and then plans. The result lists actual editors separately from workers who only announced an edit. Long paths preserve both ends. A clipped result can still omit details, especially with many active files or long worker names. Increase the character budget up to 16000 or review the full local CLI output before integrating. The default remains 4000 characters.
+
 ### Check the read-only service locally
 
 In the assigned worktree, run the command for your client. Replace `codex` with `claude` or `antigravity` as needed. The probe needs the MCP dependency, so omit `-S`. For the installed package use `python -I -m astra.team_entry` instead of the archive.
