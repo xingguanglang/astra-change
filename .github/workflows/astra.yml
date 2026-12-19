@@ -16,7 +16,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        # The compiler helper targets Visual Studio 2022 and Roslyn 4.14.
+        os: [ubuntu-latest, windows-2022]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     env:
@@ -34,6 +35,14 @@ jobs:
         run: python -I -m astra doctor --lang en
       - name: Run analysis and Git replay tests
         run: python tools/run_checks.py
+      - name: Require full compiler and integration coverage on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $result = Get-Content -Raw -LiteralPath results/verification.json | ConvertFrom-Json
+          if ($result.skipped -ne 0 -or $result.passed -ne $result.tests_run) {
+            throw "Windows must run the entire suite. Check Roslyn 4.14 and optional dependencies."
+          }
       - name: Exercise independent concurrent writers
         run: python tools/demo_team.py
       - name: Check reward extension policies
