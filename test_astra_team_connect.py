@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import subprocess
 from tempfile import TemporaryDirectory
 import tomllib
 from types import SimpleNamespace
@@ -11,11 +12,58 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 from astra import team
-from astra.team_connect import connect
+from astra.team_connect import connect, probe
 from astra.team_merge import git
 
 
 class ConnectTests(unittest.TestCase):
+    def test_settings_checks_do_not_execute_local_entries(self):
+        worker = self.work / "alpha"
+        for client in ("codex", "claude", "antigravity"):
+            info = connect(worker, "sprint", client)
+            location = worker / info["location"]
+            location.parent.mkdir(exist_ok=True)
+            source = info["config"]
+            text = source if isinstance(source, str) else json.dumps(source)
+            with self.subTest(client=client), patch("astra.team_connect._roundtrip", return_value="ready") as run:
+                self.assertFalse(location.exists())
+                try:
+                    self.assertEqual(probe(worker, "sprint", client, saved=True)["status"], "missing_config")
+                    for content, status in [
+                            ("{bad file", "invalid_config"),
+                            ("X"*1_048_577, "invalid_config"),
+                            (text.replace("serve", "other") if client != "codex" else text.replace('"serve"', '"other"'),
+                             "different_config")]:
+                        location.write_text(content, encoding="utf8")
+                        report = probe(worker, "sprint", client, saved=True)
+                        self.assertEqual(report["status"], status)
+                        self.assertFalse(report["ok"])
+                        self.assertNotIn(self.root.name, json.dumps(report))
+                        run.assert_not_called()
+                    location.write_text(text, encoding="utf-8-sig")
+                    report = probe(worker, "sprint", client, saved=True)
+                    self.assertTrue(report["ok"])
+                    self.assertFalse(report["vendor_started"])
+                    run.assert_awaited_once()
+                finally:
+                    location.unlink(missing_ok=True)
+
+    def test_no_saved_client_file_needed_for_direct_check(self):
+        with patch("astra.team_connect._roundtrip", side_effect=RuntimeError(str(self.repo))):
+            response = probe(self.work / "alpha", "sprint", "codex")
+            self.assertEqual(response["status"], "server_failed")
+            self.assertNotIn(self.root.name, json.dumps(response))
+            self.assertFalse(response["checked_saved"])
+
+    def test_standalone_zipapp_without_mcp_has_a_fixed_diagnostic(self):
+        from tools.package_team import build
+        path = self.root / "status-check.pyz"
+        build(path)
+        cmd = [sys.executable, "-I", "-S", str(path), "probe", str(self.work / "alpha"), "sprint", "claude", "--json"]
+        p = subprocess.run(cmd, capture_output=True, timeout=60)
+        self.assertEqual(p.returncode, 1)
+        self.assertEqual(json.loads(p.stdout)["status"], "mcp_missing")
+
     @classmethod
     def setUpClass(cls):
         tmp = TemporaryDirectory(prefix="astra-connect-")

@@ -132,6 +132,19 @@ The generated command runs the **same Python interpreter** with `-I` and the arc
 
 Ask the client to call `team_status` and inspect the tool result. This server exposes only that read-only tool. It distinguishes workers with committed or pending edits from workers who only named the file in a note. A worker with both kinds of edits counts once per path. Call again for fresh status. Review filenames and shared notes before sharing them with a hosted model.
 
+### Check the read-only service locally
+
+In the assigned worktree, run the command for your client. Replace `codex` with `claude` or `antigravity` as needed. The probe needs the MCP dependency, so omit `-S`. For the installed package use `python -I -m astra.team_entry` instead of the archive.
+
+```sh
+python -I "<absolute-path-to-astra-team.pyz>" probe . shipping codex --json
+python -I "<absolute-path-to-astra-team.pyz>" probe . shipping codex --saved --json
+```
+
+The first form starts only the bundled local status service and checks a real stdio request. The second also requires the project's saved `astra_live` entry to match the generated one exactly. Extra settings on that server count as a difference. The probe never launches a command read from a configuration file. It does not read global settings, contact a model or check client trust. If your client loads an external config, use the first form. Confirm the actual client can call `team_status` separately.
+
+Exit 0 means `ready`. Exit 1 describes a local check failure. For `missing_config`, `invalid_config` or `different_config`, compare the local entry against `connect` before making changes. For `mcp_missing`, check the Python environment. For `timeout`, `server_failed`, `unexpected_tools` or `status_failed`, check the installation, the assigned worktree and session. Invalid arguments and worktree errors exit 2.
+
 ## 3. Watch, edit and commit
 
 From the original checkout, run either a single status check or continuous polling. Stop the watcher with Ctrl+C.

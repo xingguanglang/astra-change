@@ -136,6 +136,19 @@ python -I -S "<astra-team.pyz 的绝对路径>" connect . shipping antigravity
 
 让客户端实际调用 `team_status` 并查看返回结果。这个服务只提供这一项只读工具。每个重叠路径会区分“已改”和“仅预告”。有已提交或未提交改动都算已改，同一成员只算一次。只有便笺声明路径时算预告。再次调用可刷新状态。向云端模型提供状态前，确认文件名和便笺可以分享。
 
+### 在本机检查只读服务
+
+在分配给该客户端的工作树内运行。按需把 `codex` 换成 `claude` 或 `antigravity`。自检要加载 MCP 依赖，请省略 `-S`。安装版可以把插件命令替换为 `python -I -m astra.team_entry`。
+
+```sh
+python -I "<astra-team.pyz 的绝对路径>" probe . shipping codex --json
+python -I "<astra-team.pyz 的绝对路径>" probe . shipping codex --saved --json
+```
+
+第一条命令只启动本机内置的状态服务，实际通过标准输入输出查询一次。第二条会先比对项目配置中 `astra_live` 这一项，要求与 `connect` 生成的设置完全一致，额外字段也会被视为差异。自检不执行配置文件里的命令，不读取全局客户端配置，不调用模型，不验证客户端是否已信任项目。使用外部配置时请用第一条。最后仍要在实际客户端中确认能调用 `team_status`。
+
+退出码 0 表示 `ready`。退出码 1 表示自检未通过。若返回 `missing_config`、`invalid_config` 或 `different_config`，先将项目配置和生成值逐项比较。遇到 `mcp_missing` 请检查 Python 环境。遇到 `timeout`、`server_failed`、`unexpected_tools` 或 `status_failed` 请检查安装情况、工作树和会话。参数或工作树错误的退出码为 2。
+
 ## 3. 查看重叠，分别修改并提交
 
 在原仓库查看当前状态，或持续轮询。用 Ctrl+C 停止监听。

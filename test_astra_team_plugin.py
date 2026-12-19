@@ -21,6 +21,23 @@ if HAVE_MCP:
 
 @unittest.skipUnless(HAVE_MCP, "requires MCP")
 class TeamPluginTests(unittest.IsolatedAsyncioTestCase):
+    async def test_probe_checks_standard_read_only_stdio_without_a_model(self):
+        from astra.team import start
+        from astra.team_merge import git
+        from astra.team_connect import _roundtrip
+        from tools.package_team import build
+        root = self.root / "example"
+        root.mkdir()
+        git(root, "init", "--quiet", "--template=")
+        git(root, "commit", "-qm", "base", "--allow-empty")
+        st = start(root, "checks", agents=["writer", "editor"])
+        work = st["workers"]["editor"]["path"]
+        archive = self.root / "probe.pyz"
+        build(archive)
+        entry = {"args": ["-I", str(archive), "serve", work, "checks"]}
+        self.assertEqual(await _roundtrip(entry, work, "checks"), "ready")
+        self.assertEqual(await _roundtrip(entry, work, "wrong"), "status_failed")
+
     def setUp(self):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
 

@@ -22,6 +22,7 @@ def configure(team):
         ("note", "Share intent and relative paths / 声明任务和预计修改的路径"),
         ("status", "List changes and overlapping work / 查看改动及重叠"),
         ("connect", "Print worker-specific MCP settings / 生成当前工作树的只读 MCP 配置"),
+        ("probe", "Test the local read-only MCP connection / 自检本地只读 MCP 连接"),
         ("watch", "Watch for changes until interrupted / 持续查看重叠改动"),
         ("sync", "Preview committed changes, optionally update the local integration branch / 预览或应用"),
         ("pull", "Fast-forward the clean calling worker / 快进当前工作树"),
@@ -36,7 +37,10 @@ def configure(team):
     commands["start"].add_argument("--dir", type=Path, dest="directory", help="Empty parent outside the repository")
     commands["note"].add_argument("message", help="Single-line task note")
     commands["note"].add_argument("--files", nargs="*", default=[], help="Repository-relative files")
-    commands["connect"].add_argument("client", choices=("codex", "claude", "antigravity"))
+    for operation in ("connect", "probe"):
+        commands[operation].add_argument("client", choices=("codex", "claude", "antigravity"))
+    commands["probe"].add_argument("--saved", action="store_true",
+                                   help="Also compare the project's local server entry without executing it")
     commands["watch"].add_argument("--interval", type=int, default=4, help="Seconds between scans (1–3600)")
     commands["sync"].add_argument("--apply", action="store_true", help="Update the local integration branch only")
     commands["sync"].add_argument("--expect", metavar="COMMIT",
@@ -79,9 +83,13 @@ def run_team(args):
         result = team.start(repo, session, agents=args.agents, base=args.base, directory=args.directory)
     elif args.operation == "note":
         result = team.note(repo, session, args.message, args.files)
-    elif args.operation == "connect":
-        from .team_connect import connect
+    elif args.operation in ("connect", "probe"):
+        from .team_connect import connect, probe
         archive = getattr(globals().get("__loader__"), "archive", None)
+        if args.operation == "probe":
+            result = probe(repo, session, args.client, saved=args.saved)
+            _display(result, args.json)
+            return int(not result["ok"])
         result = connect(repo, session, args.client, archive=archive)
         if not args.json:
             print(_safe(result["instructions"]), file=sys.stderr)
