@@ -1,0 +1,17 @@
+__pycache__/
+.venv/
+*.egg-info/
+dist/
+build/
+*.py[cod]
+# Local replay outputs can include private project data.
+results/
+.env
+.env.*
+.pytest_cache/
+.coverage
+.idea/
+.vscode/
+*.trx
+*.sarif
+*.sqlite3

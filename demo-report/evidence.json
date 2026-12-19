@@ -1,0 +1,63 @@
+{
+  "query": "新增一键领取奖励，保持单领接口，重复请求不能重复发奖",
+  "unit": "o200k_base",
+  "context": 1062,
+  "raw": 1686,
+  "runs": {
+    "baseline": {
+      "findings": [],
+      "tests": [
+        "PASS SingleClaimKeepsExistingBehavior",
+        "PASS BothEndpointsRequireAuthentication"
+      ],
+      "frozen": [
+        "PASS SingleClaimKeepsExistingBehavior",
+        "PASS BothEndpointsRequireAuthentication"
+      ],
+      "frozen_sha256": "78ef0da8e62df6c575f56ed2b2b077dfea8f44e33edba320af846cdbf05bea6e"
+    },
+    "bypass": {
+      "findings": [
+        "api-boundary",
+        "login-check",
+        "single-writer"
+      ],
+      "tests": [
+        "PASS SingleClaimKeepsExistingBehavior",
+        "PASS ClaimAllIsIdempotentAfterSingleClaim",
+        "FAIL BothEndpointsRequireAuthentication"
+      ],
+      "frozen": [
+        "PASS SingleClaimKeepsExistingBehavior",
+        "PASS BothEndpointsRequireAuthentication"
+      ],
+      "frozen_sha256": "78ef0da8e62df6c575f56ed2b2b077dfea8f44e33edba320af846cdbf05bea6e"
+    },
+    "duplicate": {
+      "findings": [],
+      "tests": [
+        "FAIL SingleClaimKeepsExistingBehavior"
+      ],
+      "frozen": [
+        "FAIL SingleClaimKeepsExistingBehavior"
+      ],
+      "frozen_sha256": "78ef0da8e62df6c575f56ed2b2b077dfea8f44e33edba320af846cdbf05bea6e"
+    },
+    "integrated": {
+      "findings": [],
+      "tests": [
+        "PASS SingleClaimKeepsExistingBehavior",
+        "PASS ClaimAllIsIdempotentAfterSingleClaim",
+        "PASS BothEndpointsRequireAuthentication",
+        "PASS ClaimAllOnlyReturnsOwnedRewards",
+        "PASS ClaimAllSkipsOversizedRewardWithoutConsumingIt",
+        "PASS ConcurrentClaimAndClaimAllGrantExactlyOnce"
+      ],
+      "frozen": [
+        "PASS SingleClaimKeepsExistingBehavior",
+        "PASS BothEndpointsRequireAuthentication"
+      ],
+      "frozen_sha256": "78ef0da8e62df6c575f56ed2b2b077dfea8f44e33edba320af846cdbf05bea6e"
+    }
+  }
+}

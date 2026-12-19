@@ -1,0 +1,815 @@
+{
+  "dataset": "synthetic-csharp-pairs-v1",
+  "total": 10,
+  "matched_expectations": 10,
+  "cases": [
+    {
+      "case": "overload",
+      "expected": {
+        "syntax": "clean",
+        "roslyn": "interaction",
+        "compared_sites": 2,
+        "shift": [
+          "Ledger.Fee(cents)",
+          "M:Ledger.Fee(System.Int64)~System.Int64",
+          "M:Ledger.Fee(System.Int32)~System.Int64"
+        ],
+        "errors": {},
+        "policy": null,
+        "overlap": null
+      },
+      "syntax": {
+        "base": "4ae978d4a0004c97ea1851f321056f6a533d97a4",
+        "left": "91b7e9a8ec4a3df9a895694e82521ec49d0efd1c",
+        "right": "dc5cbc6029380cccfd179b2810ff332dfdfdc3ba",
+        "status": "clean",
+        "overlaps": [],
+        "findings": {
+          "base": [],
+          "left": [],
+          "right": [],
+          "combined": []
+        }
+      },
+      "roslyn": {
+        "base": "4ae978d4a0004c97ea1851f321056f6a533d97a4",
+        "left": "91b7e9a8ec4a3df9a895694e82521ec49d0efd1c",
+        "right": "dc5cbc6029380cccfd179b2810ff332dfdfdc3ba",
+        "status": "interaction",
+        "overlaps": [],
+        "findings": {
+          "base": [],
+          "left": [],
+          "right": [],
+          "combined": [
+            {
+              "rule": "astra.binding_shift",
+              "path": "Checkout.cs",
+              "line": 10,
+              "start": 183,
+              "end": 200,
+              "previous": {
+                "right": "M:Ledger.Fee(System.Int64)~System.Int64"
+              },
+              "target": "M:Ledger.Fee(System.Int32)~System.Int64",
+              "message": "调用源码相同，合并后绑定的本地声明改变。right M:Ledger.Fee(System.Int64)~System.Int64 → M:Ledger.Fee(System.Int32)~System.Int64"
+            }
+          ]
+        },
+        "compiler": {
+          "views": {
+            "base": {
+              "errors": 0,
+              "identifiable": 1,
+              "local": 1,
+              "unbound": 0,
+              "external": 0
+            },
+            "left": {
+              "errors": 0,
+              "identifiable": 1,
+              "local": 1,
+              "unbound": 0,
+              "external": 0
+            },
+            "right": {
+              "errors": 0,
+              "identifiable": 2,
+              "local": 2,
+              "unbound": 0,
+              "external": 0
+            },
+            "combined": {
+              "errors": 0,
+              "identifiable": 2,
+              "local": 2,
+              "unbound": 0,
+              "external": 0
+            }
+          },
+          "compared_sites": 2
+        }
+      },
+      "problems": []
+    },
+    {
+      "case": "extension",
+      "expected": {
+        "syntax": "clean",
+        "roslyn": "interaction",
+        "compared_sites": 1,
+        "shift": [
+          "c.Apply()",
+          "M:Legacy.Apply(Coupon)~System.Int32",
+          "M:Coupon.Apply~System.Int32"
+        ],
+        "errors": {},
+        "policy": null,
+        "overlap": null
+      },
+      "syntax": {
+        "base": "bd2a478dbf45582b36b9b428f154d55c28d74ded",
+        "left": "8f2d27a1f00e708275786511c2f06a51808d283f",
+        "right": "28b59af26ae5a9906212bdef7f728977318cf4f2",
+        "status": "clean",
+        "overlaps": [],
+        "findings": {
+          "base": [],
+          "left": [],
+          "right": [],
+          "combined": []
+        }
+      },
+      "roslyn": {
+        "base": "bd2a478dbf45582b36b9b428f154d55c28d74ded",
+        "left": "8f2d27a1f00e708275786511c2f06a51808d283f",
+        "right": "28b59af26ae5a9906212bdef7f728977318cf4f2",
+        "status": "interaction",
+        "overlaps": [],
+        "findings": {
+          "base": [],
+          "left": [],
+          "right": [],
+          "combined": [
+            {
+              "rule": "astra.binding_shift",
+              "path": "Cart.cs",
+              "line": 1,
+              "start": 54,
+              "end": 63,
+              "previous": {
+                "right": "M:Legacy.Apply(Coupon)~System.Int32"
+              },
+              "target": "M:Coupon.Apply~System.Int32",
+              "message": "调用源码相同，合并后绑定的本地声明改变。right M:Legacy.Apply(Coupon)~System.Int32 → M:Coupon.Apply~System.Int32"
+            }
+          ]
+        },
+        "compiler": {
+          "views": {
+            "base": {
+              "errors": 0,
+              "identifiable": 0,
+              "local": 0,
+              "unbound": 0,
+              "external": 0
+            },
+            "left": {
+              "errors": 0,
+              "identifiable": 0,
+              "local": 0,
+              "unbound": 0,
+              "external": 0
+            },
+            "right": {
+              "errors": 0,
+              "identifiable": 1,
+              "local": 1,
+              "unbound": 0,
+              "external": 0
+            },
+            "combined": {
+              "errors": 0,
+              "identifiable": 1,
+              "local": 1,
+              "unbound": 0,
+              "external": 0
+            }
+          },
+          "compared_sites": 1
+        }
+      },
+      "problems": []
+    },
+    {
+      "case": "constructor",
+      "expected": {
+        "syntax": "clean",
+        "roslyn": "interaction",
+        "compared_sites": 1,
+        "shift": [
+          "new Parcel(n)",
+          "M:Parcel.#ctor(System.Int64)",
+          "M:Parcel.#ctor(System.Int32)"
+        ],
+        "errors": {},
+        "policy": null,
+        "overlap": null
+      },
+      "syntax": {
+        "base": "6459b8c21bcf5140929b65e2f535b38fa4e924c2",
+        "left": "b1b6f5b7f8cf83cc31e84d0513e72e3a99acfa5e",
+        "right": "0f926889667d5e974046454b5d9c847c503f1f39",
+        "status": "clean",
+        "overlaps": [],
+        "findings": {
+          "base": [],
+          "left": [],
+          "right": [],
+          "combined": []
+        }
+      },
+      "roslyn": {
+        "base": "6459b8c21bcf5140929b65e2f535b38fa4e924c2",
+        "left": "b1b6f5b7f8cf83cc31e84d0513e72e3a99acfa5e",
+        "right": "0f926889667d5e974046454b5d9c847c503f1f39",
+        "status": "interaction",
+        "overlaps": [],
+        "findings": {
+          "base": [],
+          "left": [],
+          "right": [],
+          "combined": [
+            {
+              "rule": "astra.binding_shift",
+              "path": "Order.cs",
+              "line": 1,
+              "start": 36,
+              "end": 49,
+              "previous": {
+                "right": "M:Parcel.#ctor(System.Int64)"
+              },
+              "target": "M:Parcel.#ctor(System.Int32)",
+              "message": "调用源码相同，合并后绑定的本地声明改变。right M:Parcel.#ctor(System.Int64) → M:Parcel.#ctor(System.Int32)"
+            }
+          ]
+        },
+        "compiler": {
+          "views": {
+            "base": {
+              "errors": 0,
+              "identifiable": 0,
+              "local": 0,
+              "unbound": 0,
+              "external": 0
+            },
+            "left": {
+              "errors": 0,
+              "identifiable": 0,
+              "local": 0,
+              "unbound": 0,
+              "external": 0
+            },
+            "right": {
+              "errors": 0,
+              "identifiable": 1,
+              "local": 1,
+              "unbound": 0,
+              "external": 0
+            },
+            "combined": {
+              "errors": 0,
+              "identifiable": 1,
+              "local": 1,
+              "unbound": 0,
+              "external": 0
+            }
+          },
+          "compared_sites": 1
+        }
+      },
+      "problems": []
+    },
+    {
+      "case": "ambiguous_null",
+      "expected": {
+        "syntax": "clean",
+        "roslyn": "interaction",
+        "compared_sites": 0,
+        "shift": null,
+        "errors": {
+          "combined": "CS0121"
+        },
+        "policy": null,
+        "overlap": null
+      },
+      "syntax": {
+        "base": "a772c5fdc8fe59c1f4f9b10f3a9f3646d2f8fa03",
+        "left": "c5d5b3d67ea7f1945fcd4ced19fdfe7a5063d789",
+        "right": "dfc140d654d0d695b4f06f1af4378ce03c055c5d",
+        "status": "clean",
+        "overlaps": [],
+        "findings": {
+          "base": [],
+          "left": [],
+          "right": [],
+          "combined": []
+        }
+      },
+      "roslyn": {
+        "base": "a772c5fdc8fe59c1f4f9b10f3a9f3646d2f8fa03",
+        "left": "c5d5b3d67ea7f1945fcd4ced19fdfe7a5063d789",
+        "right": "dfc140d654d0d695b4f06f1af4378ce03c055c5d",
+        "status": "interaction",
+        "overlaps": [],
+        "findings": {
+          "base": [],
+          "left": [],
+          "right": [],
+          "combined": [
+            {
+              "rule": "astra.compiler_error",
+              "path": ".",
+              "line": 1,
+              "message": "Roslyn 检出 1 个编译错误。Import.cs:1 CS0121 The call is ambiguous between the following methods or properties: 'Tag.Read(string)' and 'Tag.Read(byte[])'"
+            }
+          ]
+        },
+        "compiler": {
+          "views": {
+            "base": {
+              "errors": 0,
+              "identifiable": 0,
+              "local": 0,
+              "unbound": 0,
+              "external": 0
+            },
+            "left": {
+              "errors": 0,
+              "identifiable": 0,
+              "local": 0,
+              "unbound": 0,
+              "external": 0
+            },
+            "right": {
+              "errors": 0,
+              "identifiable": 1,
+              "local": 1,
+              "unbound": 0,
+              "external": 0
+            },
+            "combined": {
+              "errors": 1,
+              "identifiable": 0,
+              "local": 0,
+              "unbound": 1,
+              "external": 0
+            }
+          },
+          "compared_sites": 0
+        }
+      },
+      "problems": []
+    },
+    {
+      "case": "one_side_only",
+      "expected": {
+        "syntax": "clean",
+        "roslyn": "clean",
+        "compared_sites": 2,
+        "shift": null,
+        "errors": {},
+        "policy": null,
+        "overlap": null
+      },
+      "syntax": {
+        "base": "39f648c82b8a74c6afd16c0ba4c94b7634539723",
+        "left": "7e0a74678be2ef018e7bba4ac12a312378f24f11",
+        "right": "a20d351364c1575be841ec9af6ca3fd447c4560d",
+        "status": "clean",
+        "overlaps": [],
+        "findings": {
+          "base": [],
+          "left": [],
+          "right": [],
+          "combined": []
+        }
+      },
+      "roslyn": {
+        "base": "39f648c82b8a74c6afd16c0ba4c94b7634539723",
+        "left": "7e0a74678be2ef018e7bba4ac12a312378f24f11",
+        "right": "a20d351364c1575be841ec9af6ca3fd447c4560d",
+        "status": "clean",
+        "overlaps": [],
+        "findings": {
+          "base": [],
+          "left": [],
+          "right": [],
+          "combined": []
+        },
+        "compiler": {
+          "views": {
+            "base": {
+              "errors": 0,
+              "identifiable": 2,
+              "local": 2,
+              "unbound": 0,
+              "external": 0
+            },
+            "left": {
+              "errors": 0,
+              "identifiable": 2,
+              "local": 2,
+              "unbound": 0,
+              "external": 0
+            },
+            "right": {
+              "errors": 0,
+              "identifiable": 2,
+              "local": 2,
+              "unbound": 0,
+              "external": 0
+            },
+            "combined": {
+              "errors": 0,
+              "identifiable": 2,
+              "local": 2,
+              "unbound": 0,
+              "external": 0
+            }
+          },
+          "compared_sites": 2
+        }
+      },
+      "problems": []
+    },
+    {
+      "case": "reordered",
+      "expected": {
+        "syntax": "clean",
+        "roslyn": "clean",
+        "compared_sites": 2,
+        "shift": null,
+        "errors": {},
+        "policy": null,
+        "overlap": null
+      },
+      "syntax": {
+        "base": "0e7ce996095c3b05258457a3d939db34ccaf834a",
+        "left": "52f0422d670e47d255da961f14572613ddb7b418",
+        "right": "06bb3237045791dd7d160b2ee7b22f27d81c5a2a",
+        "status": "clean",
+        "overlaps": [],
+        "findings": {
+          "base": [],
+          "left": [],
+          "right": [],
+          "combined": []
+        }
+      },
+      "roslyn": {
+        "base": "0e7ce996095c3b05258457a3d939db34ccaf834a",
+        "left": "52f0422d670e47d255da961f14572613ddb7b418",
+        "right": "06bb3237045791dd7d160b2ee7b22f27d81c5a2a",
+        "status": "clean",
+        "overlaps": [],
+        "findings": {
+          "base": [],
+          "left": [],
+          "right": [],
+          "combined": []
+        },
+        "compiler": {
+          "views": {
+            "base": {
+              "errors": 0,
+              "identifiable": 1,
+              "local": 1,
+              "unbound": 0,
+              "external": 0
+            },
+            "left": {
+              "errors": 0,
+              "identifiable": 1,
+              "local": 1,
+              "unbound": 0,
+              "external": 0
+            },
+            "right": {
+              "errors": 0,
+              "identifiable": 2,
+              "local": 2,
+              "unbound": 0,
+              "external": 0
+            },
+            "combined": {
+              "errors": 0,
+              "identifiable": 2,
+              "local": 2,
+              "unbound": 0,
+              "external": 0
+            }
+          },
+          "compared_sites": 2
+        }
+      },
+      "problems": []
+    },
+    {
+      "case": "overlap",
+      "expected": {
+        "syntax": "indeterminate",
+        "roslyn": "indeterminate",
+        "compared_sites": 0,
+        "shift": null,
+        "errors": {},
+        "policy": null,
+        "overlap": "Ledger.cs"
+      },
+      "syntax": {
+        "base": "273461abff162968e2331d16236dafcd7de7b046",
+        "left": "803e168fda818dd7e132e31e088257c19461a5dc",
+        "right": "f671f1e241f04c1c5f30afecf4eb10d1f9096842",
+        "status": "indeterminate",
+        "overlaps": [
+          "Ledger.cs"
+        ],
+        "findings": {
+          "base": [],
+          "left": [],
+          "right": [],
+          "combined": []
+        }
+      },
+      "roslyn": {
+        "base": "273461abff162968e2331d16236dafcd7de7b046",
+        "left": "803e168fda818dd7e132e31e088257c19461a5dc",
+        "right": "f671f1e241f04c1c5f30afecf4eb10d1f9096842",
+        "status": "indeterminate",
+        "overlaps": [
+          "Ledger.cs"
+        ],
+        "findings": {
+          "base": [],
+          "left": [],
+          "right": [],
+          "combined": []
+        },
+        "compiler": {
+          "views": {
+            "base": {
+              "errors": 0,
+              "identifiable": 1,
+              "local": 1,
+              "unbound": 0,
+              "external": 0
+            },
+            "left": {
+              "errors": 0,
+              "identifiable": 1,
+              "local": 1,
+              "unbound": 0,
+              "external": 0
+            },
+            "right": {
+              "errors": 0,
+              "identifiable": 1,
+              "local": 1,
+              "unbound": 0,
+              "external": 0
+            }
+          },
+          "compared_sites": 0
+        }
+      },
+      "problems": []
+    },
+    {
+      "case": "broken_side",
+      "expected": {
+        "syntax": "clean",
+        "roslyn": "indeterminate",
+        "compared_sites": 0,
+        "shift": null,
+        "errors": {
+          "left": "CS0103",
+          "combined": "CS0103"
+        },
+        "policy": null,
+        "overlap": null
+      },
+      "syntax": {
+        "base": "3e70ac8dfa76ef84577f7805360d259c93f14fc2",
+        "left": "9686f5edc83068849cd80b0caef709748eb76c30",
+        "right": "5736ecc5ef9d8eb8ee76bb66b6a4bbf04a04b90f",
+        "status": "clean",
+        "overlaps": [],
+        "findings": {
+          "base": [],
+          "left": [],
+          "right": [],
+          "combined": []
+        }
+      },
+      "roslyn": {
+        "base": "3e70ac8dfa76ef84577f7805360d259c93f14fc2",
+        "left": "9686f5edc83068849cd80b0caef709748eb76c30",
+        "right": "5736ecc5ef9d8eb8ee76bb66b6a4bbf04a04b90f",
+        "status": "indeterminate",
+        "overlaps": [],
+        "findings": {
+          "base": [],
+          "left": [
+            {
+              "rule": "astra.compiler_error",
+              "path": ".",
+              "line": 1,
+              "message": "Roslyn 检出 1 个编译错误。Ledger.cs:5 CS0103 The name 'missing' does not exist in the current context"
+            }
+          ],
+          "right": [],
+          "combined": [
+            {
+              "rule": "astra.compiler_error",
+              "path": ".",
+              "line": 1,
+              "message": "Roslyn 检出 1 个编译错误。Ledger.cs:5 CS0103 The name 'missing' does not exist in the current context"
+            }
+          ]
+        },
+        "compiler": {
+          "views": {
+            "base": {
+              "errors": 0,
+              "identifiable": 1,
+              "local": 1,
+              "unbound": 0,
+              "external": 0
+            },
+            "left": {
+              "errors": 1,
+              "identifiable": 0,
+              "local": 1,
+              "unbound": 0,
+              "external": 0
+            },
+            "right": {
+              "errors": 0,
+              "identifiable": 2,
+              "local": 2,
+              "unbound": 0,
+              "external": 0
+            },
+            "combined": {
+              "errors": 1,
+              "identifiable": 0,
+              "local": 2,
+              "unbound": 0,
+              "external": 0
+            }
+          },
+          "compared_sites": 0
+        }
+      },
+      "problems": []
+    },
+    {
+      "case": "policy",
+      "expected": {
+        "syntax": "interaction",
+        "roslyn": "interaction",
+        "compared_sites": 2,
+        "shift": null,
+        "errors": {},
+        "policy": "checkout-only",
+        "overlap": null
+      },
+      "syntax": {
+        "base": "71afde6811e5d318b39a1039c21fadcd1a579ea7",
+        "left": "a3e6ab4fe2d205ce7c2b0e3362229c1042fa75e1",
+        "right": "01a021042908445a60fe55f2635263e33345dfb0",
+        "status": "interaction",
+        "overlaps": [],
+        "findings": {
+          "base": [],
+          "left": [],
+          "right": [],
+          "combined": [
+            {
+              "rule": "checkout-only",
+              "path": "Ad.cs",
+              "line": 1,
+              "message": "此模块未经授权调用 Ledger.Fee"
+            }
+          ]
+        }
+      },
+      "roslyn": {
+        "base": "71afde6811e5d318b39a1039c21fadcd1a579ea7",
+        "left": "a3e6ab4fe2d205ce7c2b0e3362229c1042fa75e1",
+        "right": "01a021042908445a60fe55f2635263e33345dfb0",
+        "status": "interaction",
+        "overlaps": [],
+        "findings": {
+          "base": [],
+          "left": [],
+          "right": [],
+          "combined": [
+            {
+              "rule": "checkout-only",
+              "path": "Ad.cs",
+              "line": 1,
+              "message": "此模块未经授权调用 Ledger.Fee"
+            }
+          ]
+        },
+        "compiler": {
+          "views": {
+            "base": {
+              "errors": 0,
+              "identifiable": 1,
+              "local": 1,
+              "unbound": 0,
+              "external": 0
+            },
+            "left": {
+              "errors": 0,
+              "identifiable": 1,
+              "local": 1,
+              "unbound": 0,
+              "external": 0
+            },
+            "right": {
+              "errors": 0,
+              "identifiable": 2,
+              "local": 2,
+              "unbound": 0,
+              "external": 0
+            },
+            "combined": {
+              "errors": 0,
+              "identifiable": 2,
+              "local": 2,
+              "unbound": 0,
+              "external": 0
+            }
+          },
+          "compared_sites": 2
+        }
+      },
+      "problems": []
+    },
+    {
+      "case": "units_blind_spot",
+      "expected": {
+        "syntax": "clean",
+        "roslyn": "clean",
+        "compared_sites": 1,
+        "shift": null,
+        "errors": {},
+        "policy": null,
+        "overlap": null
+      },
+      "syntax": {
+        "base": "a63e81cc3cc870fe897142c8892d2cd43428686b",
+        "left": "7613062cf773d331b724af65c5cf1ec403f085d9",
+        "right": "e3d91fa8ecf6ff71cf95b241ff237639075fd692",
+        "status": "clean",
+        "overlaps": [],
+        "findings": {
+          "base": [],
+          "left": [],
+          "right": [],
+          "combined": []
+        }
+      },
+      "roslyn": {
+        "base": "a63e81cc3cc870fe897142c8892d2cd43428686b",
+        "left": "7613062cf773d331b724af65c5cf1ec403f085d9",
+        "right": "e3d91fa8ecf6ff71cf95b241ff237639075fd692",
+        "status": "clean",
+        "overlaps": [],
+        "findings": {
+          "base": [],
+          "left": [],
+          "right": [],
+          "combined": []
+        },
+        "compiler": {
+          "views": {
+            "base": {
+              "errors": 0,
+              "identifiable": 0,
+              "local": 0,
+              "unbound": 0,
+              "external": 0
+            },
+            "left": {
+              "errors": 0,
+              "identifiable": 0,
+              "local": 0,
+              "unbound": 0,
+              "external": 0
+            },
+            "right": {
+              "errors": 0,
+              "identifiable": 1,
+              "local": 1,
+              "unbound": 0,
+              "external": 0
+            },
+            "combined": {
+              "errors": 0,
+              "identifiable": 1,
+              "local": 1,
+              "unbound": 0,
+              "external": 0
+            }
+          },
+          "compared_sites": 1
+        }
+      },
+      "problems": []
+    }
+  ]
+}

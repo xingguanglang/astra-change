@@ -1,0 +1,1378 @@
+{
+  "summary": {
+    "commits": 36,
+    "with_production_edit": 36,
+    "with_impact_tests": 9,
+    "with_candidates": 9,
+    "total_candidates": 120,
+    "labeled": 22,
+    "unlabeled": 14,
+    "labeled_with_discovered_tests": 22,
+    "labeled_with_candidates": 8,
+    "first_three_hits": 5,
+    "all_candidates_hits": 6,
+    "parent_file_versions": 11951,
+    "parse_errors_before": 24,
+    "parse_errors_after": 24,
+    "commits_with_parse_errors": 12
+  },
+  "projects": {
+    "ardalis/GuardClauses": {
+      "revision": "7a5cbc075fe80066682359b2d086ad3b86864c44",
+      "summary": {
+        "commits": 12,
+        "with_production_edit": 12,
+        "with_impact_tests": 0,
+        "with_candidates": 0,
+        "total_candidates": 0,
+        "labeled": 6,
+        "unlabeled": 6,
+        "labeled_with_discovered_tests": 6,
+        "labeled_with_candidates": 0,
+        "first_three_hits": 0,
+        "all_candidates_hits": 0,
+        "parent_file_versions": 650,
+        "parse_errors_before": 0,
+        "parse_errors_after": 0,
+        "commits_with_parse_errors": 0
+      },
+      "cases": [
+        {
+          "commit": "5434b262a40ba26dae6e7f2cc93c6097b9cc4824",
+          "parent": "7a0641fe2be10fe77cd9469292719a1e93091d47",
+          "files": 55,
+          "changed_production": [
+            "src/GuardClauses/CompilerFixes/CallerArgumentExpressionAttribute.cs"
+          ],
+          "changed_declarations": 0,
+          "affected": 0,
+          "tests_before": 402,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableDecimal.cs"
+          ],
+          "discovered_proxy_files": [
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableDecimal.cs"
+          ],
+          "first_three_hit": false,
+          "all_candidates_hit": false
+        },
+        {
+          "commit": "f96b823e4228252b2927cce3effa550c16b558a5",
+          "parent": "7d55fa5397d73c0fe4e86a2dcab0230d1db57870",
+          "files": 55,
+          "changed_production": [
+            "src/GuardClauses/GuardAgainstExpressionExtensions.cs"
+          ],
+          "changed_declarations": 4,
+          "affected": 2,
+          "tests_before": 400,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [
+            "test/GuardClauses.UnitTests/GuardAgainstExpression.cs"
+          ],
+          "discovered_proxy_files": [
+            "test/GuardClauses.UnitTests/GuardAgainstExpression.cs"
+          ],
+          "first_three_hit": false,
+          "all_candidates_hit": false
+        },
+        {
+          "commit": "fbe4c3d7415b694eca5febcde47603ebaea289e2",
+          "parent": "dc2b6e879892418100e4aea2eccc7211e43c3b51",
+          "files": 55,
+          "changed_production": [
+            "src/GuardClauses/GuardAgainstExpressionExtensionsDeprecated.cs"
+          ],
+          "changed_declarations": 3,
+          "affected": 3,
+          "tests_before": 400,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [],
+          "discovered_proxy_files": [],
+          "first_three_hit": null,
+          "all_candidates_hit": null
+        },
+        {
+          "commit": "08d3340051d63b76f6de0e4d4c7f3fb69645e009",
+          "parent": "6186c68df5af66c7f92841ddbb1e457bb25266c5",
+          "files": 55,
+          "changed_production": [
+            "src/GuardClauses/GuardAgainstEmptyOrWhiteSpaceExtensions.cs",
+            "src/GuardClauses/GuardAgainstExpressionExtensions.cs",
+            "src/GuardClauses/GuardAgainstInvalidFormatExtensions.cs",
+            "src/GuardClauses/GuardAgainstNegativeExtensions.cs",
+            "src/GuardClauses/GuardAgainstNotFoundExtensions.cs",
+            "src/GuardClauses/GuardAgainstNullExtensions.cs",
+            "src/GuardClauses/GuardAgainstOutOfRangeExtensions.cs",
+            "src/GuardClauses/GuardAgainstStringLengthExtensions.cs",
+            "src/GuardClauses/GuardAgainstZeroExtensions.cs"
+          ],
+          "changed_declarations": 78,
+          "affected": 40,
+          "tests_before": 400,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [
+            "test/GuardClauses.UnitTests/GuardAgainstExpression.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstInvalidFormatTests.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNegative.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNegativeOrZero.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNotFound.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrEmpty.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrOutOfRangeForClassIComparable.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrOutOfRangeForInt.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrOutOfRangeForNullableInt.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrOutOfSQLDateRange.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrWhiteSpace.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForDateTime.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForDecimal.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForDouble.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForFloat.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForInt.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForInvalidInput.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForShort.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForStructIComparable.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForTimeSpan.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForUint.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfSQLDateRange.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstStringTooLong.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstStringTooShort.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstZero.cs"
+          ],
+          "discovered_proxy_files": [
+            "test/GuardClauses.UnitTests/GuardAgainstExpression.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstInvalidFormatTests.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNegative.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNegativeOrZero.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNotFound.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrEmpty.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrOutOfRangeForClassIComparable.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrOutOfRangeForInt.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrOutOfRangeForNullableInt.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrOutOfSQLDateRange.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrWhiteSpace.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForDateTime.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForDecimal.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForDouble.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForFloat.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForInt.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForInvalidInput.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForShort.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForStructIComparable.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForTimeSpan.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForUint.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfSQLDateRange.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstStringTooLong.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstStringTooShort.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstZero.cs"
+          ],
+          "first_three_hit": false,
+          "all_candidates_hit": false
+        },
+        {
+          "commit": "6186c68df5af66c7f92841ddbb1e457bb25266c5",
+          "parent": "9ee058e0f54478d48b326397805c0fb49131a03c",
+          "files": 55,
+          "changed_production": [
+            "src/GuardClauses/GuardAgainstNullExtensions.cs",
+            "src/GuardClauses/GuardAgainstOutOfRangeExtensions.cs"
+          ],
+          "changed_declarations": 27,
+          "affected": 15,
+          "tests_before": 400,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [
+            "test/GuardClauses.UnitTests/GuardAgainstDefault.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNull.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrEmpty.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrInvalidInput.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrWhiteSpace.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnum.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableDecimal.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableDouble.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableFloat.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableInt.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableLong.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableShort.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableTimeSpan.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstStringLengthOutOfRange.cs"
+          ],
+          "discovered_proxy_files": [
+            "test/GuardClauses.UnitTests/GuardAgainstDefault.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNull.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrEmpty.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrInvalidInput.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrWhiteSpace.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnum.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableDecimal.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableDouble.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableFloat.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableInt.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableLong.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableShort.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableTimeSpan.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstStringLengthOutOfRange.cs"
+          ],
+          "first_three_hit": false,
+          "all_candidates_hit": false
+        },
+        {
+          "commit": "b4771e5567fc916dd343717f4c946ffe43b7a8bb",
+          "parent": "04f04876641f683e468305e28ae0ba0edf0cf033",
+          "files": 55,
+          "changed_production": [
+            "src/GuardClauses/GuardAgainstEmptyOrWhiteSpaceExtensions.cs",
+            "src/GuardClauses/GuardAgainstExpressionExtensions.cs",
+            "src/GuardClauses/GuardAgainstInvalidFormatExtensions.cs",
+            "src/GuardClauses/GuardAgainstNegativeExtensions.cs",
+            "src/GuardClauses/GuardAgainstNotFoundExtensions.cs",
+            "src/GuardClauses/GuardAgainstNullExtensions.cs",
+            "src/GuardClauses/GuardAgainstOutOfRangeExtensions.cs",
+            "src/GuardClauses/GuardAgainstStringLengthExtensions.cs",
+            "src/GuardClauses/GuardAgainstZeroExtensions.cs"
+          ],
+          "changed_declarations": 100,
+          "affected": 50,
+          "tests_before": 318,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [
+            "test/GuardClauses.UnitTests/GuardAgainstDefault.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstExpression.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstInvalidFormatTests.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNegative.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNegativeOrZero.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNotFound.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNull.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrEmpty.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrInvalidInput.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrOutOfRangeForClassIComparable.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrOutOfRangeForInt.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrOutOfRangeForNullableInt.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrOutOfSQLDateRange.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrWhiteSpace.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForDateTime.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForDecimal.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForDouble.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnum.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableDecimal.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableDouble.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableFloat.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableInt.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableLong.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableShort.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableTimeSpan.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForFloat.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForInt.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForInvalidInput.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForShort.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForStructIComparable.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForTimeSpan.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForUint.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfSQLDateRange.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstStringLengthOutOfRange.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstStringTooLong.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstStringTooShort.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstZero.cs"
+          ],
+          "discovered_proxy_files": [
+            "test/GuardClauses.UnitTests/GuardAgainstDefault.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstExpression.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstInvalidFormatTests.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNegative.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNegativeOrZero.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNotFound.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNull.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrEmpty.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrInvalidInput.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrOutOfRangeForClassIComparable.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrOutOfRangeForInt.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrOutOfRangeForNullableInt.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrOutOfSQLDateRange.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstNullOrWhiteSpace.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForDateTime.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForDecimal.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForDouble.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnum.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableDecimal.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableDouble.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableFloat.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableInt.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableLong.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableShort.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForEnumerableTimeSpan.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForFloat.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForInt.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForInvalidInput.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForShort.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForStructIComparable.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForTimeSpan.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfRangeForUint.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstOutOfSQLDateRange.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstStringLengthOutOfRange.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstStringTooLong.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstStringTooShort.cs",
+            "test/GuardClauses.UnitTests/GuardAgainstZero.cs"
+          ],
+          "first_three_hit": false,
+          "all_candidates_hit": false
+        },
+        {
+          "commit": "04f04876641f683e468305e28ae0ba0edf0cf033",
+          "parent": "79729ab55098b1c85eaae090492b175cb65a6423",
+          "files": 55,
+          "changed_production": [
+            "src/GuardClauses/GuardAgainstOutOfRangeExtensions.cs"
+          ],
+          "changed_declarations": 0,
+          "affected": 0,
+          "tests_before": 318,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [],
+          "discovered_proxy_files": [],
+          "first_three_hit": null,
+          "all_candidates_hit": null
+        },
+        {
+          "commit": "76a6a4de90a074caf4ac0f613a37eaae3f40919f",
+          "parent": "901616c608760843c52ed1d6fa0ee9d0dc336859",
+          "files": 55,
+          "changed_production": [
+            "src/GuardClauses/GuardAgainstStringLengthExtensions.cs"
+          ],
+          "changed_declarations": 6,
+          "affected": 3,
+          "tests_before": 318,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [],
+          "discovered_proxy_files": [],
+          "first_three_hit": null,
+          "all_candidates_hit": null
+        },
+        {
+          "commit": "901616c608760843c52ed1d6fa0ee9d0dc336859",
+          "parent": "1051a5b47750701bbd347c0981d7606c66f3abf8",
+          "files": 55,
+          "changed_production": [
+            "src/GuardClauses/CompilerFixes/CallerArgumentExpressionAttribute.cs",
+            "src/GuardClauses/GuardAgainstExpressionExtensions.cs",
+            "src/GuardClauses/GuardAgainstNegativeExtensions.cs",
+            "src/GuardClauses/GuardAgainstNotFoundExtensions.cs",
+            "src/GuardClauses/GuardAgainstNullExtensions.cs",
+            "src/GuardClauses/GuardAgainstOutOfRangeExtensions.cs",
+            "src/GuardClauses/GuardAgainstStringLengthExtensions.cs",
+            "src/GuardClauses/GuardAgainstZeroExtensions.cs"
+          ],
+          "changed_declarations": 78,
+          "affected": 39,
+          "tests_before": 318,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [],
+          "discovered_proxy_files": [],
+          "first_three_hit": null,
+          "all_candidates_hit": null
+        },
+        {
+          "commit": "8d227b43ccccf3a9794a682874d8cf0599817e47",
+          "parent": "d96c62cb22b81488ab823666047cbb65fcc08dbd",
+          "files": 55,
+          "changed_production": [
+            "src/GuardClauses/GuardAgainstNullExtensions.cs"
+          ],
+          "changed_declarations": 4,
+          "affected": 4,
+          "tests_before": 318,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [],
+          "discovered_proxy_files": [],
+          "first_three_hit": null,
+          "all_candidates_hit": null
+        },
+        {
+          "commit": "85dd2323ba5c75e0842e1f148a29c30d29296f49",
+          "parent": "4ebe2c5b2abdb60edaf5fbae72053d5556f33006",
+          "files": 51,
+          "changed_production": [
+            "src/GuardClauses/GuardAgainstExpressionExtensions.cs",
+            "src/GuardClauses/GuardAgainstOutOfRangeExtensions.cs"
+          ],
+          "changed_declarations": 5,
+          "affected": 4,
+          "tests_before": 310,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [],
+          "discovered_proxy_files": [],
+          "first_three_hit": null,
+          "all_candidates_hit": null
+        },
+        {
+          "commit": "4fa5c69a7c418619ca70391aec2abae4473628e6",
+          "parent": "f8f81ed5ec87aba369532a291f46013699fb6663",
+          "files": 49,
+          "changed_production": [
+            "src/GuardClauses/GuardAgainstExpressionExtensions.cs",
+            "src/GuardClauses/GuardAgainstExpressionExtensionsDeprecated.cs"
+          ],
+          "changed_declarations": 9,
+          "affected": 6,
+          "tests_before": 303,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [
+            "test/GuardClauses.UnitTests/GuardAgainstExpression.cs"
+          ],
+          "discovered_proxy_files": [
+            "test/GuardClauses.UnitTests/GuardAgainstExpression.cs"
+          ],
+          "first_three_hit": false,
+          "all_candidates_hit": false
+        }
+      ]
+    },
+    "Humanizr/Humanizer": {
+      "revision": "2af006adb52d9697a00e5efee4a9a29a3b558a84",
+      "summary": {
+        "commits": 12,
+        "with_production_edit": 12,
+        "with_impact_tests": 7,
+        "with_candidates": 7,
+        "total_candidates": 115,
+        "labeled": 10,
+        "unlabeled": 2,
+        "labeled_with_discovered_tests": 10,
+        "labeled_with_candidates": 7,
+        "first_three_hits": 4,
+        "all_candidates_hits": 5,
+        "parent_file_versions": 8686,
+        "parse_errors_before": 24,
+        "parse_errors_after": 24,
+        "commits_with_parse_errors": 12
+      },
+      "cases": [
+        {
+          "commit": "0f2420becbd59ea41c8f0d8725659f1da5a1260f",
+          "parent": "5cc7d6ae535054f3a07357d227d4316d6183d2af",
+          "files": 735,
+          "changed_production": [
+            "src/Humanizer/Inflections/Vocabularies.cs",
+            "src/Humanizer/Inflections/Vocabulary.cs"
+          ],
+          "changed_declarations": 11,
+          "affected": 13,
+          "tests_before": 2569,
+          "parse_errors_before": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "parse_errors_after": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "impact_tests": 4,
+          "skipped": 0,
+          "candidates": 4,
+          "candidate_files": [
+            "tests/Humanizer.Tests/CoverageGapTests.cs",
+            "tests/Humanizer.Tests/InflectorTests.cs",
+            "tests/Humanizer.Tests/StringHumanizeTests.cs"
+          ],
+          "first_three": [
+            {
+              "name": "Humanizer.Tests.CoverageGapTests.PublicUtilityOverloadsCoverRemainingGuardBranches",
+              "path": "tests/Humanizer.Tests/CoverageGapTests.cs",
+              "line": 2194
+            },
+            {
+              "name": "InflectorTests.ExplicitPhraseRulesOverrideCompoundRateInflection",
+              "path": "tests/Humanizer.Tests/InflectorTests.cs",
+              "line": 86
+            },
+            {
+              "name": "InflectorTests.ExplicitUncountableCompoundRateIsPreserved",
+              "path": "tests/Humanizer.Tests/InflectorTests.cs",
+              "line": 97
+            }
+          ],
+          "modified_old_test_files": [
+            "tests/Humanizer.Tests/InflectorTests.cs"
+          ],
+          "discovered_proxy_files": [
+            "tests/Humanizer.Tests/InflectorTests.cs"
+          ],
+          "first_three_hit": true,
+          "all_candidates_hit": true
+        },
+        {
+          "commit": "10f7bd3368d3d2f2fb9f7da8ac37a910da859715",
+          "parent": "ad458c4d0d02f56176a703130df2a4b5ba696e7f",
+          "files": 735,
+          "changed_production": [
+            "src/Humanizer/EnumCache.cs",
+            "src/Humanizer/PolyfillShims.cs"
+          ],
+          "changed_declarations": 7,
+          "affected": 9,
+          "tests_before": 2569,
+          "parse_errors_before": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "parse_errors_after": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [],
+          "discovered_proxy_files": [],
+          "first_three_hit": null,
+          "all_candidates_hit": null
+        },
+        {
+          "commit": "ad458c4d0d02f56176a703130df2a4b5ba696e7f",
+          "parent": "755626ef365947f55d720e819d3cca905553c03b",
+          "files": 735,
+          "changed_production": [
+            "src/Humanizer/Bytes/ByteRate.cs"
+          ],
+          "changed_declarations": 0,
+          "affected": 0,
+          "tests_before": 2569,
+          "parse_errors_before": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "parse_errors_after": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [],
+          "discovered_proxy_files": [],
+          "first_three_hit": null,
+          "all_candidates_hit": null
+        },
+        {
+          "commit": "755626ef365947f55d720e819d3cca905553c03b",
+          "parent": "66e5c56dfbc6936e1e331074f8fea75a1516e3fb",
+          "files": 735,
+          "changed_production": [
+            "src/Humanizer/Truncation/DynamicLengthAndPreserveWordsTruncator.cs"
+          ],
+          "changed_declarations": 2,
+          "affected": 4,
+          "tests_before": 2568,
+          "parse_errors_before": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "parse_errors_after": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "impact_tests": 1,
+          "skipped": 0,
+          "candidates": 1,
+          "candidate_files": [
+            "tests/Humanizer.Tests/CoverageGapTests.cs"
+          ],
+          "first_three": [
+            {
+              "name": "Humanizer.Tests.CoverageGapTests.FixedTruncatorsCoverNullAndTerminalFallbackBranches",
+              "path": "tests/Humanizer.Tests/CoverageGapTests.cs",
+              "line": 694
+            }
+          ],
+          "modified_old_test_files": [
+            "tests/Humanizer.Tests/TruncatorTests.cs"
+          ],
+          "discovered_proxy_files": [
+            "tests/Humanizer.Tests/TruncatorTests.cs"
+          ],
+          "first_three_hit": false,
+          "all_candidates_hit": false
+        },
+        {
+          "commit": "3e06e140a6adec85f650a90abafe11f960d9a5b2",
+          "parent": "55e4dda167bf9d4464a6a8e9463b027b2766b258",
+          "files": 735,
+          "changed_production": [
+            "src/Humanizer/Inflections/Vocabularies.cs"
+          ],
+          "changed_declarations": 2,
+          "affected": 2,
+          "tests_before": 2561,
+          "parse_errors_before": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "parse_errors_after": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [
+            "tests/Humanizer.Tests/InflectorTests.cs"
+          ],
+          "discovered_proxy_files": [
+            "tests/Humanizer.Tests/InflectorTests.cs"
+          ],
+          "first_three_hit": false,
+          "all_candidates_hit": false
+        },
+        {
+          "commit": "81836ba5c0fbe33fca0ef7ec6a9ad86e2d9dea8d",
+          "parent": "81fdfa55ce4312c4fd25f1b9ba6e477ccc01fd83",
+          "files": 733,
+          "changed_production": [
+            "src/Humanizer/Localisation/WordsToNumber/LinkingAffixWordsToNumberConverter.cs"
+          ],
+          "changed_declarations": 3,
+          "affected": 7,
+          "tests_before": 2550,
+          "parse_errors_before": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "parse_errors_after": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "impact_tests": 1,
+          "skipped": 0,
+          "candidates": 1,
+          "candidate_files": [
+            "tests/Humanizer.Tests/CoverageGapTests.cs"
+          ],
+          "first_three": [
+            {
+              "name": "Humanizer.Tests.CoverageGapTests.WordsToNumberAdditionalConverterFamiliesCoverGuardAndCompositionBranches",
+              "path": "tests/Humanizer.Tests/CoverageGapTests.cs",
+              "line": 1785
+            }
+          ],
+          "modified_old_test_files": [
+            "tests/Humanizer.Tests/WordsToNumberTests.cs"
+          ],
+          "discovered_proxy_files": [
+            "tests/Humanizer.Tests/WordsToNumberTests.cs"
+          ],
+          "first_three_hit": false,
+          "all_candidates_hit": false
+        },
+        {
+          "commit": "087cde3f5de637a2a8e6bbaacd7451a9f5f28e28",
+          "parent": "146d74c025b80fa615bd8660f3c4c4949f61ac56",
+          "files": 713,
+          "changed_production": [
+            "src/Humanizer.SourceGenerators/Common/CanonicalLocaleAuthoring.cs",
+            "src/Humanizer.SourceGenerators/Common/LocaleYamlCatalog.cs",
+            "src/Humanizer/Localisation/TimeToClockNotation/PhraseClockNotationConverter.cs"
+          ],
+          "changed_declarations": 17,
+          "affected": 137,
+          "tests_before": 2318,
+          "parse_errors_before": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "parse_errors_after": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "impact_tests": 92,
+          "skipped": 0,
+          "candidates": 92,
+          "candidate_files": [
+            "tests/Humanizer.SourceGenerators.Tests/SourceGenerators/CanonicalLocaleSchemaTests.cs",
+            "tests/Humanizer.SourceGenerators.Tests/SourceGenerators/LocalePhraseNormalizationTests.cs",
+            "tests/Humanizer.Tests/CoverageGapTests.cs"
+          ],
+          "first_three": [
+            {
+              "name": "Humanizer.SourceGenerators.Tests.CanonicalLocaleSchemaTests.CalendarSurfaceRejectsInvalidOverrideShapes",
+              "path": "tests/Humanizer.SourceGenerators.Tests/SourceGenerators/CanonicalLocaleSchemaTests.cs",
+              "line": 1271
+            },
+            {
+              "name": "Humanizer.Tests.CoverageGapTests.PhraseClockNotationConverterCoversCompactAndEifelerTemplatePaths",
+              "path": "tests/Humanizer.Tests/CoverageGapTests.cs",
+              "line": 1612
+            },
+            {
+              "name": "Humanizer.SourceGenerators.Tests.CanonicalLocaleSchemaTests.CalendarSurface_AcceptsHijriMonths",
+              "path": "tests/Humanizer.SourceGenerators.Tests/SourceGenerators/CanonicalLocaleSchemaTests.cs",
+              "line": 885
+            }
+          ],
+          "modified_old_test_files": [
+            "tests/Humanizer.SourceGenerators.Tests/SourceGenerators/CanonicalLocaleSchemaTests.cs",
+            "tests/Humanizer.SourceGenerators.Tests/SourceGenerators/HumanizerSourceGeneratorTests.cs",
+            "tests/Humanizer.Tests/CoverageGapTests.cs",
+            "tests/Humanizer.Tests/Localisation/cs/CzechClockNotationTests.cs",
+            "tests/Humanizer.Tests/Localisation/pt-BR/BrazilianPortugueseRegressionTests.cs",
+            "tests/Humanizer.Tests/Localisation/ro/RomanianLocaleRegressionTests.cs",
+            "tests/Humanizer.Tests/Localisation/sk/SlovakClockNotationTests.cs"
+          ],
+          "discovered_proxy_files": [
+            "tests/Humanizer.SourceGenerators.Tests/SourceGenerators/CanonicalLocaleSchemaTests.cs",
+            "tests/Humanizer.SourceGenerators.Tests/SourceGenerators/HumanizerSourceGeneratorTests.cs",
+            "tests/Humanizer.Tests/CoverageGapTests.cs",
+            "tests/Humanizer.Tests/Localisation/cs/CzechClockNotationTests.cs",
+            "tests/Humanizer.Tests/Localisation/pt-BR/BrazilianPortugueseRegressionTests.cs",
+            "tests/Humanizer.Tests/Localisation/ro/RomanianLocaleRegressionTests.cs",
+            "tests/Humanizer.Tests/Localisation/sk/SlovakClockNotationTests.cs"
+          ],
+          "first_three_hit": true,
+          "all_candidates_hit": true
+        },
+        {
+          "commit": "146d74c025b80fa615bd8660f3c4c4949f61ac56",
+          "parent": "54501f260d823adb11085f6ae663af4d47db861a",
+          "files": 713,
+          "changed_production": [
+            "src/Humanizer/Localisation/WordsToNumber/TokenMapWordsToNumberConverter.cs"
+          ],
+          "changed_declarations": 3,
+          "affected": 31,
+          "tests_before": 2316,
+          "parse_errors_before": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "parse_errors_after": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "impact_tests": 9,
+          "skipped": 0,
+          "candidates": 9,
+          "candidate_files": [
+            "tests/Humanizer.Tests/CoverageGapTests.cs",
+            "tests/Humanizer.Tests/WordsToNumberTests.cs"
+          ],
+          "first_three": [
+            {
+              "name": "Humanizer.Tests.CoverageGapTests.TokenMapConverterCoversImplicitCompositeAndOrdinalScaleBranches",
+              "path": "tests/Humanizer.Tests/CoverageGapTests.cs",
+              "line": 240
+            },
+            {
+              "name": "Humanizer.Tests.CoverageGapTests.TokenMapConverterCoversMissingExactOrdinalMapBranch",
+              "path": "tests/Humanizer.Tests/CoverageGapTests.cs",
+              "line": 252
+            },
+            {
+              "name": "Humanizer.Tests.CoverageGapTests.TokenMapConverterCoversTerminalOrdinalRejectionAndOverflowBranches",
+              "path": "tests/Humanizer.Tests/CoverageGapTests.cs",
+              "line": 290
+            }
+          ],
+          "modified_old_test_files": [
+            "tests/Humanizer.Tests/WordsToNumberTests.cs"
+          ],
+          "discovered_proxy_files": [
+            "tests/Humanizer.Tests/WordsToNumberTests.cs"
+          ],
+          "first_three_hit": false,
+          "all_candidates_hit": true
+        },
+        {
+          "commit": "54501f260d823adb11085f6ae663af4d47db861a",
+          "parent": "03ba60a309c996e2fccf4712da57ebc0d237b8c4",
+          "files": 713,
+          "changed_production": [
+            "src/Humanizer/Localisation/WordsToNumber/GreedyCompoundWordsToNumberConverter.cs"
+          ],
+          "changed_declarations": 1,
+          "affected": 1,
+          "tests_before": 2315,
+          "parse_errors_before": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "parse_errors_after": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [
+            "tests/Humanizer.Tests/CoverageGapTests.cs"
+          ],
+          "discovered_proxy_files": [
+            "tests/Humanizer.Tests/CoverageGapTests.cs"
+          ],
+          "first_three_hit": false,
+          "all_candidates_hit": false
+        },
+        {
+          "commit": "03ba60a309c996e2fccf4712da57ebc0d237b8c4",
+          "parent": "a137fdbd2678d9f8acab7f812ecebe8dafa1b850",
+          "files": 713,
+          "changed_production": [
+            "src/Humanizer/Localisation/NumberToWords/ConjunctionalScaleNumberToWordsConverter.cs"
+          ],
+          "changed_declarations": 1,
+          "affected": 11,
+          "tests_before": 2314,
+          "parse_errors_before": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "parse_errors_after": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "impact_tests": 1,
+          "skipped": 0,
+          "candidates": 1,
+          "candidate_files": [
+            "tests/Humanizer.Tests/CoverageGapTests.cs"
+          ],
+          "first_three": [
+            {
+              "name": "Humanizer.Tests.CoverageGapTests.ConjunctionalScaleConverterCoversRecursiveScaleLeadingOneAndTupleBranches",
+              "path": "tests/Humanizer.Tests/CoverageGapTests.cs",
+              "line": 1263
+            }
+          ],
+          "modified_old_test_files": [
+            "tests/Humanizer.Tests/CoverageGapTests.cs"
+          ],
+          "discovered_proxy_files": [
+            "tests/Humanizer.Tests/CoverageGapTests.cs"
+          ],
+          "first_three_hit": true,
+          "all_candidates_hit": true
+        },
+        {
+          "commit": "a137fdbd2678d9f8acab7f812ecebe8dafa1b850",
+          "parent": "cec5a34ce9120f0d8a42e98ab616e641c8d70a91",
+          "files": 713,
+          "changed_production": [
+            "src/Humanizer/Localisation/NumberToWords/TriadScaleNumberToWordsConverter.cs"
+          ],
+          "changed_declarations": 1,
+          "affected": 2,
+          "tests_before": 2313,
+          "parse_errors_before": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "parse_errors_after": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [
+            "tests/Humanizer.Tests/Localisation/NumberWordPhraseTests.cs"
+          ],
+          "discovered_proxy_files": [
+            "tests/Humanizer.Tests/Localisation/NumberWordPhraseTests.cs"
+          ],
+          "first_three_hit": false,
+          "all_candidates_hit": false
+        },
+        {
+          "commit": "cec5a34ce9120f0d8a42e98ab616e641c8d70a91",
+          "parent": "7a8a8f1694db0292f46adea83b4fa9e994f2645e",
+          "files": 713,
+          "changed_production": [
+            "src/Humanizer/Localisation/WordsToNumber/InvertedTensWordsToNumberConverter.cs",
+            "src/Humanizer/Localisation/WordsToNumber/LinkingAffixWordsToNumberConverter.cs",
+            "src/Humanizer/Localisation/WordsToNumber/VigesimalCompoundWordsToNumberConverter.cs"
+          ],
+          "changed_declarations": 4,
+          "affected": 23,
+          "tests_before": 2313,
+          "parse_errors_before": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "parse_errors_after": [
+            "src/Humanizer/Localisation/DateToOrdinalWords/OrdinalDatePattern.cs",
+            "src/Humanizer/StringHumanizeExtensions.cs"
+          ],
+          "impact_tests": 7,
+          "skipped": 0,
+          "candidates": 7,
+          "candidate_files": [
+            "tests/Humanizer.Tests/CoverageGapTests.cs"
+          ],
+          "first_three": [
+            {
+              "name": "Humanizer.Tests.CoverageGapTests.VigesimalCompoundConverterCoversLookaheadAndScaleBranches",
+              "path": "tests/Humanizer.Tests/CoverageGapTests.cs",
+              "line": 904
+            },
+            {
+              "name": "Humanizer.Tests.CoverageGapTests.InvertedTensConverterCoversNegativeIntegerAndIgnoredRemainderBranches",
+              "path": "tests/Humanizer.Tests/CoverageGapTests.cs",
+              "line": 839
+            },
+            {
+              "name": "Humanizer.Tests.CoverageGapTests.WordsToNumberAdditionalConverterFamiliesCoverGuardAndCompositionBranches",
+              "path": "tests/Humanizer.Tests/CoverageGapTests.cs",
+              "line": 1728
+            }
+          ],
+          "modified_old_test_files": [
+            "tests/Humanizer.Tests/CoverageGapTests.cs"
+          ],
+          "discovered_proxy_files": [
+            "tests/Humanizer.Tests/CoverageGapTests.cs"
+          ],
+          "first_three_hit": true,
+          "all_candidates_hit": true
+        }
+      ]
+    },
+    "FluentValidation/FluentValidation": {
+      "revision": "5903fa65863ec66dabf10646b9c09b33130a03e8",
+      "summary": {
+        "commits": 12,
+        "with_production_edit": 12,
+        "with_impact_tests": 2,
+        "with_candidates": 2,
+        "total_candidates": 5,
+        "labeled": 6,
+        "unlabeled": 6,
+        "labeled_with_discovered_tests": 6,
+        "labeled_with_candidates": 1,
+        "first_three_hits": 1,
+        "all_candidates_hits": 1,
+        "parent_file_versions": 2615,
+        "parse_errors_before": 0,
+        "parse_errors_after": 0,
+        "commits_with_parse_errors": 0
+      },
+      "cases": [
+        {
+          "commit": "f7fab32616087cff42682a3ff7b27bdc148ccbf3",
+          "parent": "a8ca6ac3e7f35da9448a28e0ab84ae914cca4fb1",
+          "files": 219,
+          "changed_production": [
+            "src/FluentValidation/Validators/EnumValidator.cs"
+          ],
+          "changed_declarations": 1,
+          "affected": 2,
+          "tests_before": 843,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [],
+          "discovered_proxy_files": [],
+          "first_three_hit": null,
+          "all_candidates_hit": null
+        },
+        {
+          "commit": "a8ca6ac3e7f35da9448a28e0ab84ae914cca4fb1",
+          "parent": "82348e50e1d4a74ae9b93d29b4a10a7118c81286",
+          "files": 219,
+          "changed_production": [
+            "src/FluentValidation/Validators/EnumValidator.cs"
+          ],
+          "changed_declarations": 1,
+          "affected": 3,
+          "tests_before": 841,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [
+            "src/FluentValidation.Tests/EnumValidatorTests.cs"
+          ],
+          "discovered_proxy_files": [
+            "src/FluentValidation.Tests/EnumValidatorTests.cs"
+          ],
+          "first_three_hit": false,
+          "all_candidates_hit": false
+        },
+        {
+          "commit": "82348e50e1d4a74ae9b93d29b4a10a7118c81286",
+          "parent": "f95dbd5c8166a10e38f7a8bca4d752abd641a453",
+          "files": 219,
+          "changed_production": [
+            "src/FluentValidation/Validators/CreditCardValidator.cs"
+          ],
+          "changed_declarations": 1,
+          "affected": 1,
+          "tests_before": 840,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [
+            "src/FluentValidation.Tests/CreditCardValidatorTests.cs"
+          ],
+          "discovered_proxy_files": [
+            "src/FluentValidation.Tests/CreditCardValidatorTests.cs"
+          ],
+          "first_three_hit": false,
+          "all_candidates_hit": false
+        },
+        {
+          "commit": "ef4933f197829f8b6689e83ac82159400cd88901",
+          "parent": "57061a26d18bc278d09168aebfc4f46126268344",
+          "files": 219,
+          "changed_production": [
+            "src/FluentValidation/Internal/PropertyChain.cs"
+          ],
+          "changed_declarations": 1,
+          "affected": 3,
+          "tests_before": 828,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 2,
+          "skipped": 0,
+          "candidates": 2,
+          "candidate_files": [
+            "src/FluentValidation.Tests/PropertyChainTests.cs"
+          ],
+          "first_three": [
+            {
+              "name": "FluentValidation.Tests.PropertyChainTests.Should_be_subchain",
+              "path": "src/FluentValidation.Tests/PropertyChainTests.cs",
+              "line": 58
+            },
+            {
+              "name": "FluentValidation.Tests.PropertyChainTests.Should_not_be_subchain",
+              "path": "src/FluentValidation.Tests/PropertyChainTests.cs",
+              "line": 69
+            }
+          ],
+          "modified_old_test_files": [
+            "src/FluentValidation.Tests/PropertyChainTests.cs"
+          ],
+          "discovered_proxy_files": [
+            "src/FluentValidation.Tests/PropertyChainTests.cs"
+          ],
+          "first_three_hit": true,
+          "all_candidates_hit": true
+        },
+        {
+          "commit": "57061a26d18bc278d09168aebfc4f46126268344",
+          "parent": "fa9787a0d4fd0c0b99f9682292d76d5ad97ba6cb",
+          "files": 219,
+          "changed_production": [
+            "src/FluentValidation/Validators/EnumValidator.cs"
+          ],
+          "changed_declarations": 1,
+          "affected": 3,
+          "tests_before": 828,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [],
+          "discovered_proxy_files": [],
+          "first_three_hit": null,
+          "all_candidates_hit": null
+        },
+        {
+          "commit": "fa9787a0d4fd0c0b99f9682292d76d5ad97ba6cb",
+          "parent": "daa00b795450881c233253488e3ddeb362f59f56",
+          "files": 219,
+          "changed_production": [
+            "src/FluentValidation/Validators/RangeValidator.cs"
+          ],
+          "changed_declarations": 1,
+          "affected": 1,
+          "tests_before": 826,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [
+            "src/FluentValidation.Tests/ExclusiveBetweenValidatorTests.cs",
+            "src/FluentValidation.Tests/InclusiveBetweenValidatorTests.cs"
+          ],
+          "discovered_proxy_files": [
+            "src/FluentValidation.Tests/ExclusiveBetweenValidatorTests.cs",
+            "src/FluentValidation.Tests/InclusiveBetweenValidatorTests.cs"
+          ],
+          "first_three_hit": false,
+          "all_candidates_hit": false
+        },
+        {
+          "commit": "0f02e0aaabbf1812c87d23865c723e952d39c927",
+          "parent": "80b84955278851462150d7833abc66b0b3df124f",
+          "files": 218,
+          "changed_production": [
+            "src/FluentValidation/Internal/CollectionPropertyRule.cs",
+            "src/FluentValidation/Internal/PropertyRule.cs"
+          ],
+          "changed_declarations": 2,
+          "affected": 2,
+          "tests_before": 820,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [
+            "src/FluentValidation.Tests/CollectionValidatorWithParentTests.cs",
+            "src/FluentValidation.Tests/ValidateAndThrowTester.cs",
+            "src/FluentValidation.Tests/ValidatorSelectorTests.cs"
+          ],
+          "discovered_proxy_files": [
+            "src/FluentValidation.Tests/CollectionValidatorWithParentTests.cs",
+            "src/FluentValidation.Tests/ValidateAndThrowTester.cs",
+            "src/FluentValidation.Tests/ValidatorSelectorTests.cs"
+          ],
+          "first_three_hit": false,
+          "all_candidates_hit": false
+        },
+        {
+          "commit": "943979089b55664ceb8390547ea1eb84ee99252a",
+          "parent": "058865db479cc5389e00273f1afdbe22ed450bfb",
+          "files": 218,
+          "changed_production": [
+            "src/FluentValidation/Internal/PropertyChain.cs"
+          ],
+          "changed_declarations": 1,
+          "affected": 1,
+          "tests_before": 816,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [
+            "src/FluentValidation.Tests/PropertyChainTests.cs"
+          ],
+          "discovered_proxy_files": [
+            "src/FluentValidation.Tests/PropertyChainTests.cs"
+          ],
+          "first_three_hit": false,
+          "all_candidates_hit": false
+        },
+        {
+          "commit": "4984ff538e26b03c296f1fbc41085e9d6d687206",
+          "parent": "1e6eee2711b53e4f4b8411207fc6ba63b77ea8f2",
+          "files": 217,
+          "changed_production": [
+            "src/FluentValidation/DefaultValidatorExtensions.cs",
+            "src/FluentValidation/DefaultValidatorOptions.cs",
+            "src/FluentValidation/IValidationContext.cs",
+            "src/FluentValidation/Internal/RuleBase.cs",
+            "src/FluentValidation/Internal/RuleBuilder.cs",
+            "src/FluentValidation/Internal/ValidationStrategy.cs",
+            "src/FluentValidation/Results/ValidationResult.cs",
+            "src/FluentValidation/ValidationException.cs",
+            "src/FluentValidation/Validators/PolymorphicValidator.cs",
+            "src/FluentValidation/Validators/StringEnumValidator.cs"
+          ],
+          "changed_declarations": 18,
+          "affected": 44,
+          "tests_before": 816,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [],
+          "discovered_proxy_files": [],
+          "first_three_hit": null,
+          "all_candidates_hit": null
+        },
+        {
+          "commit": "ef930119a1dbc34ae84dbd438b4f48b3c51bd485",
+          "parent": "b960f42b6065d1aeecddb0c747e532b1842a96ef",
+          "files": 216,
+          "changed_production": [
+            "src/FluentValidation/InlineValidator.cs"
+          ],
+          "changed_declarations": 0,
+          "affected": 0,
+          "tests_before": 816,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [],
+          "discovered_proxy_files": [],
+          "first_three_hit": null,
+          "all_candidates_hit": null
+        },
+        {
+          "commit": "f5ccb17ae8e21651f9061a9c2d60712eb7348821",
+          "parent": "298069b4ef88241013d0573f38e25c936e80685f",
+          "files": 216,
+          "changed_production": [
+            "src/FluentValidation/Resources/Languages/JapaneseLanguage.cs"
+          ],
+          "changed_declarations": 1,
+          "affected": 6,
+          "tests_before": 816,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 3,
+          "skipped": 0,
+          "candidates": 3,
+          "candidate_files": [
+            "src/FluentValidation.Tests/LanguageManagerTests.cs",
+            "src/FluentValidation.Tests/LocalisedMessagesTester.cs"
+          ],
+          "first_three": [
+            {
+              "name": "FluentValidation.Tests.LanguageManagerTests.Can_replace_message_without_overriding_all_languages",
+              "path": "src/FluentValidation.Tests/LanguageManagerTests.cs",
+              "line": 169
+            },
+            {
+              "name": "FluentValidation.Tests.LanguageManagerTests.Falls_back_to_english_when_translation_missing",
+              "path": "src/FluentValidation.Tests/LanguageManagerTests.cs",
+              "line": 120
+            },
+            {
+              "name": "FluentValidation.Tests.LocalisedMessagesTester.Correctly_assigns_default_localized_error_message",
+              "path": "src/FluentValidation.Tests/LocalisedMessagesTester.cs",
+              "line": 41
+            }
+          ],
+          "modified_old_test_files": [],
+          "discovered_proxy_files": [],
+          "first_three_hit": null,
+          "all_candidates_hit": null
+        },
+        {
+          "commit": "4c3791228dcb2442fc985a2238f312a7eaba3a31",
+          "parent": "5bd6b4619ab79e444752da7f21d7a730fbabfacc",
+          "files": 216,
+          "changed_production": [
+            "src/FluentValidation/AbstractValidator.cs"
+          ],
+          "changed_declarations": 0,
+          "affected": 0,
+          "tests_before": 816,
+          "parse_errors_before": [],
+          "parse_errors_after": [],
+          "impact_tests": 0,
+          "skipped": 0,
+          "candidates": 0,
+          "candidate_files": [],
+          "first_three": [],
+          "modified_old_test_files": [],
+          "discovered_proxy_files": [],
+          "first_three_hit": null,
+          "all_candidates_hit": null
+        }
+      ]
+    }
+  }
+}

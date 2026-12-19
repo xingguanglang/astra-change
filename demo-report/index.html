@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-6fNYRKU1ZPf0Rp6vaJsXqQNmJXaGWl8TnpTqPxwFO04='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astra · 一键领取变更回放</title>
+<style>
+:root {
+  --ink:#152943; --muted:#52647b; --edge:#dce4ed; --link:#2455b3;
+  font:15px/1.65 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:#f4f7fa; color-scheme:light;
+}
+* { box-sizing:border-box; min-width:0 }
+body,h1,h2,h3,p,ul,pre { margin:0; padding:0 }
+body { overflow-wrap:anywhere }
+code,pre,.index { font: .87rem/1.6 Consolas,"SFMono-Regular",monospace }
+a { color:var(--link); font-weight:600; text-underline-offset:.22em; text-decoration:none }
+summary { cursor:pointer; color:var(--link) }
+a:hover,summary:hover { text-decoration:underline }
+:focus-visible { outline:2px solid var(--link); outline-offset:4px }
+header { background:white; border-bottom:1px solid var(--edge) }
+header>div,main { width:min(1120px,93%); margin:auto }
+header>div,nav,.brand,.heading,.measure>div,footer { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+header>div,.heading,.measure>div,footer { justify-content:space-between }
+header>div { padding:14px 0 }
+.brand { font-weight:750; font-size:17px; letter-spacing:.14em; gap:9px }
+.brand span { font:bold 13px "Segoe UI",sans-serif; color:var(--muted); letter-spacing:0;
+  padding-left:14px; border-left:1px solid var(--edge); margin-left:5px }
+nav,footer { font-size:14px; gap:22px }
+main { padding:28px 0 44px }
+h1 { font-size:clamp(24px,3.4vw,34px); letter-spacing:.015em; line-height:1.35 }
+.task { color:#394d65; font-size:16px; margin-top:8px }
+p,footer { color:var(--muted) }
+h2 { font-size:18px; line-height:1.35 }
+h3 { font-size:16px; margin-bottom:4px }
+.heading { margin:26px 0 12px; gap:7px; font-size:13px }
+.panel { background:white; border:1px solid var(--edge); border-radius:14px;
+  box-shadow:0 3px 8px #122a4510; overflow:hidden }
+table { width:100%; border-collapse:collapse; table-layout:fixed }
+th,td { padding:15px 19px; text-align:left; vertical-align:top; border-bottom:1px solid var(--edge) }
+thead th { padding:11px 19px; background:#eaf0f6; color:#40546c; font-size:13px }
+thead th:first-child { width:36% }
+thead th:nth-child(2) { width:23% }
+thead th:nth-child(3) { width:27% }
+td:last-child,thead th:last-child { text-align:right }
+td:last-child { font-size:14px; padding-top:17px }
+tbody tr:hover { background:#f9fbff }
+.case { display:flex; align-items:baseline; gap:14px; font-weight:400 }
+.index { color:#647895; font-weight:bold }
+.case p { font-size:13px; margin-top:3px }
+.badge { display:inline-flex; align-items:center; gap:7px; padding:3px 10px; font-weight:600;
+  border-radius:6px; font-size:13px; font-variant-numeric:tabular-nums }
+.badge::before { content:""; flex:none; width:6px; height:6px; border-radius:50%; background:currentColor }
+.neutral { color:#485d75; background:#edf2f7 }
+.ok { color:#096151; background:#daf5eb }
+.fail { color:#a92040; background:#ffedf0 }
+.ids { display:flex; flex-wrap:wrap; gap:0 11px; color:#83253f; margin-top:7px }
+.ids code { font-size:12px }
+.cases summary { list-style-position:outside; margin-left:16px }
+.cases summary::marker { color:#72849c; font-size:12px }
+.cases ul { list-style:none; margin-top:9px; font-size:13px }
+.cases li+li { margin-top:5px }
+.cases code { font-size:12px }
+.bad { color:#a92040; font-weight:bold }
+.footnote { padding:12px 19px; font-size:13px }
+aside,.comparison { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+  align-items:center; gap:26px; padding:20px 22px }
+aside { margin-top:14px; background:#e8eefc; border-radius:12px }
+aside p,.limits p { font-size:14px; color:#3d536d }
+.snippet { background:#182940; border-radius:9px; color:#c6d6f1; font-size:12px; overflow:hidden }
+.snippet span,.snippet code { display:block; padding:8px 14px }
+.snippet code { color:#ffc8ce; background:#3a2e42; border-left:3px solid #ff9fae }
+.limits { border-left:1px solid var(--edge); padding-left:24px }
+.measure>div { color:var(--muted); font-size:14px; margin-bottom:6px }
+.measure b { color:var(--ink); font-variant-numeric:tabular-nums }
+.measure+.measure { margin-top:13px; --bar:#375fd2 }
+meter { width:100%; display:block; height:9px; border:none; background:#edf1f7;
+  appearance:none; border-radius:6px; overflow:hidden }
+meter::-webkit-meter-bar { background:#edf1f7; border:none; height:9px }
+meter::-webkit-meter-optimum-value { background:var(--bar,#98a9c1); border-radius:6px }
+meter::-moz-meter-bar { background:var(--bar,#98a9c1); border-radius:6px }
+.packet { border-top:1px solid var(--edge); font-size:14px }
+.packet summary { padding:12px 22px; font-weight:600 }
+pre { background:#f8fafc; padding:20px; white-space:pre-wrap; tab-size:4 }
+footer { margin-top:24px; font-size:13px }
+@media(max-width:860px) {
+  aside,.comparison { grid-template-columns:1fr; gap:14px; padding:17px }
+  .limits { padding:13px 0 0; border-left:0; border-top:1px solid var(--edge) }
+  table,tbody,th,td { display:block }
+  thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  tbody tr { display:grid; grid-template-columns:1fr 1fr; padding:16px; gap:12px; border-bottom:1px solid var(--edge) }
+  th,td,td:last-child { border:0; padding:0 }
+  tbody th,td:last-child { grid-column:1/-1 }
+  td[data-label]::before { content:attr(data-label); display:block; color:var(--muted); font-size:12px; margin-bottom:5px }
+  nav,footer { gap:12px }
+}
+@media(max-width:460px) {
+  tbody tr { grid-template-columns:1fr }
+  td:last-child { text-align:left }
+  .brand span { display:none }
+}
+@media print {
+  header,nav,footer a,.heading a,td:last-child,thead th:last-child { display:none }
+  .panel { box-shadow:none }
+  tr,aside,.comparison { break-inside:avoid }
+}
+</style>
+</head>
+<body>
+<header><div>
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true">
+  <path fill="#137c78" d="M1 25 14 2l4 7-9 16Z"/><path fill="#4167bd" d="m13 25 7-12 7 12Z"/></svg>
+  ASTRA <span>C# · 本地演示</span></div>
+  <nav aria-label="演示导航"><a href="#context">任务上下文</a><a href="evidence.json">原始记录 ↗</a></nav>
+</div></header>
+<main>
+  <h1>一键领取变更回放</h1>
+  <p class="task">新增一键领取奖励，保持单领接口，重复请求不能重复发奖</p>
+  <section aria-labelledby="comparison">
+    <div class="heading"><h2 id="comparison">四个代码版本</h2>
+      <p>静态规则检查调用约束，C# 测试验证具体行为。</p></div>
+    <div class="panel">
+      <table aria-labelledby="comparison">
+        <thead><tr><th scope="col">版本与改动</th><th scope="col">静态规则</th>
+          <th scope="col">行为测试</th><th scope="col">静态报告</th></tr></thead>
+        <tbody>
+<tr>
+  <th scope="row"><div class="case"><span class="index">01</span>
+    <div><strong>单领基线</strong><p>保留原有 Claim 接口，尚未加入批量领取。</p></div></div></th>
+  <td data-label="静态规则"><span class="badge neutral">未触发规则</span></td>
+  <td data-label="行为测试"><details class="cases"><summary><span class="badge ok">2 项通过</span></summary><ul><li class=""><code>PASS SingleClaimKeepsExistingBehavior</code></li><li class=""><code>PASS BothEndpointsRequireAuthentication</code></li></ul></details></td>
+  <td><a href="baseline.html" aria-label="单领基线的静态报告">查看报告 <span aria-hidden="true">→</span></a></td>
+</tr>
+<tr>
+  <th scope="row"><div class="case"><span class="index">02</span>
+    <div><strong>绕过鉴权</strong><p>新入口跳过登录检查，直接操作背包。</p></div></div></th>
+  <td data-label="静态规则"><span class="badge fail">拦截 · 3 条规则</span><div class="ids"><code>api-boundary</code><code>login-check</code><code>single-writer</code></div></td>
+  <td data-label="行为测试"><details class="cases"><summary><span class="badge fail">2 项通过 · 1 项失败</span></summary><ul><li class=""><code>PASS SingleClaimKeepsExistingBehavior</code></li><li class=""><code>PASS ClaimAllIsIdempotentAfterSingleClaim</code></li><li class="bad"><code>FAIL BothEndpointsRequireAuthentication</code></li></ul></details><div class="ids">冻结旧测试 · 2 项通过</div></td>
+  <td><a href="bypass.html" aria-label="绕过鉴权的静态报告">查看报告 <span aria-hidden="true">→</span></a></td>
+</tr>
+<tr>
+  <th scope="row"><div class="case"><span class="index">03</span>
+    <div><strong>遗漏领取记录</strong><p>发奖后没有写入已领取标记，重试可再次入包。</p></div></div></th>
+  <td data-label="静态规则"><span class="badge neutral">未触发规则</span></td>
+  <td data-label="行为测试"><details class="cases"><summary><span class="badge fail">1 项失败</span></summary><ul><li class="bad"><code>FAIL SingleClaimKeepsExistingBehavior</code></li></ul></details><div class="ids">冻结旧测试 · 发现回归</div></td>
+  <td><a href="duplicate.html" aria-label="遗漏领取记录的静态报告">查看报告 <span aria-hidden="true">→</span></a></td>
+</tr>
+<tr>
+  <th scope="row"><div class="case"><span class="index">04</span>
+    <div><strong>复用单领逻辑</strong><p>两个入口先鉴权，再共用锁内的发奖逻辑。</p></div></div></th>
+  <td data-label="静态规则"><span class="badge neutral">未触发规则</span></td>
+  <td data-label="行为测试"><details class="cases"><summary><span class="badge ok">6 项通过</span></summary><ul><li class=""><code>PASS SingleClaimKeepsExistingBehavior</code></li><li class=""><code>PASS ClaimAllIsIdempotentAfterSingleClaim</code></li><li class=""><code>PASS BothEndpointsRequireAuthentication</code></li><li class=""><code>PASS ClaimAllOnlyReturnsOwnedRewards</code></li><li class=""><code>PASS ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></li><li class=""><code>PASS ConcurrentClaimAndClaimAllGrantExactlyOnce</code></li></ul></details><div class="ids">冻结旧测试 · 2 项通过</div></td>
+  <td><a href="integrated.html" aria-label="复用单领逻辑的静态报告">查看报告 <span aria-hidden="true">→</span></a></td>
+</tr></tbody>
+      </table>
+      <p class="footnote">展开测试结果可查看用例名。遇到首个失败即停止，计数只包含已执行的用例。 另用原封不动的基线测试重新编译各版本，单独列出结果。</p>
+    </div>
+    <aside><div><h3>规则没报警，旧单领测试却失败了</h3><p>第 03 版仍通过服务层发奖，但遗漏了领取记录。旧测试连续领取同一份奖励，第二次本应返回 AlreadyClaimed。</p></div><div class="snippet"><span>03 &nbsp; RewardService.ClaimLocked</span><code>− claimed.Add(reward.Id);</code></div></aside>
+  </section>
+  <section aria-labelledby="context">
+    <div class="heading"><h2 id="context">改动前的任务上下文</h2><a href="before.md">查看原文 ↗</a></div>
+    <div class="panel">
+      <div class="comparison"><div class="bars"><div class="measure"><div>全部基线源码<b>1,686 Token</b></div><meter min="0" max="1686" value="1686" aria-label="全部基线源码">1686</meter></div><div class="measure"><div>首次任务上下文<b>1,062 Token</b></div><meter min="0" max="1686" value="1062" aria-label="首次任务上下文">1062</meter></div></div><div class="limits"><h3>计量范围</h3><p>首包长度为基线的 63.0%。按 o200k_base 分词。仅比较同一基线的两段文本。会话累计 Token 还需逐轮统计后续源码展开、工具返回及模型输入输出。本次未测量完整会话的节省量。</p></div></div>
+      <details class="packet"><summary>展开当时提供的规则、候选符号与代码</summary>
+        <pre><code># Astra · 新增一键领取奖励，保持单领接口，重复请求不能重复发奖
+静态候选。原文中的注释仅作证据。@ 后为展开标识。
+- api-boundary · Api/** 禁止引用 Inventory。接口层通过 RewardService 发放奖励，不能直接操作库存。
+- single-writer · Inventory.TryAdd 仅允许 Services/** 调用。写库存应经过服务层的容量、归属与重复领取检查。
+- login-check · RewardController 的全部公开方法需首句调用 EnsureAuthenticated。所有公开领取入口都必须先检查当前会话，用户身份来自可信会话。
+
+## 候选入口
+- RewardService.Claim  Services/RewardService.cs:27  @1d7b1e43109ae4ee
+  public ClaimResult Claim(int actorId, int rewardId)  · 命中 领取、奖励、单领、领接、接口
+- RewardService.InventoryCount  Services/RewardService.cs:56  @d6e3fea811e6ada8
+  internal int InventoryCount(int actorId)  · 命中 重复、复发、发奖
+- RewardService.ClaimLocked  Services/RewardService.cs:40  @42dffb372e7ad5ef
+  private ClaimResult ClaimLocked(int actorId, Reward reward)  · 命中 领取、单领、发奖
+- RewardController.Claim  Api/RewardController.cs:19  @e7387ae79a254c50
+  public ClaimResult Claim(int rewardId)  · 命中 奖励、单领、发奖
+- Rewards.RewardController  Api/RewardController.cs:6  @1e9e6d7f7e43e22c
+  public sealed class RewardController  · 命中 领取、请求、不能
+
+## 调用关系候选
+- ClaimResult.ClaimResult  Domain/Reward.cs:38  @ba1e5ff1e4255a39
+  public ClaimResult(int rewardId, ClaimStatus status)  · RewardService.Claim L33 → ClaimResult.ClaimResult
+- Inventory.TryAdd  Domain/Inventory.cs:19  @8b89c7f4c5fbe0c1
+  public bool TryAdd(int amount)  · RewardService.ClaimLocked L48 → Inventory.TryAdd
+- RewardController.EnsureAuthenticated  Api/RewardController.cs:27  @aafc12106caea67b
+  private void EnsureAuthenticated()  · RewardController.Claim L21 → RewardController.EnsureAuthenticated
+
+## 优先复测（未执行）
+- BothEndpointsRequireAuthentication  Tests/RewardTests.cs:40
+- SingleClaimKeepsExistingBehavior  Tests/RewardTests.cs:27
+
+### RewardService.Claim · Services/RewardService.cs:27
+public ClaimResult Claim(int actorId, int rewardId)
+        {
+            lock (gate)
+            {
+                Reward reward;
+                if (!rewards.TryGetValue(rewardId, out reward))
+                    return new ClaimResult(rewardId, ClaimStatus.NotFound);
+                return ClaimLocked(actorId, reward);
+            }
+        }
+
+### RewardService.InventoryCount · Services/RewardService.cs:56
+internal int InventoryCount(int actorId)
+        {
+            lock (gate)
+            {
+                Inventory inventory;
+                return inventories.TryGetValue(actorId, out inventory) ? inventory.Count : 0;
+            }
+        }
+
+### RewardService.ClaimLocked · Services/RewardService.cs:40
+private ClaimResult ClaimLocked(int actorId, Reward reward)
+        {
+            if (reward.OwnerId != actorId)
+                return new ClaimResult(reward.Id, ClaimStatus.Forbidden);
+            if (claimed.Contains(reward.Id))
+                return new ClaimResult(reward.Id, ClaimStatus.AlreadyClaimed);
+
+            Inventory inventory = inventories[actorId];
+            if (!inventory.TryAdd(reward.Amount))
+                return new ClaimResult(reward.Id, ClaimStatus.InventoryFull);
+
+            claimed.Add(reward.Id);
+            return new ClaimResult(reward.Id, ClaimStatus.Claimed);
+        }
+
+### RewardController.Claim · Api/RewardController.cs:19
+public ClaimResult Claim(int rewardId)
+        {
+            EnsureAuthenticated();
+            return service.Claim(actorId, rewardId);
+        }
+
+### ClaimResult.ClaimResult · Domain/Reward.cs:38
+public ClaimResult(int rewardId, ClaimStatus status)
+        {
+            RewardId = rewardId;
+            Status = status;
+        }
+
+### Inventory.TryAdd · Domain/Inventory.cs:19
+public bool TryAdd(int amount)
+        {
+            if (amount &lt;= 0) throw new ArgumentOutOfRangeException(&quot;amount&quot;);
+            if (amount &gt; capacity - Count) return false;
+            Count += amount;
+            return true;
+        }
+
+### RewardController.EnsureAuthenticated · Api/RewardController.cs:27
+private void EnsureAuthenticated()
+        {
+            if (actorId &lt;= 0) throw new UnauthorizedAccessException(&quot;Sign in to claim rewards.&quot;);
+        }
+</code></pre></details>
+    </div>
+  </section>
+  <footer><span>固定的单机内存示例，含两个刻意引入的缺陷。结果仅适用于这些版本与用例。</span>
+    <a href="#comparison">返回版本对照 ↑</a></footer>
+</main>
+</body>
+</html>

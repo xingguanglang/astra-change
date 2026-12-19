@@ -1,0 +1,259 @@
+{
+  "dataset": "synthetic-checkout-v1",
+  "environment": {
+    "system": "Windows",
+    "architecture": "AMD64",
+    "python": "3.12.4",
+    "sqlite": "3.45.3",
+    "tree_sitter": "0.27.0",
+    "csharp": "0.25.0",
+    "astra": "0.3.0",
+    "workers": 1
+  },
+  "query": "Rate0007 BasisPoints 手续费",
+  "budget_chars": 4000,
+  "repeats": 3,
+  "edit": "Pricing/Rate0007.cs",
+  "runs": [
+    {
+      "files": 100,
+      "source_bytes": 27520,
+      "lines": 860,
+      "symbols": 360,
+      "edges": 240,
+      "tests": 60,
+      "ambiguous_calls": 0,
+      "unbound_calls": 60,
+      "parse_errors": 0,
+      "cache": {
+        "cold": {
+          "parsed": 100,
+          "cached": 0
+        },
+        "hot": {
+          "parsed": 0,
+          "cached": 100
+        },
+        "edit": {
+          "parsed": 1,
+          "cached": 99
+        },
+        "memory": {
+          "parsed": 1,
+          "memory_hits": 99
+        }
+      },
+      "affected": 8,
+      "impacted_tests": [
+        "Shop.Checkout0007Tests.PaymentIncludesFee",
+        "Shop.Checkout0007Tests.PreviewIncludesFee"
+      ],
+      "packet_chars": 3042,
+      "full_bodies": 10,
+      "edited_line_visible": true,
+      "ms": {
+        "cold_build": 34.751,
+        "graph": 1.017,
+        "hot_build": 8.197,
+        "edit_build": 10.402,
+        "memory_build": 9.701,
+        "edit_graph": 1.081,
+        "impact": 0.373,
+        "edit_to_impact": 11.856,
+        "plan": 0.624
+      },
+      "samples_ms": {
+        "hot_build": [
+          8.726,
+          8.197,
+          8.134
+        ],
+        "plan": [
+          0.886,
+          0.624,
+          0.604
+        ]
+      }
+    },
+    {
+      "files": 500,
+      "source_bytes": 137600,
+      "lines": 4300,
+      "symbols": 1800,
+      "edges": 1200,
+      "tests": 300,
+      "ambiguous_calls": 0,
+      "unbound_calls": 300,
+      "parse_errors": 0,
+      "cache": {
+        "cold": {
+          "parsed": 500,
+          "cached": 0
+        },
+        "hot": {
+          "parsed": 0,
+          "cached": 500
+        },
+        "edit": {
+          "parsed": 1,
+          "cached": 499
+        },
+        "memory": {
+          "parsed": 1,
+          "memory_hits": 499
+        }
+      },
+      "affected": 8,
+      "impacted_tests": [
+        "Shop.Checkout0007Tests.PaymentIncludesFee",
+        "Shop.Checkout0007Tests.PreviewIncludesFee"
+      ],
+      "packet_chars": 3042,
+      "full_bodies": 10,
+      "edited_line_visible": true,
+      "ms": {
+        "cold_build": 132.262,
+        "graph": 6.182,
+        "hot_build": 38.278,
+        "edit_build": 32.298,
+        "memory_build": 10.404,
+        "edit_graph": 5.543,
+        "impact": 1.638,
+        "edit_to_impact": 39.479,
+        "plan": 2.72
+      },
+      "samples_ms": {
+        "hot_build": [
+          42.75,
+          38.062,
+          38.278
+        ],
+        "plan": [
+          2.761,
+          2.507,
+          2.72
+        ]
+      }
+    },
+    {
+      "files": 1000,
+      "source_bytes": 275200,
+      "lines": 8600,
+      "symbols": 3600,
+      "edges": 2400,
+      "tests": 600,
+      "ambiguous_calls": 0,
+      "unbound_calls": 600,
+      "parse_errors": 0,
+      "cache": {
+        "cold": {
+          "parsed": 1000,
+          "cached": 0
+        },
+        "hot": {
+          "parsed": 0,
+          "cached": 1000
+        },
+        "edit": {
+          "parsed": 1,
+          "cached": 999
+        },
+        "memory": {
+          "parsed": 1,
+          "memory_hits": 999
+        }
+      },
+      "affected": 8,
+      "impacted_tests": [
+        "Shop.Checkout0007Tests.PaymentIncludesFee",
+        "Shop.Checkout0007Tests.PreviewIncludesFee"
+      ],
+      "packet_chars": 3042,
+      "full_bodies": 10,
+      "edited_line_visible": true,
+      "ms": {
+        "cold_build": 233.468,
+        "graph": 11.099,
+        "hot_build": 76.857,
+        "edit_build": 58.218,
+        "memory_build": 12.642,
+        "edit_graph": 12.799,
+        "impact": 3.507,
+        "edit_to_impact": 74.524,
+        "plan": 5.668
+      },
+      "samples_ms": {
+        "hot_build": [
+          85.297,
+          76.857,
+          74.051
+        ],
+        "plan": [
+          5.267,
+          5.668,
+          6.373
+        ]
+      }
+    },
+    {
+      "files": 2000,
+      "source_bytes": 550400,
+      "lines": 17200,
+      "symbols": 7200,
+      "edges": 4800,
+      "tests": 1200,
+      "ambiguous_calls": 0,
+      "unbound_calls": 1200,
+      "parse_errors": 0,
+      "cache": {
+        "cold": {
+          "parsed": 2000,
+          "cached": 0
+        },
+        "hot": {
+          "parsed": 0,
+          "cached": 2000
+        },
+        "edit": {
+          "parsed": 1,
+          "cached": 1999
+        },
+        "memory": {
+          "parsed": 1,
+          "memory_hits": 1999
+        }
+      },
+      "affected": 8,
+      "impacted_tests": [
+        "Shop.Checkout0007Tests.PaymentIncludesFee",
+        "Shop.Checkout0007Tests.PreviewIncludesFee"
+      ],
+      "packet_chars": 3042,
+      "full_bodies": 10,
+      "edited_line_visible": true,
+      "ms": {
+        "cold_build": 489.02,
+        "graph": 31.971,
+        "hot_build": 157.693,
+        "edit_build": 108.146,
+        "memory_build": 13.618,
+        "edit_graph": 39.938,
+        "impact": 6.924,
+        "edit_to_impact": 155.008,
+        "plan": 10.426
+      },
+      "samples_ms": {
+        "hot_build": [
+          169.168,
+          146.904,
+          157.693
+        ],
+        "plan": [
+          10.998,
+          10.426,
+          10.018
+        ]
+      }
+    }
+  ]
+}

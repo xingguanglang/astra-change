@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "astra-change"
+version = "0.3.0"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["csharp", "mcp", "roslyn", "regression-testing", "code-analysis"]
+description = "Local, evidence-based C# change planning, impact analysis and architecture checks"
+requires-python = ">=3.12"
+dependencies = ["tree-sitter==0.27.0", "tree-sitter-c-sharp==0.25.0"]
+
+[project.optional-dependencies]
+tokens = ["tiktoken==0.14.0"]
+mcp = ["mcp==1.30.0"]
+
+[project.scripts]
+astra = "astra.cli:main"
+astra-mcp = "astra.mcp_server:main"
+astra-team = "astra.team_entry:main"
+
+[project.urls]
+Homepage = "https://github.com/xingguanglang/astra-change"
+Documentation = "https://github.com/xingguanglang/astra-change/blob/main/docs/guide.md"
+Issues = "https://github.com/xingguanglang/astra-change/issues"
+
+[tool.setuptools]
+packages = ["astra"]
+py-modules = ["retrieval", "skeleton"]
+
+[tool.setuptools.package-data]
+astra = ["roslyn/Bindings.cs"]

@@ -1,0 +1,826 @@
+{
+  "fixture_sha256": {
+    "Api/RewardController.cs": "55a892477d91d2c495c932ca46a2c2d0fb690a69aa918ceb719eef7db76f7def",
+    "Domain/Inventory.cs": "36e42a71cdce3f796a4622554c3b76a0600efb196724a33dad2c5549d1b3cbdc",
+    "Domain/Reward.cs": "ca3bf2ec05887f9dd77ce876524945f987bf921b7be0d095cc68d73f400fffea",
+    "Services/RewardService.cs": "b738cbbd547f4e7418e87f2dd451faac27c886e20ad13a6d91d83a63cdd1332a",
+    "Tests/RewardTests.cs": "3072cb297e0cb2b0a7db5bc0b37f383d5dc55019e2a28fa1c202164e4e52fd2f"
+  },
+  "test_class": "Astra.Rewards.RewardTests",
+  "baseline": {
+    "BothEndpointsRequireAuthentication": "PASS",
+    "ClaimAllIsIdempotentAfterSingleClaim": "PASS",
+    "ClaimAllOnlyReturnsOwnedRewards": "PASS",
+    "ClaimAllSkipsOversizedRewardWithoutConsumingIt": "PASS",
+    "ConcurrentClaimAndClaimAllGrantExactlyOnce": "PASS",
+    "SingleClaimKeepsExistingBehavior": "PASS"
+  },
+  "unit_ms": 1000,
+  "measured_latency": false,
+  "prior_lines": [
+    {
+      "path": "Api/RewardController.cs",
+      "line": 35,
+      "names": [
+        "guest"
+      ]
+    },
+    {
+      "path": "Domain/Inventory.cs",
+      "line": 22,
+      "names": [
+        "exact_fit",
+        "overflow"
+      ]
+    },
+    {
+      "path": "Domain/Inventory.cs",
+      "line": 23,
+      "names": [
+        "quantity"
+      ]
+    },
+    {
+      "path": "Domain/Reward.cs",
+      "line": 14,
+      "names": [
+        "zero_id"
+      ]
+    },
+    {
+      "path": "Services/RewardService.cs",
+      "line": 33,
+      "names": [
+        "missing"
+      ]
+    },
+    {
+      "path": "Services/RewardService.cs",
+      "line": 46,
+      "names": [
+        "batch_owner"
+      ]
+    },
+    {
+      "path": "Services/RewardService.cs",
+      "line": 57,
+      "names": [
+        "ownership"
+      ]
+    },
+    {
+      "path": "Services/RewardService.cs",
+      "line": 65,
+      "names": [
+        "duplicate"
+      ]
+    }
+  ],
+  "comparisons": 12,
+  "excluded": [
+    {
+      "path": "Api/RewardController.cs",
+      "line": 35,
+      "start": 1226,
+      "expression": "actorId <= 0",
+      "old": "<=",
+      "new": ">",
+      "prior": [
+        "guest"
+      ]
+    },
+    {
+      "path": "Domain/Inventory.cs",
+      "line": 22,
+      "start": 704,
+      "expression": "amount > capacity - Count",
+      "old": ">",
+      "new": "<=",
+      "prior": [
+        "exact_fit",
+        "overflow"
+      ]
+    },
+    {
+      "path": "Domain/Reward.cs",
+      "line": 14,
+      "start": 377,
+      "expression": "id <= 0",
+      "old": "<=",
+      "new": ">",
+      "prior": [
+        "zero_id"
+      ]
+    },
+    {
+      "path": "Services/RewardService.cs",
+      "line": 46,
+      "start": 1955,
+      "expression": "reward.OwnerId == actorId",
+      "old": "==",
+      "new": "!=",
+      "prior": [
+        "batch_owner"
+      ]
+    }
+  ],
+  "mutants": 8,
+  "complete": 8,
+  "unresolved": 0,
+  "full_hits": 8,
+  "summary": [
+    {
+      "k": 1,
+      "alphabetical_hits": 6,
+      "random_expected_hits": 7.666666666666667,
+      "static_hits": 6,
+      "observed_hits": 8
+    },
+    {
+      "k": 2,
+      "alphabetical_hits": 8,
+      "random_expected_hits": 8.0,
+      "static_hits": 8,
+      "observed_hits": 8
+    },
+    {
+      "k": 3,
+      "alphabetical_hits": 8,
+      "random_expected_hits": 8.0,
+      "static_hits": 8,
+      "observed_hits": 8
+    }
+  ],
+  "cases": [
+    {
+      "path": "Api/RewardController.cs",
+      "line": 13,
+      "start": 403,
+      "expression": "service == null",
+      "old": "==",
+      "new": "!=",
+      "batches": [
+        {
+          "k": 1,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 1.0
+        },
+        {
+          "k": 2,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 1.0
+        },
+        {
+          "k": 3,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 1.0
+        }
+      ],
+      "observed_by": [
+        "BothEndpointsRequireAuthentication",
+        "ClaimAllIsIdempotentAfterSingleClaim",
+        "ClaimAllOnlyReturnsOwnedRewards",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce",
+        "SingleClaimKeepsExistingBehavior"
+      ],
+      "status": "detected",
+      "outcomes": {
+        "BothEndpointsRequireAuthentication": "FAIL",
+        "ClaimAllIsIdempotentAfterSingleClaim": "FAIL",
+        "ClaimAllOnlyReturnsOwnedRewards": "FAIL",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt": "FAIL",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce": "FAIL",
+        "SingleClaimKeepsExistingBehavior": "FAIL"
+      }
+    },
+    {
+      "path": "Domain/Inventory.cs",
+      "line": 12,
+      "start": 291,
+      "expression": "capacity < 0",
+      "old": "<",
+      "new": ">=",
+      "batches": [
+        {
+          "k": 1,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 1.0
+        },
+        {
+          "k": 2,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 1.0
+        },
+        {
+          "k": 3,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 1.0
+        }
+      ],
+      "observed_by": [
+        "BothEndpointsRequireAuthentication",
+        "ClaimAllIsIdempotentAfterSingleClaim",
+        "ClaimAllOnlyReturnsOwnedRewards",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce",
+        "SingleClaimKeepsExistingBehavior"
+      ],
+      "status": "detected",
+      "outcomes": {
+        "BothEndpointsRequireAuthentication": "FAIL",
+        "ClaimAllIsIdempotentAfterSingleClaim": "FAIL",
+        "ClaimAllOnlyReturnsOwnedRewards": "FAIL",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt": "FAIL",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce": "FAIL",
+        "SingleClaimKeepsExistingBehavior": "FAIL"
+      }
+    },
+    {
+      "path": "Domain/Inventory.cs",
+      "line": 21,
+      "start": 626,
+      "expression": "amount <= 0",
+      "old": "<=",
+      "new": ">",
+      "batches": [
+        {
+          "k": 1,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed": [
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed_hit": true,
+          "hit": false,
+          "alphabetical_hit": false,
+          "random_probability": 0.8333333333333334
+        },
+        {
+          "k": 2,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed": [
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 1.0
+        },
+        {
+          "k": 3,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed": [
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 1.0
+        }
+      ],
+      "observed_by": [
+        "ClaimAllIsIdempotentAfterSingleClaim",
+        "ClaimAllOnlyReturnsOwnedRewards",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce",
+        "SingleClaimKeepsExistingBehavior"
+      ],
+      "status": "detected",
+      "outcomes": {
+        "BothEndpointsRequireAuthentication": "PASS",
+        "ClaimAllIsIdempotentAfterSingleClaim": "FAIL",
+        "ClaimAllOnlyReturnsOwnedRewards": "FAIL",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt": "FAIL",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce": "FAIL",
+        "SingleClaimKeepsExistingBehavior": "FAIL"
+      }
+    },
+    {
+      "path": "Domain/Reward.cs",
+      "line": 15,
+      "start": 452,
+      "expression": "ownerId <= 0",
+      "old": "<=",
+      "new": ">",
+      "batches": [
+        {
+          "k": 1,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 1.0
+        },
+        {
+          "k": 2,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 1.0
+        },
+        {
+          "k": 3,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 1.0
+        }
+      ],
+      "observed_by": [
+        "BothEndpointsRequireAuthentication",
+        "ClaimAllIsIdempotentAfterSingleClaim",
+        "ClaimAllOnlyReturnsOwnedRewards",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce",
+        "SingleClaimKeepsExistingBehavior"
+      ],
+      "status": "detected",
+      "outcomes": {
+        "BothEndpointsRequireAuthentication": "FAIL",
+        "ClaimAllIsIdempotentAfterSingleClaim": "FAIL",
+        "ClaimAllOnlyReturnsOwnedRewards": "FAIL",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt": "FAIL",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce": "FAIL",
+        "SingleClaimKeepsExistingBehavior": "FAIL"
+      }
+    },
+    {
+      "path": "Domain/Reward.cs",
+      "line": 16,
+      "start": 531,
+      "expression": "amount <= 0",
+      "old": "<=",
+      "new": ">",
+      "batches": [
+        {
+          "k": 1,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 1.0
+        },
+        {
+          "k": 2,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 1.0
+        },
+        {
+          "k": 3,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 1.0
+        }
+      ],
+      "observed_by": [
+        "BothEndpointsRequireAuthentication",
+        "ClaimAllIsIdempotentAfterSingleClaim",
+        "ClaimAllOnlyReturnsOwnedRewards",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce",
+        "SingleClaimKeepsExistingBehavior"
+      ],
+      "status": "detected",
+      "outcomes": {
+        "BothEndpointsRequireAuthentication": "FAIL",
+        "ClaimAllIsIdempotentAfterSingleClaim": "FAIL",
+        "ClaimAllOnlyReturnsOwnedRewards": "FAIL",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt": "FAIL",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce": "FAIL",
+        "SingleClaimKeepsExistingBehavior": "FAIL"
+      }
+    },
+    {
+      "path": "Services/RewardService.cs",
+      "line": 16,
+      "start": 666,
+      "expression": "capacityPerPlayer < 0",
+      "old": "<",
+      "new": ">=",
+      "batches": [
+        {
+          "k": 1,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 1.0
+        },
+        {
+          "k": 2,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 1.0
+        },
+        {
+          "k": 3,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 1.0
+        }
+      ],
+      "observed_by": [
+        "BothEndpointsRequireAuthentication",
+        "ClaimAllIsIdempotentAfterSingleClaim",
+        "ClaimAllOnlyReturnsOwnedRewards",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce",
+        "SingleClaimKeepsExistingBehavior"
+      ],
+      "status": "detected",
+      "outcomes": {
+        "BothEndpointsRequireAuthentication": "FAIL",
+        "ClaimAllIsIdempotentAfterSingleClaim": "FAIL",
+        "ClaimAllOnlyReturnsOwnedRewards": "FAIL",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt": "FAIL",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce": "FAIL",
+        "SingleClaimKeepsExistingBehavior": "FAIL"
+      }
+    },
+    {
+      "path": "Services/RewardService.cs",
+      "line": 17,
+      "start": 754,
+      "expression": "grants == null",
+      "old": "==",
+      "new": "!=",
+      "batches": [
+        {
+          "k": 1,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 1.0
+        },
+        {
+          "k": 2,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 1.0
+        },
+        {
+          "k": 3,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 1.0
+        }
+      ],
+      "observed_by": [
+        "BothEndpointsRequireAuthentication",
+        "ClaimAllIsIdempotentAfterSingleClaim",
+        "ClaimAllOnlyReturnsOwnedRewards",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce",
+        "SingleClaimKeepsExistingBehavior"
+      ],
+      "status": "detected",
+      "outcomes": {
+        "BothEndpointsRequireAuthentication": "FAIL",
+        "ClaimAllIsIdempotentAfterSingleClaim": "FAIL",
+        "ClaimAllOnlyReturnsOwnedRewards": "FAIL",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt": "FAIL",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce": "FAIL",
+        "SingleClaimKeepsExistingBehavior": "FAIL"
+      }
+    },
+    {
+      "path": "Services/RewardService.cs",
+      "line": 56,
+      "start": 2374,
+      "expression": "reward.OwnerId != actorId",
+      "old": "!=",
+      "new": "==",
+      "batches": [
+        {
+          "k": 1,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed": [
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed_hit": true,
+          "hit": false,
+          "alphabetical_hit": false,
+          "random_probability": 0.8333333333333334
+        },
+        {
+          "k": 2,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed": [
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 1.0
+        },
+        {
+          "k": 3,
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed": [
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 1.0
+        }
+      ],
+      "observed_by": [
+        "ClaimAllIsIdempotentAfterSingleClaim",
+        "ClaimAllOnlyReturnsOwnedRewards",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce",
+        "SingleClaimKeepsExistingBehavior"
+      ],
+      "status": "detected",
+      "outcomes": {
+        "BothEndpointsRequireAuthentication": "PASS",
+        "ClaimAllIsIdempotentAfterSingleClaim": "FAIL",
+        "ClaimAllOnlyReturnsOwnedRewards": "FAIL",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt": "FAIL",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce": "FAIL",
+        "SingleClaimKeepsExistingBehavior": "FAIL"
+      }
+    }
+  ]
+}

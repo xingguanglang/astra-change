@@ -1,0 +1,92 @@
+{
+  "ardalis/GuardClauses": {
+    "revision": "7a5cbc075fe80066682359b2d086ad3b86864c44",
+    "summary": {
+      "cases": 12,
+      "source_top5_hits": 9,
+      "symbol_top5_hits": 10,
+      "old_line_hits": {
+        "windows": 6,
+        "symbols": 9,
+        "hybrid": 7
+      },
+      "file_versions": 650,
+      "parse_errors": 0,
+      "packing_errors": 0
+    },
+    "commits": [
+      "5434b262a40ba26dae6e7f2cc93c6097b9cc4824",
+      "f96b823e4228252b2927cce3effa550c16b558a5",
+      "fbe4c3d7415b694eca5febcde47603ebaea289e2",
+      "08d3340051d63b76f6de0e4d4c7f3fb69645e009",
+      "6186c68df5af66c7f92841ddbb1e457bb25266c5",
+      "b4771e5567fc916dd343717f4c946ffe43b7a8bb",
+      "04f04876641f683e468305e28ae0ba0edf0cf033",
+      "76a6a4de90a074caf4ac0f613a37eaae3f40919f",
+      "901616c608760843c52ed1d6fa0ee9d0dc336859",
+      "8d227b43ccccf3a9794a682874d8cf0599817e47",
+      "85dd2323ba5c75e0842e1f148a29c30d29296f49",
+      "4fa5c69a7c418619ca70391aec2abae4473628e6"
+    ]
+  },
+  "Humanizr/Humanizer": {
+    "revision": "2af006adb52d9697a00e5efee4a9a29a3b558a84",
+    "summary": {
+      "cases": 12,
+      "source_top5_hits": 6,
+      "symbol_top5_hits": 5,
+      "old_line_hits": {
+        "windows": 2,
+        "symbols": 0,
+        "hybrid": 2
+      },
+      "file_versions": 8686,
+      "parse_errors": 24,
+      "packing_errors": 0
+    },
+    "commits": [
+      "0f2420becbd59ea41c8f0d8725659f1da5a1260f",
+      "10f7bd3368d3d2f2fb9f7da8ac37a910da859715",
+      "ad458c4d0d02f56176a703130df2a4b5ba696e7f",
+      "755626ef365947f55d720e819d3cca905553c03b",
+      "3e06e140a6adec85f650a90abafe11f960d9a5b2",
+      "81836ba5c0fbe33fca0ef7ec6a9ad86e2d9dea8d",
+      "087cde3f5de637a2a8e6bbaacd7451a9f5f28e28",
+      "146d74c025b80fa615bd8660f3c4c4949f61ac56",
+      "54501f260d823adb11085f6ae663af4d47db861a",
+      "03ba60a309c996e2fccf4712da57ebc0d237b8c4",
+      "a137fdbd2678d9f8acab7f812ecebe8dafa1b850",
+      "cec5a34ce9120f0d8a42e98ab616e641c8d70a91"
+    ]
+  },
+  "FluentValidation/FluentValidation": {
+    "revision": "5903fa65863ec66dabf10646b9c09b33130a03e8",
+    "summary": {
+      "cases": 12,
+      "source_top5_hits": 8,
+      "symbol_top5_hits": 9,
+      "old_line_hits": {
+        "windows": 4,
+        "symbols": 5,
+        "hybrid": 5
+      },
+      "file_versions": 2615,
+      "parse_errors": 0,
+      "packing_errors": 0
+    },
+    "commits": [
+      "f7fab32616087cff42682a3ff7b27bdc148ccbf3",
+      "a8ca6ac3e7f35da9448a28e0ab84ae914cca4fb1",
+      "82348e50e1d4a74ae9b93d29b4a10a7118c81286",
+      "ef4933f197829f8b6689e83ac82159400cd88901",
+      "57061a26d18bc278d09168aebfc4f46126268344",
+      "fa9787a0d4fd0c0b99f9682292d76d5ad97ba6cb",
+      "0f02e0aaabbf1812c87d23865c723e952d39c927",
+      "943979089b55664ceb8390547ea1eb84ee99252a",
+      "4984ff538e26b03c296f1fbc41085e9d6d687206",
+      "ef930119a1dbc34ae84dbd438b4f48b3c51bd485",
+      "f5ccb17ae8e21651f9061a9c2d60712eb7348821",
+      "4c3791228dcb2442fc985a2238f312a7eaba3a31"
+    ]
+  }
+}

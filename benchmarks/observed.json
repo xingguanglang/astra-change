@@ -1,0 +1,328 @@
+{
+  "schema": 1,
+  "hashes": {
+    "Api/RewardController.cs": "55a892477d91d2c495c932ca46a2c2d0fb690a69aa918ceb719eef7db76f7def",
+    "Domain/Inventory.cs": "36e42a71cdce3f796a4622554c3b76a0600efb196724a33dad2c5549d1b3cbdc",
+    "Domain/Reward.cs": "ca3bf2ec05887f9dd77ce876524945f987bf921b7be0d095cc68d73f400fffea",
+    "Services/RewardService.cs": "b738cbbd547f4e7418e87f2dd451faac27c886e20ad13a6d91d83a63cdd1332a",
+    "Tests/RewardTests.cs": "3072cb297e0cb2b0a7db5bc0b37f383d5dc55019e2a28fa1c202164e4e52fd2f"
+  },
+  "tests": {
+    "Astra.Rewards.RewardTests.BothEndpointsRequireAuthentication": {
+      "Api/RewardController.cs": [
+        13,
+        14,
+        15,
+        21,
+        28,
+        35
+      ],
+      "Domain/Inventory.cs": [
+        12,
+        13
+      ],
+      "Domain/Reward.cs": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "Services/RewardService.cs": [
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        72,
+        74,
+        75
+      ]
+    },
+    "Astra.Rewards.RewardTests.ClaimAllIsIdempotentAfterSingleClaim": {
+      "Api/RewardController.cs": [
+        13,
+        14,
+        15,
+        21,
+        22,
+        28,
+        29,
+        35
+      ],
+      "Domain/Inventory.cs": [
+        12,
+        13,
+        21,
+        22,
+        23,
+        24
+      ],
+      "Domain/Reward.cs": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        40,
+        41
+      ],
+      "Services/RewardService.cs": [
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        29,
+        31,
+        32,
+        34,
+        41,
+        43,
+        44,
+        46,
+        47,
+        49,
+        56,
+        58,
+        59,
+        61,
+        62,
+        65,
+        66,
+        72,
+        74,
+        75
+      ]
+    },
+    "Astra.Rewards.RewardTests.ClaimAllOnlyReturnsOwnedRewards": {
+      "Api/RewardController.cs": [
+        13,
+        14,
+        15,
+        21,
+        22,
+        28,
+        29,
+        35
+      ],
+      "Domain/Inventory.cs": [
+        12,
+        13,
+        21,
+        22,
+        23,
+        24
+      ],
+      "Domain/Reward.cs": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        40,
+        41
+      ],
+      "Services/RewardService.cs": [
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        29,
+        31,
+        32,
+        34,
+        41,
+        43,
+        44,
+        46,
+        47,
+        49,
+        56,
+        57,
+        58,
+        61,
+        62,
+        65,
+        66,
+        72,
+        74,
+        75
+      ]
+    },
+    "Astra.Rewards.RewardTests.ClaimAllSkipsOversizedRewardWithoutConsumingIt": {
+      "Api/RewardController.cs": [
+        13,
+        14,
+        15,
+        21,
+        22,
+        28,
+        29,
+        35
+      ],
+      "Domain/Inventory.cs": [
+        12,
+        13,
+        21,
+        22,
+        23,
+        24
+      ],
+      "Domain/Reward.cs": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        40,
+        41
+      ],
+      "Services/RewardService.cs": [
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        29,
+        31,
+        32,
+        34,
+        41,
+        43,
+        44,
+        46,
+        47,
+        49,
+        56,
+        58,
+        61,
+        62,
+        63,
+        65,
+        66,
+        72,
+        74,
+        75
+      ]
+    },
+    "Astra.Rewards.RewardTests.ConcurrentClaimAndClaimAllGrantExactlyOnce": {
+      "Api/RewardController.cs": [
+        13,
+        14,
+        15,
+        21,
+        22,
+        28,
+        29,
+        35
+      ],
+      "Domain/Inventory.cs": [
+        12,
+        13,
+        21,
+        22,
+        23,
+        24
+      ],
+      "Domain/Reward.cs": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        40,
+        41
+      ],
+      "Services/RewardService.cs": [
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        29,
+        31,
+        32,
+        34,
+        41,
+        43,
+        44,
+        46,
+        47,
+        49,
+        56,
+        58,
+        59,
+        61,
+        62,
+        65,
+        66,
+        72,
+        74,
+        75
+      ]
+    },
+    "Astra.Rewards.RewardTests.SingleClaimKeepsExistingBehavior": {
+      "Api/RewardController.cs": [
+        13,
+        14,
+        15,
+        21,
+        22,
+        35
+      ],
+      "Domain/Inventory.cs": [
+        12,
+        13,
+        21,
+        22,
+        23,
+        24
+      ],
+      "Domain/Reward.cs": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        40,
+        41
+      ],
+      "Services/RewardService.cs": [
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        29,
+        31,
+        32,
+        33,
+        34,
+        56,
+        58,
+        59,
+        61,
+        62,
+        65,
+        66,
+        72,
+        74,
+        75
+      ]
+    }
+  }
+}

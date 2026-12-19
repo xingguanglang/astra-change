@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "mode": "scripted_git_worktrees",
+  "model_calls": 0,
+  "csharp_executed": false,
+  "workers": [
+    "codex",
+    "claude",
+    "antigravity"
+  ],
+  "different_methods": {
+    "overlap": {
+      "path": "DeliveryFees.cs",
+      "agents": [
+        "codex",
+        "claude",
+        "antigravity"
+      ]
+    },
+    "edits": {
+      "codex": "Standard",
+      "claude": "Express",
+      "antigravity": "Pickup"
+    },
+    "preview": "ready",
+    "preview_ref_unchanged": true,
+    "status": "merged",
+    "integrated_cents": {
+      "Standard": 120,
+      "Express": 300,
+      "Pickup": 25
+    },
+    "fast_forwarded": [
+      "codex",
+      "claude",
+      "antigravity"
+    ]
+  },
+  "same_line": {
+    "overlap": {
+      "path": "DeliveryFees.cs",
+      "agents": [
+        "codex",
+        "claude",
+        "antigravity"
+      ]
+    },
+    "method": "Standard",
+    "proposed_cents": {
+      "codex": 130,
+      "claude": 140,
+      "antigravity": 150
+    },
+    "status": "conflict",
+    "conflicts": [
+      "DeliveryFees.cs"
+    ],
+    "integration_ref_unchanged": true,
+    "worker_commits_preserved": true
+  },
+  "main": {
+    "head_unchanged": true,
+    "worktree_unchanged": true
+  }
+}

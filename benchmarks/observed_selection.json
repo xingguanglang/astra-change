@@ -1,0 +1,1929 @@
+{
+  "fixture_sha256": {
+    "Api/RewardController.cs": "55a892477d91d2c495c932ca46a2c2d0fb690a69aa918ceb719eef7db76f7def",
+    "Domain/Inventory.cs": "36e42a71cdce3f796a4622554c3b76a0600efb196724a33dad2c5549d1b3cbdc",
+    "Domain/Reward.cs": "ca3bf2ec05887f9dd77ce876524945f987bf921b7be0d095cc68d73f400fffea",
+    "Services/RewardService.cs": "b738cbbd547f4e7418e87f2dd451faac27c886e20ad13a6d91d83a63cdd1332a",
+    "Tests/RewardTests.cs": "3072cb297e0cb2b0a7db5bc0b37f383d5dc55019e2a28fa1c202164e4e52fd2f"
+  },
+  "test_class": "Astra.Rewards.RewardTests",
+  "baseline": {
+    "BothEndpointsRequireAuthentication": "PASS",
+    "ClaimAllIsIdempotentAfterSingleClaim": "PASS",
+    "ClaimAllOnlyReturnsOwnedRewards": "PASS",
+    "ClaimAllSkipsOversizedRewardWithoutConsumingIt": "PASS",
+    "ConcurrentClaimAndClaimAllGrantExactlyOnce": "PASS",
+    "SingleClaimKeepsExistingBehavior": "PASS"
+  },
+  "exploratory": true,
+  "unit_ms": 1000,
+  "measured_latency": false,
+  "mutants": 9,
+  "full_hits": 8,
+  "summary": [
+    {
+      "k": 1,
+      "alphabetical_hits": 1,
+      "random_expected_hits": 2.5,
+      "static_hits": 1,
+      "observed_hits": 6
+    },
+    {
+      "k": 2,
+      "alphabetical_hits": 4,
+      "random_expected_hits": 4.2,
+      "static_hits": 4,
+      "observed_hits": 6
+    },
+    {
+      "k": 3,
+      "alphabetical_hits": 6,
+      "random_expected_hits": 5.4,
+      "static_hits": 6,
+      "observed_hits": 7
+    }
+  ],
+  "cases": [
+    {
+      "name": "guest",
+      "path": "Api/RewardController.cs",
+      "old": "actorId <= 0",
+      "new": "actorId < 0",
+      "batches": [
+        {
+          "k": 1,
+          "selected": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Api/RewardController.cs",
+              "line": 33,
+              "name": "Astra.Rewards.RewardController.EnsureAuthenticated",
+              "signature": "private void EnsureAuthenticated()"
+            }
+          ],
+          "gains": [
+            1
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed_gains": [
+            1
+          ],
+          "old_lines": {
+            "BothEndpointsRequireAuthentication": [
+              {
+                "path": "Api/RewardController.cs",
+                "line": 35
+              }
+            ],
+            "ClaimAllIsIdempotentAfterSingleClaim": [
+              {
+                "path": "Api/RewardController.cs",
+                "line": 35
+              }
+            ],
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Api/RewardController.cs",
+                "line": 35
+              }
+            ],
+            "ClaimAllSkipsOversizedRewardWithoutConsumingIt": [
+              {
+                "path": "Api/RewardController.cs",
+                "line": 35
+              }
+            ],
+            "ConcurrentClaimAndClaimAllGrantExactlyOnce": [
+              {
+                "path": "Api/RewardController.cs",
+                "line": 35
+              }
+            ],
+            "SingleClaimKeepsExistingBehavior": [
+              {
+                "path": "Api/RewardController.cs",
+                "line": 35
+              }
+            ]
+          },
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 0.16666666666666663
+        },
+        {
+          "k": 2,
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Api/RewardController.cs",
+              "line": 33,
+              "name": "Astra.Rewards.RewardController.EnsureAuthenticated",
+              "signature": "private void EnsureAuthenticated()"
+            }
+          ],
+          "gains": [
+            1,
+            0
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed_gains": [
+            1,
+            0
+          ],
+          "old_lines": {
+            "BothEndpointsRequireAuthentication": [
+              {
+                "path": "Api/RewardController.cs",
+                "line": 35
+              }
+            ],
+            "ClaimAllIsIdempotentAfterSingleClaim": [
+              {
+                "path": "Api/RewardController.cs",
+                "line": 35
+              }
+            ],
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Api/RewardController.cs",
+                "line": 35
+              }
+            ],
+            "ClaimAllSkipsOversizedRewardWithoutConsumingIt": [
+              {
+                "path": "Api/RewardController.cs",
+                "line": 35
+              }
+            ],
+            "ConcurrentClaimAndClaimAllGrantExactlyOnce": [
+              {
+                "path": "Api/RewardController.cs",
+                "line": 35
+              }
+            ],
+            "SingleClaimKeepsExistingBehavior": [
+              {
+                "path": "Api/RewardController.cs",
+                "line": 35
+              }
+            ]
+          },
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 0.33333333333333337
+        },
+        {
+          "k": 3,
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Api/RewardController.cs",
+              "line": 33,
+              "name": "Astra.Rewards.RewardController.EnsureAuthenticated",
+              "signature": "private void EnsureAuthenticated()"
+            }
+          ],
+          "gains": [
+            1,
+            0,
+            0
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed_gains": [
+            1,
+            0,
+            0
+          ],
+          "old_lines": {
+            "BothEndpointsRequireAuthentication": [
+              {
+                "path": "Api/RewardController.cs",
+                "line": 35
+              }
+            ],
+            "ClaimAllIsIdempotentAfterSingleClaim": [
+              {
+                "path": "Api/RewardController.cs",
+                "line": 35
+              }
+            ],
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Api/RewardController.cs",
+                "line": 35
+              }
+            ],
+            "ClaimAllSkipsOversizedRewardWithoutConsumingIt": [
+              {
+                "path": "Api/RewardController.cs",
+                "line": 35
+              }
+            ],
+            "ConcurrentClaimAndClaimAllGrantExactlyOnce": [
+              {
+                "path": "Api/RewardController.cs",
+                "line": 35
+              }
+            ],
+            "SingleClaimKeepsExistingBehavior": [
+              {
+                "path": "Api/RewardController.cs",
+                "line": 35
+              }
+            ]
+          },
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 0.5
+        }
+      ],
+      "outcomes": {
+        "BothEndpointsRequireAuthentication": "FAIL",
+        "ClaimAllIsIdempotentAfterSingleClaim": "PASS",
+        "ClaimAllOnlyReturnsOwnedRewards": "PASS",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt": "PASS",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce": "PASS",
+        "SingleClaimKeepsExistingBehavior": "PASS"
+      }
+    },
+    {
+      "name": "duplicate",
+      "path": "Services/RewardService.cs",
+      "old": "claimed.Add(reward.Id);",
+      "new": "claimed.Remove(reward.Id);",
+      "batches": [
+        {
+          "k": 1,
+          "selected": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Services/RewardService.cs",
+              "line": 54,
+              "name": "Astra.Rewards.RewardService.ClaimLocked",
+              "signature": "private ClaimResult ClaimLocked(int actorId, Reward reward)"
+            }
+          ],
+          "gains": [
+            1
+          ],
+          "observed": [
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed_gains": [
+            1
+          ],
+          "old_lines": {
+            "ClaimAllIsIdempotentAfterSingleClaim": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 65
+              }
+            ],
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 65
+              }
+            ],
+            "ClaimAllSkipsOversizedRewardWithoutConsumingIt": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 65
+              }
+            ],
+            "ConcurrentClaimAndClaimAllGrantExactlyOnce": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 65
+              }
+            ],
+            "SingleClaimKeepsExistingBehavior": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 65
+              }
+            ]
+          },
+          "observed_hit": true,
+          "hit": false,
+          "alphabetical_hit": false,
+          "random_probability": 0.5
+        },
+        {
+          "k": 2,
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Services/RewardService.cs",
+              "line": 54,
+              "name": "Astra.Rewards.RewardService.ClaimLocked",
+              "signature": "private ClaimResult ClaimLocked(int actorId, Reward reward)"
+            }
+          ],
+          "gains": [
+            1,
+            0
+          ],
+          "observed": [
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed_gains": [
+            1,
+            0
+          ],
+          "old_lines": {
+            "ClaimAllIsIdempotentAfterSingleClaim": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 65
+              }
+            ],
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 65
+              }
+            ],
+            "ClaimAllSkipsOversizedRewardWithoutConsumingIt": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 65
+              }
+            ],
+            "ConcurrentClaimAndClaimAllGrantExactlyOnce": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 65
+              }
+            ],
+            "SingleClaimKeepsExistingBehavior": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 65
+              }
+            ]
+          },
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 0.8
+        },
+        {
+          "k": 3,
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Services/RewardService.cs",
+              "line": 54,
+              "name": "Astra.Rewards.RewardService.ClaimLocked",
+              "signature": "private ClaimResult ClaimLocked(int actorId, Reward reward)"
+            }
+          ],
+          "gains": [
+            1,
+            0,
+            0
+          ],
+          "observed": [
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed_gains": [
+            1,
+            0,
+            0
+          ],
+          "old_lines": {
+            "ClaimAllIsIdempotentAfterSingleClaim": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 65
+              }
+            ],
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 65
+              }
+            ],
+            "ClaimAllSkipsOversizedRewardWithoutConsumingIt": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 65
+              }
+            ],
+            "ConcurrentClaimAndClaimAllGrantExactlyOnce": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 65
+              }
+            ],
+            "SingleClaimKeepsExistingBehavior": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 65
+              }
+            ]
+          },
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 0.95
+        }
+      ],
+      "outcomes": {
+        "BothEndpointsRequireAuthentication": "PASS",
+        "ClaimAllIsIdempotentAfterSingleClaim": "FAIL",
+        "ClaimAllOnlyReturnsOwnedRewards": "PASS",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt": "PASS",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce": "FAIL",
+        "SingleClaimKeepsExistingBehavior": "FAIL"
+      }
+    },
+    {
+      "name": "ownership",
+      "path": "Services/RewardService.cs",
+      "old": "ClaimStatus.Forbidden",
+      "new": "ClaimStatus.NotFound",
+      "batches": [
+        {
+          "k": 1,
+          "selected": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Services/RewardService.cs",
+              "line": 54,
+              "name": "Astra.Rewards.RewardService.ClaimLocked",
+              "signature": "private ClaimResult ClaimLocked(int actorId, Reward reward)"
+            }
+          ],
+          "gains": [
+            1
+          ],
+          "observed": [
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed_gains": [
+            1
+          ],
+          "old_lines": {
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 57
+              }
+            ]
+          },
+          "observed_hit": true,
+          "hit": false,
+          "alphabetical_hit": false,
+          "random_probability": 0.16666666666666663
+        },
+        {
+          "k": 2,
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Services/RewardService.cs",
+              "line": 54,
+              "name": "Astra.Rewards.RewardService.ClaimLocked",
+              "signature": "private ClaimResult ClaimLocked(int actorId, Reward reward)"
+            }
+          ],
+          "gains": [
+            1,
+            0
+          ],
+          "observed": [
+            "ClaimAllOnlyReturnsOwnedRewards",
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed_gains": [
+            1,
+            0
+          ],
+          "old_lines": {
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 57
+              }
+            ]
+          },
+          "observed_hit": true,
+          "hit": false,
+          "alphabetical_hit": false,
+          "random_probability": 0.33333333333333337
+        },
+        {
+          "k": 3,
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Services/RewardService.cs",
+              "line": 54,
+              "name": "Astra.Rewards.RewardService.ClaimLocked",
+              "signature": "private ClaimResult ClaimLocked(int actorId, Reward reward)"
+            }
+          ],
+          "gains": [
+            1,
+            0,
+            0
+          ],
+          "observed": [
+            "ClaimAllOnlyReturnsOwnedRewards",
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed_gains": [
+            1,
+            0,
+            0
+          ],
+          "old_lines": {
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 57
+              }
+            ]
+          },
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 0.5
+        }
+      ],
+      "outcomes": {
+        "BothEndpointsRequireAuthentication": "PASS",
+        "ClaimAllIsIdempotentAfterSingleClaim": "PASS",
+        "ClaimAllOnlyReturnsOwnedRewards": "FAIL",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt": "PASS",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce": "PASS",
+        "SingleClaimKeepsExistingBehavior": "PASS"
+      }
+    },
+    {
+      "name": "batch_owner",
+      "path": "Services/RewardService.cs",
+      "old": "reward.OwnerId == actorId",
+      "new": "reward.OwnerId > 0",
+      "batches": [
+        {
+          "k": 1,
+          "selected": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "candidates": 5,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Services/RewardService.cs",
+              "line": 39,
+              "name": "Astra.Rewards.RewardService.ClaimAll",
+              "signature": "public ClaimResult[] ClaimAll(int actorId)"
+            }
+          ],
+          "gains": [
+            1
+          ],
+          "observed": [
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed_gains": [
+            1
+          ],
+          "old_lines": {
+            "ClaimAllIsIdempotentAfterSingleClaim": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 46
+              }
+            ],
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 46
+              }
+            ],
+            "ClaimAllSkipsOversizedRewardWithoutConsumingIt": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 46
+              }
+            ],
+            "ConcurrentClaimAndClaimAllGrantExactlyOnce": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 46
+              }
+            ]
+          },
+          "observed_hit": false,
+          "hit": false,
+          "alphabetical_hit": false,
+          "random_probability": 0.16666666666666663
+        },
+        {
+          "k": 2,
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "candidates": 5,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Services/RewardService.cs",
+              "line": 39,
+              "name": "Astra.Rewards.RewardService.ClaimAll",
+              "signature": "public ClaimResult[] ClaimAll(int actorId)"
+            }
+          ],
+          "gains": [
+            1,
+            0
+          ],
+          "observed": [
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed_gains": [
+            1,
+            0
+          ],
+          "old_lines": {
+            "ClaimAllIsIdempotentAfterSingleClaim": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 46
+              }
+            ],
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 46
+              }
+            ],
+            "ClaimAllSkipsOversizedRewardWithoutConsumingIt": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 46
+              }
+            ],
+            "ConcurrentClaimAndClaimAllGrantExactlyOnce": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 46
+              }
+            ]
+          },
+          "observed_hit": false,
+          "hit": false,
+          "alphabetical_hit": false,
+          "random_probability": 0.33333333333333337
+        },
+        {
+          "k": 3,
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "candidates": 5,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Services/RewardService.cs",
+              "line": 39,
+              "name": "Astra.Rewards.RewardService.ClaimAll",
+              "signature": "public ClaimResult[] ClaimAll(int actorId)"
+            }
+          ],
+          "gains": [
+            1,
+            0,
+            0
+          ],
+          "observed": [
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed_gains": [
+            1,
+            0,
+            0
+          ],
+          "old_lines": {
+            "ClaimAllIsIdempotentAfterSingleClaim": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 46
+              }
+            ],
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 46
+              }
+            ],
+            "ClaimAllSkipsOversizedRewardWithoutConsumingIt": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 46
+              }
+            ],
+            "ConcurrentClaimAndClaimAllGrantExactlyOnce": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 46
+              }
+            ]
+          },
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 0.5
+        }
+      ],
+      "outcomes": {
+        "BothEndpointsRequireAuthentication": "PASS",
+        "ClaimAllIsIdempotentAfterSingleClaim": "PASS",
+        "ClaimAllOnlyReturnsOwnedRewards": "FAIL",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt": "PASS",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce": "PASS",
+        "SingleClaimKeepsExistingBehavior": "PASS"
+      }
+    },
+    {
+      "name": "exact_fit",
+      "path": "Domain/Inventory.cs",
+      "old": "amount > capacity - Count",
+      "new": "amount >= capacity - Count",
+      "batches": [
+        {
+          "k": 1,
+          "selected": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Domain/Inventory.cs",
+              "line": 19,
+              "name": "Astra.Rewards.Inventory.TryAdd",
+              "signature": "public bool TryAdd(int amount)"
+            }
+          ],
+          "gains": [
+            1
+          ],
+          "observed": [
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed_gains": [
+            1
+          ],
+          "old_lines": {
+            "ClaimAllIsIdempotentAfterSingleClaim": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "ClaimAllSkipsOversizedRewardWithoutConsumingIt": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "ConcurrentClaimAndClaimAllGrantExactlyOnce": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "SingleClaimKeepsExistingBehavior": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ]
+          },
+          "observed_hit": true,
+          "hit": false,
+          "alphabetical_hit": false,
+          "random_probability": 0.5
+        },
+        {
+          "k": 2,
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Domain/Inventory.cs",
+              "line": 19,
+              "name": "Astra.Rewards.Inventory.TryAdd",
+              "signature": "public bool TryAdd(int amount)"
+            }
+          ],
+          "gains": [
+            1,
+            0
+          ],
+          "observed": [
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed_gains": [
+            1,
+            0
+          ],
+          "old_lines": {
+            "ClaimAllIsIdempotentAfterSingleClaim": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "ClaimAllSkipsOversizedRewardWithoutConsumingIt": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "ConcurrentClaimAndClaimAllGrantExactlyOnce": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "SingleClaimKeepsExistingBehavior": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ]
+          },
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 0.8
+        },
+        {
+          "k": 3,
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Domain/Inventory.cs",
+              "line": 19,
+              "name": "Astra.Rewards.Inventory.TryAdd",
+              "signature": "public bool TryAdd(int amount)"
+            }
+          ],
+          "gains": [
+            1,
+            0,
+            0
+          ],
+          "observed": [
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed_gains": [
+            1,
+            0,
+            0
+          ],
+          "old_lines": {
+            "ClaimAllIsIdempotentAfterSingleClaim": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "ClaimAllSkipsOversizedRewardWithoutConsumingIt": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "ConcurrentClaimAndClaimAllGrantExactlyOnce": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "SingleClaimKeepsExistingBehavior": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ]
+          },
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 0.95
+        }
+      ],
+      "outcomes": {
+        "BothEndpointsRequireAuthentication": "PASS",
+        "ClaimAllIsIdempotentAfterSingleClaim": "FAIL",
+        "ClaimAllOnlyReturnsOwnedRewards": "FAIL",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt": "FAIL",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce": "PASS",
+        "SingleClaimKeepsExistingBehavior": "PASS"
+      }
+    },
+    {
+      "name": "overflow",
+      "path": "Domain/Inventory.cs",
+      "old": "amount > capacity - Count",
+      "new": "amount > capacity",
+      "batches": [
+        {
+          "k": 1,
+          "selected": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Domain/Inventory.cs",
+              "line": 19,
+              "name": "Astra.Rewards.Inventory.TryAdd",
+              "signature": "public bool TryAdd(int amount)"
+            }
+          ],
+          "gains": [
+            1
+          ],
+          "observed": [
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed_gains": [
+            1
+          ],
+          "old_lines": {
+            "ClaimAllIsIdempotentAfterSingleClaim": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "ClaimAllSkipsOversizedRewardWithoutConsumingIt": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "ConcurrentClaimAndClaimAllGrantExactlyOnce": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "SingleClaimKeepsExistingBehavior": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ]
+          },
+          "observed_hit": false,
+          "hit": false,
+          "alphabetical_hit": false,
+          "random_probability": 0.16666666666666663
+        },
+        {
+          "k": 2,
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Domain/Inventory.cs",
+              "line": 19,
+              "name": "Astra.Rewards.Inventory.TryAdd",
+              "signature": "public bool TryAdd(int amount)"
+            }
+          ],
+          "gains": [
+            1,
+            0
+          ],
+          "observed": [
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed_gains": [
+            1,
+            0
+          ],
+          "old_lines": {
+            "ClaimAllIsIdempotentAfterSingleClaim": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "ClaimAllSkipsOversizedRewardWithoutConsumingIt": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "ConcurrentClaimAndClaimAllGrantExactlyOnce": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "SingleClaimKeepsExistingBehavior": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ]
+          },
+          "observed_hit": false,
+          "hit": false,
+          "alphabetical_hit": false,
+          "random_probability": 0.33333333333333337
+        },
+        {
+          "k": 3,
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Domain/Inventory.cs",
+              "line": 19,
+              "name": "Astra.Rewards.Inventory.TryAdd",
+              "signature": "public bool TryAdd(int amount)"
+            }
+          ],
+          "gains": [
+            1,
+            0,
+            0
+          ],
+          "observed": [
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed_gains": [
+            1,
+            0,
+            0
+          ],
+          "old_lines": {
+            "ClaimAllIsIdempotentAfterSingleClaim": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "ClaimAllSkipsOversizedRewardWithoutConsumingIt": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "ConcurrentClaimAndClaimAllGrantExactlyOnce": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ],
+            "SingleClaimKeepsExistingBehavior": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 22
+              }
+            ]
+          },
+          "observed_hit": false,
+          "hit": false,
+          "alphabetical_hit": false,
+          "random_probability": 0.5
+        }
+      ],
+      "outcomes": {
+        "BothEndpointsRequireAuthentication": "PASS",
+        "ClaimAllIsIdempotentAfterSingleClaim": "PASS",
+        "ClaimAllOnlyReturnsOwnedRewards": "PASS",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt": "FAIL",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce": "PASS",
+        "SingleClaimKeepsExistingBehavior": "PASS"
+      }
+    },
+    {
+      "name": "missing",
+      "path": "Services/RewardService.cs",
+      "old": "ClaimStatus.NotFound",
+      "new": "ClaimStatus.Forbidden",
+      "batches": [
+        {
+          "k": 1,
+          "selected": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Services/RewardService.cs",
+              "line": 27,
+              "name": "Astra.Rewards.RewardService.Claim",
+              "signature": "public ClaimResult Claim(int actorId, int rewardId)"
+            }
+          ],
+          "gains": [
+            1
+          ],
+          "observed": [
+            "SingleClaimKeepsExistingBehavior"
+          ],
+          "observed_gains": [
+            1
+          ],
+          "old_lines": {
+            "SingleClaimKeepsExistingBehavior": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 33
+              }
+            ]
+          },
+          "observed_hit": true,
+          "hit": false,
+          "alphabetical_hit": false,
+          "random_probability": 0.16666666666666663
+        },
+        {
+          "k": 2,
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Services/RewardService.cs",
+              "line": 27,
+              "name": "Astra.Rewards.RewardService.Claim",
+              "signature": "public ClaimResult Claim(int actorId, int rewardId)"
+            }
+          ],
+          "gains": [
+            1,
+            0
+          ],
+          "observed": [
+            "SingleClaimKeepsExistingBehavior",
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed_gains": [
+            1,
+            0
+          ],
+          "old_lines": {
+            "SingleClaimKeepsExistingBehavior": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 33
+              }
+            ]
+          },
+          "observed_hit": true,
+          "hit": false,
+          "alphabetical_hit": false,
+          "random_probability": 0.33333333333333337
+        },
+        {
+          "k": 3,
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Services/RewardService.cs",
+              "line": 27,
+              "name": "Astra.Rewards.RewardService.Claim",
+              "signature": "public ClaimResult Claim(int actorId, int rewardId)"
+            }
+          ],
+          "gains": [
+            1,
+            0,
+            0
+          ],
+          "observed": [
+            "SingleClaimKeepsExistingBehavior",
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed_gains": [
+            1,
+            0,
+            0
+          ],
+          "old_lines": {
+            "SingleClaimKeepsExistingBehavior": [
+              {
+                "path": "Services/RewardService.cs",
+                "line": 33
+              }
+            ]
+          },
+          "observed_hit": true,
+          "hit": false,
+          "alphabetical_hit": false,
+          "random_probability": 0.5
+        }
+      ],
+      "outcomes": {
+        "BothEndpointsRequireAuthentication": "PASS",
+        "ClaimAllIsIdempotentAfterSingleClaim": "PASS",
+        "ClaimAllOnlyReturnsOwnedRewards": "PASS",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt": "PASS",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce": "PASS",
+        "SingleClaimKeepsExistingBehavior": "FAIL"
+      }
+    },
+    {
+      "name": "quantity",
+      "path": "Domain/Inventory.cs",
+      "old": "Count += amount;",
+      "new": "Count += 1;",
+      "batches": [
+        {
+          "k": 1,
+          "selected": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Domain/Inventory.cs",
+              "line": 19,
+              "name": "Astra.Rewards.Inventory.TryAdd",
+              "signature": "public bool TryAdd(int amount)"
+            }
+          ],
+          "gains": [
+            1
+          ],
+          "observed": [
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed_gains": [
+            1
+          ],
+          "old_lines": {
+            "ClaimAllIsIdempotentAfterSingleClaim": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 23
+              }
+            ],
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 23
+              }
+            ],
+            "ClaimAllSkipsOversizedRewardWithoutConsumingIt": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 23
+              }
+            ],
+            "ConcurrentClaimAndClaimAllGrantExactlyOnce": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 23
+              }
+            ],
+            "SingleClaimKeepsExistingBehavior": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 23
+              }
+            ]
+          },
+          "observed_hit": true,
+          "hit": false,
+          "alphabetical_hit": false,
+          "random_probability": 0.6666666666666667
+        },
+        {
+          "k": 2,
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Domain/Inventory.cs",
+              "line": 19,
+              "name": "Astra.Rewards.Inventory.TryAdd",
+              "signature": "public bool TryAdd(int amount)"
+            }
+          ],
+          "gains": [
+            1,
+            0
+          ],
+          "observed": [
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed_gains": [
+            1,
+            0
+          ],
+          "old_lines": {
+            "ClaimAllIsIdempotentAfterSingleClaim": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 23
+              }
+            ],
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 23
+              }
+            ],
+            "ClaimAllSkipsOversizedRewardWithoutConsumingIt": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 23
+              }
+            ],
+            "ConcurrentClaimAndClaimAllGrantExactlyOnce": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 23
+              }
+            ],
+            "SingleClaimKeepsExistingBehavior": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 23
+              }
+            ]
+          },
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 0.9333333333333333
+        },
+        {
+          "k": 3,
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Domain/Inventory.cs",
+              "line": 19,
+              "name": "Astra.Rewards.Inventory.TryAdd",
+              "signature": "public bool TryAdd(int amount)"
+            }
+          ],
+          "gains": [
+            1,
+            0,
+            0
+          ],
+          "observed": [
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed_gains": [
+            1,
+            0,
+            0
+          ],
+          "old_lines": {
+            "ClaimAllIsIdempotentAfterSingleClaim": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 23
+              }
+            ],
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 23
+              }
+            ],
+            "ClaimAllSkipsOversizedRewardWithoutConsumingIt": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 23
+              }
+            ],
+            "ConcurrentClaimAndClaimAllGrantExactlyOnce": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 23
+              }
+            ],
+            "SingleClaimKeepsExistingBehavior": [
+              {
+                "path": "Domain/Inventory.cs",
+                "line": 23
+              }
+            ]
+          },
+          "observed_hit": true,
+          "hit": true,
+          "alphabetical_hit": true,
+          "random_probability": 1.0
+        }
+      ],
+      "outcomes": {
+        "BothEndpointsRequireAuthentication": "PASS",
+        "ClaimAllIsIdempotentAfterSingleClaim": "FAIL",
+        "ClaimAllOnlyReturnsOwnedRewards": "PASS",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt": "FAIL",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce": "FAIL",
+        "SingleClaimKeepsExistingBehavior": "FAIL"
+      }
+    },
+    {
+      "name": "zero_id",
+      "path": "Domain/Reward.cs",
+      "old": "id <= 0",
+      "new": "id < 0",
+      "batches": [
+        {
+          "k": 1,
+          "selected": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Domain/Reward.cs",
+              "line": 12,
+              "name": "Astra.Rewards.Reward.Reward",
+              "signature": "public Reward(int id, int ownerId, int amount)"
+            }
+          ],
+          "gains": [
+            1
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication"
+          ],
+          "observed_gains": [
+            1
+          ],
+          "old_lines": {
+            "BothEndpointsRequireAuthentication": [
+              {
+                "path": "Domain/Reward.cs",
+                "line": 14
+              }
+            ],
+            "ClaimAllIsIdempotentAfterSingleClaim": [
+              {
+                "path": "Domain/Reward.cs",
+                "line": 14
+              }
+            ],
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Domain/Reward.cs",
+                "line": 14
+              }
+            ],
+            "ClaimAllSkipsOversizedRewardWithoutConsumingIt": [
+              {
+                "path": "Domain/Reward.cs",
+                "line": 14
+              }
+            ],
+            "ConcurrentClaimAndClaimAllGrantExactlyOnce": [
+              {
+                "path": "Domain/Reward.cs",
+                "line": 14
+              }
+            ],
+            "SingleClaimKeepsExistingBehavior": [
+              {
+                "path": "Domain/Reward.cs",
+                "line": 14
+              }
+            ]
+          },
+          "observed_hit": false,
+          "hit": false,
+          "alphabetical_hit": false,
+          "random_probability": 0.0
+        },
+        {
+          "k": 2,
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Domain/Reward.cs",
+              "line": 12,
+              "name": "Astra.Rewards.Reward.Reward",
+              "signature": "public Reward(int id, int ownerId, int amount)"
+            }
+          ],
+          "gains": [
+            1,
+            0
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim"
+          ],
+          "observed_gains": [
+            1,
+            0
+          ],
+          "old_lines": {
+            "BothEndpointsRequireAuthentication": [
+              {
+                "path": "Domain/Reward.cs",
+                "line": 14
+              }
+            ],
+            "ClaimAllIsIdempotentAfterSingleClaim": [
+              {
+                "path": "Domain/Reward.cs",
+                "line": 14
+              }
+            ],
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Domain/Reward.cs",
+                "line": 14
+              }
+            ],
+            "ClaimAllSkipsOversizedRewardWithoutConsumingIt": [
+              {
+                "path": "Domain/Reward.cs",
+                "line": 14
+              }
+            ],
+            "ConcurrentClaimAndClaimAllGrantExactlyOnce": [
+              {
+                "path": "Domain/Reward.cs",
+                "line": 14
+              }
+            ],
+            "SingleClaimKeepsExistingBehavior": [
+              {
+                "path": "Domain/Reward.cs",
+                "line": 14
+              }
+            ]
+          },
+          "observed_hit": false,
+          "hit": false,
+          "alphabetical_hit": false,
+          "random_probability": 0.0
+        },
+        {
+          "k": 3,
+          "selected": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "alphabetical": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "candidates": 6,
+          "changes": [
+            {
+              "state": "modified",
+              "path": "Domain/Reward.cs",
+              "line": 12,
+              "name": "Astra.Rewards.Reward.Reward",
+              "signature": "public Reward(int id, int ownerId, int amount)"
+            }
+          ],
+          "gains": [
+            1,
+            0,
+            0
+          ],
+          "observed": [
+            "BothEndpointsRequireAuthentication",
+            "ClaimAllIsIdempotentAfterSingleClaim",
+            "ClaimAllOnlyReturnsOwnedRewards"
+          ],
+          "observed_gains": [
+            1,
+            0,
+            0
+          ],
+          "old_lines": {
+            "BothEndpointsRequireAuthentication": [
+              {
+                "path": "Domain/Reward.cs",
+                "line": 14
+              }
+            ],
+            "ClaimAllIsIdempotentAfterSingleClaim": [
+              {
+                "path": "Domain/Reward.cs",
+                "line": 14
+              }
+            ],
+            "ClaimAllOnlyReturnsOwnedRewards": [
+              {
+                "path": "Domain/Reward.cs",
+                "line": 14
+              }
+            ],
+            "ClaimAllSkipsOversizedRewardWithoutConsumingIt": [
+              {
+                "path": "Domain/Reward.cs",
+                "line": 14
+              }
+            ],
+            "ConcurrentClaimAndClaimAllGrantExactlyOnce": [
+              {
+                "path": "Domain/Reward.cs",
+                "line": 14
+              }
+            ],
+            "SingleClaimKeepsExistingBehavior": [
+              {
+                "path": "Domain/Reward.cs",
+                "line": 14
+              }
+            ]
+          },
+          "observed_hit": false,
+          "hit": false,
+          "alphabetical_hit": false,
+          "random_probability": 0.0
+        }
+      ],
+      "outcomes": {
+        "BothEndpointsRequireAuthentication": "PASS",
+        "ClaimAllIsIdempotentAfterSingleClaim": "PASS",
+        "ClaimAllOnlyReturnsOwnedRewards": "PASS",
+        "ClaimAllSkipsOversizedRewardWithoutConsumingIt": "PASS",
+        "ConcurrentClaimAndClaimAllGrantExactlyOnce": "PASS",
+        "SingleClaimKeepsExistingBehavior": "PASS"
+      }
+    }
+  ]
+}

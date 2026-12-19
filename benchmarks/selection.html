@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-AqeD+RGZ2YKc+nijtHG62GJ29y3UOKZ5eRgZU4xADU8='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astra · 首批回归测试实验</title><style>
+:root {
+  --ink:#152943; --muted:#52647b; --line:#dce4ed;
+  font:15px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:#f4f7fa; color:var(--ink); color-scheme:light
+}
+* { box-sizing:border-box; min-width:0 }
+body,h1,h2,p { margin:0; overflow-wrap:anywhere }
+body { font-variant-numeric:tabular-nums }
+code { font:13px/1.55 Consolas,"SFMono-Regular",monospace; overflow-wrap:anywhere }
+header { background:white; border-bottom:1px solid var(--line) }
+header>div,main { width:min(1120px,93%); margin:auto }
+.line,.brand,.study,.case,.miss,.miss div { display:flex; align-items:center; flex-wrap:wrap; gap:9px }
+.line { justify-content:space-between; font-size:13px; color:var(--muted) }
+header>div { padding:13px 0 }
+.brand { color:var(--ink); font-size:17px; font-weight:750; letter-spacing:.14em }
+.brand span { font-size:13px; color:var(--muted); letter-spacing:0; border-left:1px solid var(--line); padding-left:14px }
+main { padding:24px 0 40px }
+h1 { font-size:clamp(25px,3vw,34px); line-height:1.35 }
+h2 { font-size:17px; color:var(--ink) }
+.intro { margin:7px 0 13px; color:#40546c }
+.study { gap:6px; font-size:14px }
+.notice { color:#80500b; background:#fff2d9; border-radius:6px; padding:4px 10px; font-size:13px }
+.spacer { flex:1 }
+.study>strong { margin-right:6px }
+input { position:absolute; width:1px; height:1px; clip-path:inset(50%) }
+label { padding:6px 18px; background:white; border:1px solid #cdd8e6; font-weight:600;
+  border-radius:8px; cursor:pointer; color:#485e78 }
+label:hover { border-color:#305ad2 }
+input:checked+label { color:white; background:#2f59bd; border-color:#2f59bd }
+input:focus-visible+label,summary:focus-visible { outline:2px solid #305ad2; outline-offset:2px }
+.view { flex-basis:100%; display:none }
+.duo { display:grid; grid-template-columns:1.32fr 1fr; gap:15px; margin-top:7px }
+article,.panel { background:white; border:1px solid var(--line); border-radius:14px; overflow:hidden;
+  box-shadow:0 3px 8px #122a4510 }
+article { padding:17px 22px }
+.bar { display:grid; grid-template-columns:116px 1fr 66px; align-items:center; gap:12px;
+  margin-top:8px; --bar:#92a6be }
+.bar strong { text-align:right; font-size:15px; line-height:1.4 }
+.bar small { font-weight:400; color:var(--muted); font-size:13px }
+.observed { --bar:#0a8a78; font-weight:700; color:#066c5b }
+.static { --bar:#426bc8 }
+.full { --bar:#3e506a; border-top:1px solid var(--line); padding-top:9px }
+meter { width:100%; height:11px; appearance:none; border:none; background:#edf1f7; border-radius:5px }
+meter::-webkit-meter-bar { background:#edf1f7; border:none }
+meter::-webkit-meter-optimum-value { background:var(--bar); border-radius:5px }
+meter::-moz-meter-bar { background:var(--bar); border-radius:5px }
+.insight { background:#182940; color:white; border-color:#182940; display:flex; flex-direction:column }
+.insight h2 { color:#c0d4ee; font-size:14px; font-weight:500 }
+.insight p { font-size:20px; font-weight:650; flex:1; margin:10px 0 }
+.insight b { color:#80ebcf; font:700 40px/1.2 "Segoe UI",sans-serif; vertical-align:-3px }
+.miss { gap:6px; font-size:13px; border-top:1px solid #384c64; padding-top:9px; margin-top:9px }
+.miss span { color:#cfdbeb; width:134px }
+.miss div { gap:5px }
+.miss code { color:#fff; background:#324760; padding:2px 7px; border-radius:5px }
+.miss:last-child code { background:#503649; color:#ffd3d7 }
+.heading { margin:21px 0 10px }
+.grid { display:grid; grid-template-columns:minmax(295px,1.35fr) repeat(3,minmax(70px,.42fr)) minmax(185px,1fr);
+  align-items:center; padding:8px 17px; gap:8px }
+.grid>span:not(:first-child,:last-child) { justify-self:center }
+.labels { color:#40546c; background:#eaf0f6; font-size:13px; font-weight:600 }
+details+details { border-top:1px solid var(--line) }
+summary { cursor:pointer; list-style:none }
+summary::-webkit-details-marker { display:none }
+summary:hover,details[open] summary { background:#f0f6ff }
+summary:focus-visible { outline-offset:-3px }
+.case::before { content:"›"; color:#3867ad; font:700 20px/1 sans-serif; width:10px }
+details[open] .case::before { transform:rotate(90deg) }
+.case small,.case code { color:#5d708a; font-size:12px }
+.yes,.no { display:inline-block; padding:1px 10px; border-radius:5px; font-size:13px; font-weight:600 }
+.yes { background:#ddf6ee; color:#096151 }
+.no { background:#fff0eb; color:#a43d21 }
+.chosen { font-size:13px; color:#354c6d }
+.record { padding:14px 18px; background:#f7faff; font-size:13px }
+.source { background:#1c2e47; color:#c4d5ed; padding:12px 15px; border-radius:8px;
+  display:flex; flex-wrap:wrap; gap:5px 22px }
+.source code:nth-child(2) { color:#ffd2cc }
+.source code:last-child { color:#89efd0 }
+table { width:100%; border-collapse:collapse; table-layout:fixed; margin:10px 0 }
+th,td { padding:7px; border-bottom:1px solid var(--line); text-align:center }
+th:first-child { text-align:left; width:48% }
+th code { color:var(--muted); margin-left:7px; font-size:12px }
+td b { color:#ab273e }
+.record p,footer { color:var(--muted) }
+footer { font-size:14px; margin-top:22px }
+footer p { margin-top:7px }
+@media(max-width:900px) {
+  .duo { grid-template-columns:1fr }
+  .grid { grid-template-columns:minmax(200px,1fr) 76px 76px 76px minmax(135px,.75fr) }
+}
+@media(max-width:720px) {
+  .notice { margin-right:auto }
+  .spacer { flex-basis:100%; height:2px }
+  .study>strong { margin-right:auto }
+  label { padding:6px 13px }
+  article { padding:15px }
+  .bar { grid-template-columns:103px 1fr 56px; gap:7px }
+  .insight p { font-size:17px }
+  .grid { grid-template-columns:repeat(3,1fr); gap:9px; padding:13px 12px }
+  .labels { display:none }
+  .case,.chosen { grid-column:1/-1 }
+  .chosen::before { content:"加旧行首批 · "; color:var(--muted) }
+  .yes,.no { font-size:12px; padding:2px 4px }
+  .grid>span:nth-child(2)::before { content:"加旧行 " }
+  .grid>span:nth-child(3)::before { content:"纯静态 " }
+  .grid>span:nth-child(4)::before { content:"全量 " }
+  .record { padding:10px }
+  .source { flex-direction:column }
+  th,td { padding:6px 1px; font-size:12px }
+  th:first-child { width:24% }
+  th code { display:none }
+  header>.line>span { display:none }
+}
+@media print { header { display:none } article,details { break-inside:avoid } }
+
+#k0:checked ~ .v0 { display:block }
+#k1:checked ~ .v1 { display:block }
+#k2:checked ~ .v2 { display:block }</style></head>
+<body><header><div class="line"><div class="brand">
+<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true">
+<path fill="#137c78" d="M1 25 14 2l4 7-9 16Z"/><path fill="#4167bd" d="m13 25 7-12 7 12Z"/></svg>
+ASTRA <span>C# · 回归测试排序</span></div><span>奖励示例 · 本地实验</span></div></header>
+<main><h1>先跑哪些测试，能发现更多缺陷？</h1>
+<p class="intro">对 9 个单点变异，分别从 6 项测试中选出首批名单。只要入选测试中有一项失败，就算发现该缺陷。</p>
+<div class="study"><span class="notice">同组数据二次探索 · 未经独立验证</span>
+<div class="spacer"></div><strong>首批测试</strong><input type="radio" name="batch" id="k0" checked><label for="k0">1 项</label><input type="radio" name="batch" id="k1"><label for="k1">2 项</label><input type="radio" name="batch" id="k2"><label for="k2">3 项</label><section class="view v0" aria-label="首批 1 项">
+      <div class="duo"><article class="plot"><h2>发现的缺陷数</h2><div class="bar observed"><span>静态＋旧行实测</span>
+          <meter min="0" max="9" value="6" aria-label="静态＋旧行实测发现数量"></meter>
+          <strong>6 <small>/ 9</small></strong></div><div class="bar static"><span>纯静态</span>
+          <meter min="0" max="9" value="1" aria-label="纯静态发现数量"></meter>
+          <strong>1 <small>/ 9</small></strong></div><div class="bar alpha"><span>字母序</span>
+          <meter min="0" max="9" value="1" aria-label="字母序发现数量"></meter>
+          <strong>1 <small>/ 9</small></strong></div><div class="bar random"><span>随机期望</span>
+          <meter min="0" max="9" value="2.5" aria-label="随机期望发现数量"></meter>
+          <strong>2.5 <small>/ 9</small></strong></div><div class="bar full"><span>全量 6 项</span>
+          <meter min="0" max="9" value="8" aria-label="全量 6 项发现数量"></meter>
+          <strong>8 <small>/ 9</small></strong></div></article><article class="insight"><h2>首批 1 项 · 加入旧行记录</h2>
+      <p>与纯静态相比，多发现 <b>5</b> 个</p><div class="miss"><span>首批漏检，全量发现</span><div><code>batch_owner</code><code>overflow</code></div></div><div class="miss"><span>全量也漏检</span><div><code>zero_id</code></div></div></article></div>
+      <div class="line heading"><h2>逐个看 9 种缺陷</h2>
+      <span>展开任意一行，查看代码改动与测试顺序</span></div>
+      <div class="panel"><div class="grid labels"><span>单点变异</span><span>加旧行</span>
+      <span>纯静态</span><span>全量</span><span>加入旧行记录后的首批顺序</span></div>
+      <details><summary class="grid">
+      <span class="case"><small>01</small><strong>放宽访客校验</strong>
+        <code>guest</code></span>
+      <span class="yes">发现</span><span class="yes">发现</span><span class="yes">发现</span>
+      <span class="chosen">鉴权</span></summary><div class="record">
+      <div class="source"><code>Api/RewardController.cs</code><code>− actorId &lt;= 0</code>
+      <code>＋ actorId &lt; 0</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>35</td><td>1</td>
+          <td>1</td><td><b>失败</b></td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>35</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>35</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>35</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>35</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>35</td><td>—</td>
+          <td>—</td><td>通过</td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>02</small><strong>领取后删除记录</strong>
+        <code>duplicate</code></span>
+      <span class="yes">发现</span><span class="no">漏检</span><span class="yes">发现</span>
+      <span class="chosen">幂等</span></summary><div class="record">
+      <div class="source"><code>Services/RewardService.cs</code><code>− claimed.Add(reward.Id);</code>
+      <code>＋ claimed.Remove(reward.Id);</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>—</td><td>—</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>65</td><td>1</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>65</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>65</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>65</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>65</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>03</small><strong>越权时返回错误状态</strong>
+        <code>ownership</code></span>
+      <span class="yes">发现</span><span class="no">漏检</span><span class="yes">发现</span>
+      <span class="chosen">归属</span></summary><div class="record">
+      <div class="source"><code>Services/RewardService.cs</code><code>− ClaimStatus.Forbidden</code>
+      <code>＋ ClaimStatus.NotFound</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>—</td><td>—</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>—</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>57</td><td>1</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>—</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>—</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>—</td><td>—</td>
+          <td>—</td><td>通过</td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>04</small><strong>批量领取未核对归属</strong>
+        <code>batch_owner</code></span>
+      <span class="no">漏检</span><span class="no">漏检</span><span class="yes">发现</span>
+      <span class="chosen">幂等</span></summary><div class="record">
+      <div class="source"><code>Services/RewardService.cs</code><code>− reward.OwnerId == actorId</code>
+      <code>＋ reward.OwnerId &gt; 0</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>—</td><td>—</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>46</td><td>1</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>46</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>46</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>46</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>—</td><td>—</td>
+          <td>—</td><td>通过</td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>05</small><strong>容量刚好却拒收</strong>
+        <code>exact_fit</code></span>
+      <span class="yes">发现</span><span class="no">漏检</span><span class="yes">发现</span>
+      <span class="chosen">幂等</span></summary><div class="record">
+      <div class="source"><code>Domain/Inventory.cs</code><code>− amount &gt; capacity - Count</code>
+      <code>＋ amount &gt;= capacity - Count</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>—</td><td>—</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>22</td><td>1</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>22</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>22</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>22</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>22</td><td>—</td>
+          <td>—</td><td>通过</td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>06</small><strong>容量检查忽略已用空间</strong>
+        <code>overflow</code></span>
+      <span class="no">漏检</span><span class="no">漏检</span><span class="yes">发现</span>
+      <span class="chosen">幂等</span></summary><div class="record">
+      <div class="source"><code>Domain/Inventory.cs</code><code>− amount &gt; capacity - Count</code>
+      <code>＋ amount &gt; capacity</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>—</td><td>—</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>22</td><td>1</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>22</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>22</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>22</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>22</td><td>—</td>
+          <td>—</td><td>通过</td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>07</small><strong>奖励缺失时返回无权限</strong>
+        <code>missing</code></span>
+      <span class="yes">发现</span><span class="no">漏检</span><span class="yes">发现</span>
+      <span class="chosen">单领兼容</span></summary><div class="record">
+      <div class="source"><code>Services/RewardService.cs</code><code>− ClaimStatus.NotFound</code>
+      <code>＋ ClaimStatus.Forbidden</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>—</td><td>—</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>—</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>—</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>—</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>—</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>33</td><td>1</td>
+          <td>—</td><td><b>失败</b></td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>08</small><strong>发放数量固定为一</strong>
+        <code>quantity</code></span>
+      <span class="yes">发现</span><span class="no">漏检</span><span class="yes">发现</span>
+      <span class="chosen">幂等</span></summary><div class="record">
+      <div class="source"><code>Domain/Inventory.cs</code><code>− Count += amount;</code>
+      <code>＋ Count += 1;</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>—</td><td>—</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>23</td><td>1</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>23</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>23</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>23</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>23</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>09</small><strong>放行编号为零的奖励</strong>
+        <code>zero_id</code></span>
+      <span class="no">漏检</span><span class="no">漏检</span><span class="no">漏检</span>
+      <span class="chosen">鉴权</span></summary><div class="record">
+      <div class="source"><code>Domain/Reward.cs</code><code>− id &lt;= 0</code>
+      <code>＋ id &lt; 0</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>14</td><td>1</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>14</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>14</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>14</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>14</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>14</td><td>—</td>
+          <td>—</td><td>通过</td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details></div></section><section class="view v1" aria-label="首批 2 项">
+      <div class="duo"><article class="plot"><h2>发现的缺陷数</h2><div class="bar observed"><span>静态＋旧行实测</span>
+          <meter min="0" max="9" value="6" aria-label="静态＋旧行实测发现数量"></meter>
+          <strong>6 <small>/ 9</small></strong></div><div class="bar static"><span>纯静态</span>
+          <meter min="0" max="9" value="4" aria-label="纯静态发现数量"></meter>
+          <strong>4 <small>/ 9</small></strong></div><div class="bar alpha"><span>字母序</span>
+          <meter min="0" max="9" value="4" aria-label="字母序发现数量"></meter>
+          <strong>4 <small>/ 9</small></strong></div><div class="bar random"><span>随机期望</span>
+          <meter min="0" max="9" value="4.2" aria-label="随机期望发现数量"></meter>
+          <strong>4.2 <small>/ 9</small></strong></div><div class="bar full"><span>全量 6 项</span>
+          <meter min="0" max="9" value="8" aria-label="全量 6 项发现数量"></meter>
+          <strong>8 <small>/ 9</small></strong></div></article><article class="insight"><h2>首批 2 项 · 加入旧行记录</h2>
+      <p>与纯静态相比，多发现 <b>2</b> 个</p><div class="miss"><span>首批漏检，全量发现</span><div><code>batch_owner</code><code>overflow</code></div></div><div class="miss"><span>全量也漏检</span><div><code>zero_id</code></div></div></article></div>
+      <div class="line heading"><h2>逐个看 9 种缺陷</h2>
+      <span>展开任意一行，查看代码改动与测试顺序</span></div>
+      <div class="panel"><div class="grid labels"><span>单点变异</span><span>加旧行</span>
+      <span>纯静态</span><span>全量</span><span>加入旧行记录后的首批顺序</span></div>
+      <details><summary class="grid">
+      <span class="case"><small>01</small><strong>放宽访客校验</strong>
+        <code>guest</code></span>
+      <span class="yes">发现</span><span class="yes">发现</span><span class="yes">发现</span>
+      <span class="chosen">鉴权 → 幂等</span></summary><div class="record">
+      <div class="source"><code>Api/RewardController.cs</code><code>− actorId &lt;= 0</code>
+      <code>＋ actorId &lt; 0</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>35</td><td>1</td>
+          <td>1</td><td><b>失败</b></td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>35</td><td>2</td>
+          <td>2</td><td>通过</td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>35</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>35</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>35</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>35</td><td>—</td>
+          <td>—</td><td>通过</td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>02</small><strong>领取后删除记录</strong>
+        <code>duplicate</code></span>
+      <span class="yes">发现</span><span class="yes">发现</span><span class="yes">发现</span>
+      <span class="chosen">幂等 → 鉴权</span></summary><div class="record">
+      <div class="source"><code>Services/RewardService.cs</code><code>− claimed.Add(reward.Id);</code>
+      <code>＋ claimed.Remove(reward.Id);</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>—</td><td>2</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>65</td><td>1</td>
+          <td>2</td><td><b>失败</b></td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>65</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>65</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>65</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>65</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>03</small><strong>越权时返回错误状态</strong>
+        <code>ownership</code></span>
+      <span class="yes">发现</span><span class="no">漏检</span><span class="yes">发现</span>
+      <span class="chosen">归属 → 鉴权</span></summary><div class="record">
+      <div class="source"><code>Services/RewardService.cs</code><code>− ClaimStatus.Forbidden</code>
+      <code>＋ ClaimStatus.NotFound</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>—</td><td>2</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>—</td><td>—</td>
+          <td>2</td><td>通过</td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>57</td><td>1</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>—</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>—</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>—</td><td>—</td>
+          <td>—</td><td>通过</td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>04</small><strong>批量领取未核对归属</strong>
+        <code>batch_owner</code></span>
+      <span class="no">漏检</span><span class="no">漏检</span><span class="yes">发现</span>
+      <span class="chosen">幂等 → 鉴权</span></summary><div class="record">
+      <div class="source"><code>Services/RewardService.cs</code><code>− reward.OwnerId == actorId</code>
+      <code>＋ reward.OwnerId &gt; 0</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>—</td><td>2</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>46</td><td>1</td>
+          <td>2</td><td>通过</td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>46</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>46</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>46</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>—</td><td>—</td>
+          <td>—</td><td>通过</td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>05</small><strong>容量刚好却拒收</strong>
+        <code>exact_fit</code></span>
+      <span class="yes">发现</span><span class="yes">发现</span><span class="yes">发现</span>
+      <span class="chosen">幂等 → 鉴权</span></summary><div class="record">
+      <div class="source"><code>Domain/Inventory.cs</code><code>− amount &gt; capacity - Count</code>
+      <code>＋ amount &gt;= capacity - Count</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>—</td><td>2</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>22</td><td>1</td>
+          <td>2</td><td><b>失败</b></td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>22</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>22</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>22</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>22</td><td>—</td>
+          <td>—</td><td>通过</td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>06</small><strong>容量检查忽略已用空间</strong>
+        <code>overflow</code></span>
+      <span class="no">漏检</span><span class="no">漏检</span><span class="yes">发现</span>
+      <span class="chosen">幂等 → 鉴权</span></summary><div class="record">
+      <div class="source"><code>Domain/Inventory.cs</code><code>− amount &gt; capacity - Count</code>
+      <code>＋ amount &gt; capacity</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>—</td><td>2</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>22</td><td>1</td>
+          <td>2</td><td>通过</td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>22</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>22</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>22</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>22</td><td>—</td>
+          <td>—</td><td>通过</td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>07</small><strong>奖励缺失时返回无权限</strong>
+        <code>missing</code></span>
+      <span class="yes">发现</span><span class="no">漏检</span><span class="yes">发现</span>
+      <span class="chosen">单领兼容 → 鉴权</span></summary><div class="record">
+      <div class="source"><code>Services/RewardService.cs</code><code>− ClaimStatus.NotFound</code>
+      <code>＋ ClaimStatus.Forbidden</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>—</td><td>2</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>—</td><td>—</td>
+          <td>2</td><td>通过</td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>—</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>—</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>—</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>33</td><td>1</td>
+          <td>—</td><td><b>失败</b></td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>08</small><strong>发放数量固定为一</strong>
+        <code>quantity</code></span>
+      <span class="yes">发现</span><span class="yes">发现</span><span class="yes">发现</span>
+      <span class="chosen">幂等 → 鉴权</span></summary><div class="record">
+      <div class="source"><code>Domain/Inventory.cs</code><code>− Count += amount;</code>
+      <code>＋ Count += 1;</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>—</td><td>2</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>23</td><td>1</td>
+          <td>2</td><td><b>失败</b></td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>23</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>23</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>23</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>23</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>09</small><strong>放行编号为零的奖励</strong>
+        <code>zero_id</code></span>
+      <span class="no">漏检</span><span class="no">漏检</span><span class="no">漏检</span>
+      <span class="chosen">鉴权 → 幂等</span></summary><div class="record">
+      <div class="source"><code>Domain/Reward.cs</code><code>− id &lt;= 0</code>
+      <code>＋ id &lt; 0</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>14</td><td>1</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>14</td><td>2</td>
+          <td>2</td><td>通过</td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>14</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>14</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>14</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>14</td><td>—</td>
+          <td>—</td><td>通过</td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details></div></section><section class="view v2" aria-label="首批 3 项">
+      <div class="duo"><article class="plot"><h2>发现的缺陷数</h2><div class="bar observed"><span>静态＋旧行实测</span>
+          <meter min="0" max="9" value="7" aria-label="静态＋旧行实测发现数量"></meter>
+          <strong>7 <small>/ 9</small></strong></div><div class="bar static"><span>纯静态</span>
+          <meter min="0" max="9" value="6" aria-label="纯静态发现数量"></meter>
+          <strong>6 <small>/ 9</small></strong></div><div class="bar alpha"><span>字母序</span>
+          <meter min="0" max="9" value="6" aria-label="字母序发现数量"></meter>
+          <strong>6 <small>/ 9</small></strong></div><div class="bar random"><span>随机期望</span>
+          <meter min="0" max="9" value="5.4" aria-label="随机期望发现数量"></meter>
+          <strong>5.4 <small>/ 9</small></strong></div><div class="bar full"><span>全量 6 项</span>
+          <meter min="0" max="9" value="8" aria-label="全量 6 项发现数量"></meter>
+          <strong>8 <small>/ 9</small></strong></div></article><article class="insight"><h2>首批 3 项 · 加入旧行记录</h2>
+      <p>与纯静态相比，多发现 <b>1</b> 个</p><div class="miss"><span>首批漏检，全量发现</span><div><code>overflow</code></div></div><div class="miss"><span>全量也漏检</span><div><code>zero_id</code></div></div></article></div>
+      <div class="line heading"><h2>逐个看 9 种缺陷</h2>
+      <span>展开任意一行，查看代码改动与测试顺序</span></div>
+      <div class="panel"><div class="grid labels"><span>单点变异</span><span>加旧行</span>
+      <span>纯静态</span><span>全量</span><span>加入旧行记录后的首批顺序</span></div>
+      <details><summary class="grid">
+      <span class="case"><small>01</small><strong>放宽访客校验</strong>
+        <code>guest</code></span>
+      <span class="yes">发现</span><span class="yes">发现</span><span class="yes">发现</span>
+      <span class="chosen">鉴权 → 幂等 → 归属</span></summary><div class="record">
+      <div class="source"><code>Api/RewardController.cs</code><code>− actorId &lt;= 0</code>
+      <code>＋ actorId &lt; 0</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>35</td><td>1</td>
+          <td>1</td><td><b>失败</b></td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>35</td><td>2</td>
+          <td>2</td><td>通过</td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>35</td><td>3</td>
+          <td>3</td><td>通过</td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>35</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>35</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>35</td><td>—</td>
+          <td>—</td><td>通过</td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>02</small><strong>领取后删除记录</strong>
+        <code>duplicate</code></span>
+      <span class="yes">发现</span><span class="yes">发现</span><span class="yes">发现</span>
+      <span class="chosen">幂等 → 鉴权 → 归属</span></summary><div class="record">
+      <div class="source"><code>Services/RewardService.cs</code><code>− claimed.Add(reward.Id);</code>
+      <code>＋ claimed.Remove(reward.Id);</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>—</td><td>2</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>65</td><td>1</td>
+          <td>2</td><td><b>失败</b></td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>65</td><td>3</td>
+          <td>3</td><td>通过</td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>65</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>65</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>65</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>03</small><strong>越权时返回错误状态</strong>
+        <code>ownership</code></span>
+      <span class="yes">发现</span><span class="yes">发现</span><span class="yes">发现</span>
+      <span class="chosen">归属 → 鉴权 → 幂等</span></summary><div class="record">
+      <div class="source"><code>Services/RewardService.cs</code><code>− ClaimStatus.Forbidden</code>
+      <code>＋ ClaimStatus.NotFound</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>—</td><td>2</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>—</td><td>3</td>
+          <td>2</td><td>通过</td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>57</td><td>1</td>
+          <td>3</td><td><b>失败</b></td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>—</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>—</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>—</td><td>—</td>
+          <td>—</td><td>通过</td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>04</small><strong>批量领取未核对归属</strong>
+        <code>batch_owner</code></span>
+      <span class="yes">发现</span><span class="yes">发现</span><span class="yes">发现</span>
+      <span class="chosen">幂等 → 鉴权 → 归属</span></summary><div class="record">
+      <div class="source"><code>Services/RewardService.cs</code><code>− reward.OwnerId == actorId</code>
+      <code>＋ reward.OwnerId &gt; 0</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>—</td><td>2</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>46</td><td>1</td>
+          <td>2</td><td>通过</td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>46</td><td>3</td>
+          <td>3</td><td><b>失败</b></td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>46</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>46</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>—</td><td>—</td>
+          <td>—</td><td>通过</td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>05</small><strong>容量刚好却拒收</strong>
+        <code>exact_fit</code></span>
+      <span class="yes">发现</span><span class="yes">发现</span><span class="yes">发现</span>
+      <span class="chosen">幂等 → 鉴权 → 归属</span></summary><div class="record">
+      <div class="source"><code>Domain/Inventory.cs</code><code>− amount &gt; capacity - Count</code>
+      <code>＋ amount &gt;= capacity - Count</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>—</td><td>2</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>22</td><td>1</td>
+          <td>2</td><td><b>失败</b></td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>22</td><td>3</td>
+          <td>3</td><td><b>失败</b></td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>22</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>22</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>22</td><td>—</td>
+          <td>—</td><td>通过</td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>06</small><strong>容量检查忽略已用空间</strong>
+        <code>overflow</code></span>
+      <span class="no">漏检</span><span class="no">漏检</span><span class="yes">发现</span>
+      <span class="chosen">幂等 → 鉴权 → 归属</span></summary><div class="record">
+      <div class="source"><code>Domain/Inventory.cs</code><code>− amount &gt; capacity - Count</code>
+      <code>＋ amount &gt; capacity</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>—</td><td>2</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>22</td><td>1</td>
+          <td>2</td><td>通过</td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>22</td><td>3</td>
+          <td>3</td><td>通过</td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>22</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>22</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>22</td><td>—</td>
+          <td>—</td><td>通过</td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>07</small><strong>奖励缺失时返回无权限</strong>
+        <code>missing</code></span>
+      <span class="yes">发现</span><span class="no">漏检</span><span class="yes">发现</span>
+      <span class="chosen">单领兼容 → 鉴权 → 幂等</span></summary><div class="record">
+      <div class="source"><code>Services/RewardService.cs</code><code>− ClaimStatus.NotFound</code>
+      <code>＋ ClaimStatus.Forbidden</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>—</td><td>2</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>—</td><td>3</td>
+          <td>2</td><td>通过</td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>—</td><td>—</td>
+          <td>3</td><td>通过</td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>—</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>—</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>33</td><td>1</td>
+          <td>—</td><td><b>失败</b></td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>08</small><strong>发放数量固定为一</strong>
+        <code>quantity</code></span>
+      <span class="yes">发现</span><span class="yes">发现</span><span class="yes">发现</span>
+      <span class="chosen">幂等 → 鉴权 → 归属</span></summary><div class="record">
+      <div class="source"><code>Domain/Inventory.cs</code><code>− Count += amount;</code>
+      <code>＋ Count += 1;</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>—</td><td>2</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>23</td><td>1</td>
+          <td>2</td><td><b>失败</b></td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>23</td><td>3</td>
+          <td>3</td><td>通过</td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>23</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>23</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>23</td><td>—</td>
+          <td>—</td><td><b>失败</b></td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details><details><summary class="grid">
+      <span class="case"><small>09</small><strong>放行编号为零的奖励</strong>
+        <code>zero_id</code></span>
+      <span class="no">漏检</span><span class="no">漏检</span><span class="no">漏检</span>
+      <span class="chosen">鉴权 → 幂等 → 归属</span></summary><div class="record">
+      <div class="source"><code>Domain/Reward.cs</code><code>− id &lt;= 0</code>
+      <code>＋ id &lt; 0</code></div>
+      <table aria-label="逐项测试结果"><thead><tr><th scope="col">测试名称</th>
+      <th scope="col">曾到过的改动行</th><th scope="col">加旧行顺位</th>
+      <th scope="col">纯静态顺位</th><th scope="col">变异后</th></tr></thead>
+      <tbody><tr><th scope="row">鉴权
+          <code>BothEndpointsRequireAuthentication</code></th><td>14</td><td>1</td>
+          <td>1</td><td>通过</td></tr><tr><th scope="row">幂等
+          <code>ClaimAllIsIdempotentAfterSingleClaim</code></th><td>14</td><td>2</td>
+          <td>2</td><td>通过</td></tr><tr><th scope="row">归属
+          <code>ClaimAllOnlyReturnsOwnedRewards</code></th><td>14</td><td>3</td>
+          <td>3</td><td>通过</td></tr><tr><th scope="row">容量
+          <code>ClaimAllSkipsOversizedRewardWithoutConsumingIt</code></th><td>14</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">并发
+          <code>ConcurrentClaimAndClaimAllGrantExactlyOnce</code></th><td>14</td><td>—</td>
+          <td>—</td><td>通过</td></tr><tr><th scope="row">单领兼容
+          <code>SingleClaimKeepsExistingBehavior</code></th><td>14</td><td>—</td>
+          <td>—</td><td>通过</td></tr></tbody></table>
+      <p>顺位为首批入选顺序，横线表示未入选或没有旧行记录。变异后的失败表示测试发现了缺陷。</p>
+      </div></details></div></section></div>
+<footer><h2>如何读这组结果</h2>
+<p>先记录每项测试在旧版执行过的行，再冻结各策略的首批名单。随后对每个变异运行全部测试，核对首批能否发现缺陷。
+纯静态按调用关系排序。加入旧行记录后，曾执行过改动行的测试还能获得额外分数。随机列为不放回抽样的理论期望。</p>
+<p>经过某行不代表验证了所有边界条件。容量检查要触发空间不足，编号检查要传入零。
+本轮沿用已看过结果的变异，每项测试成本设为相同，未测量实际耗时。结果只适用于此示例，仍需全量回归。</p></footer>
+</main></body></html>

@@ -1,0 +1,76 @@
+name: Astra verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Python 3.12 on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: Install CLI and optional integrations
+        run: python -m pip install ".[tokens,mcp]"
+      - name: Check installed runtime
+        run: python -I -m astra doctor --lang en
+      - name: Run analysis and Git replay tests
+        run: python tools/run_checks.py
+      - name: Exercise independent concurrent writers
+        run: python tools/demo_team.py
+      - name: Check reward extension policies
+        run: python -m astra check examples/rewards --html results/static.html --sarif results/static.sarif
+      - name: Run all regression tests on the final feature
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: .\examples\rewards\run-tests.ps1
+      - name: Replay regression ordering with historical observations
+        if: runner.os == 'Windows'
+        run: python benchmarks/observed_selection.py
+      - name: Replay separate comparison sites
+        if: runner.os == 'Windows'
+        run: python benchmarks/holdout.py
+      - name: Verify both seeded failures and the compatible feature
+        if: runner.os == 'Windows'
+        run: python demo.py --run-tests --tokens --out results/demo
+      - name: Build the source release
+        run: python tools/package_astra.py
+      - name: Build isolated team plugin and test with no installed packages
+        run: |
+          python tools/package_team.py
+          python -I -S dist/astra-team.pyz --version
+      - name: Verify the extracted release and replay the static demo
+        run: python tools/verify_release.py
+      - name: Keep fixture evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: astra-example-${{ matrix.os }}
+          path: |
+            results/static.html
+            results/verification.json
+            results/static.sarif
+            results/observed_selection.json
+            results/holdout.json
+            results/demo/
+            demo-report/
+          if-no-files-found: ignore
+          retention-days: 7

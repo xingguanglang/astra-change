@@ -1,0 +1,23 @@
+[[rules]]
+id = "api-boundary"
+kind = "forbid_type"
+scope = "Api/**"
+type = "Inventory"
+message = "接口层通过 RewardService 发放奖励，不能直接操作库存。"
+
+[[rules]]
+id = "single-writer"
+kind = "restrict_call"
+type = "Inventory"
+method = "TryAdd"
+allow = ["Services/**"]
+message = "写库存应经过服务层的容量、归属与重复领取检查。"
+
+[[rules]]
+id = "login-check"
+kind = "require_guard"
+type = "RewardController"
+methods = ["*"]
+guard = "EnsureAuthenticated"
+first = true
+message = "所有公开领取入口都必须先检查当前会话，用户身份来自可信会话。"

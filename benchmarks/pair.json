@@ -1,0 +1,84 @@
+{
+  "syntax": {
+    "base": "a00c2f1360759d2a75ce31066d33a262931eb825",
+    "left": "f42652decbd2ea01941594b02de32b4ebc611516",
+    "right": "91f776d7561ca8a3f524f4978cade30c0b48b03d",
+    "status": "clean",
+    "overlaps": [],
+    "findings": {
+      "base": [],
+      "left": [],
+      "right": [],
+      "combined": []
+    }
+  },
+  "roslyn": {
+    "base": "a00c2f1360759d2a75ce31066d33a262931eb825",
+    "left": "f42652decbd2ea01941594b02de32b4ebc611516",
+    "right": "91f776d7561ca8a3f524f4978cade30c0b48b03d",
+    "status": "interaction",
+    "overlaps": [],
+    "findings": {
+      "base": [],
+      "left": [],
+      "right": [],
+      "combined": [
+        {
+          "rule": "astra.binding_shift",
+          "path": "Checkout.cs",
+          "line": 10,
+          "start": 183,
+          "end": 200,
+          "previous": {
+            "right": "M:Ledger.Fee(System.Int64)~System.Int64"
+          },
+          "target": "M:Ledger.Fee(System.Int32)~System.Int64",
+          "message": "调用源码相同，合并后绑定的本地声明改变。right M:Ledger.Fee(System.Int64)~System.Int64 → M:Ledger.Fee(System.Int32)~System.Int64"
+        }
+      ]
+    },
+    "compiler": {
+      "views": {
+        "base": {
+          "errors": 0,
+          "identifiable": 1,
+          "local": 1,
+          "unbound": 0,
+          "external": 0
+        },
+        "left": {
+          "errors": 0,
+          "identifiable": 1,
+          "local": 1,
+          "unbound": 0,
+          "external": 0
+        },
+        "right": {
+          "errors": 0,
+          "identifiable": 2,
+          "local": 2,
+          "unbound": 0,
+          "external": 0
+        },
+        "combined": {
+          "errors": 0,
+          "identifiable": 2,
+          "local": 2,
+          "unbound": 0,
+          "external": 0
+        }
+      },
+      "compared_sites": 2
+    }
+  },
+  "fees_in_cents": {
+    "right": {
+      "settled": 10,
+      "preview": 10
+    },
+    "combined": {
+      "settled": 10,
+      "preview": 25
+    }
+  }
+}
