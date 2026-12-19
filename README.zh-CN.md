@@ -1,13 +1,19 @@
 # Astra Change
 
 [![Astra 验证](https://github.com/xingguanglang/astra-change/actions/workflows/astra.yml/badge.svg)](https://github.com/xingguanglang/astra-change/actions/workflows/astra.yml)
-**v0.3.0** · Python 3.12+ · [MIT](LICENSE) · [English](README.md)
+**v0.4.0** · Python 3.12+ · [MIT](LICENSE) · [English](README.md)
 
 Astra 是本地运行的 C# 代码分析工具，提供命令行和只读 MCP 服务。改代码前，输入任务和字符预算，找出可复用的方法、调用关系、项目规则和相关测试。改完后，对照 Git 基线检查公开接口和旧测试的变化，安排首批回归测试。
 
 [使用指南](docs/guide.zh-CN.md) · [架构](docs/architecture.zh-CN.md) · [测试报告](docs/test-report.zh-CN.md) · [参与贡献](CONTRIBUTING.md)
 
-**想让多个 AI 同时改代码？** [下载独立版 Astra Team](https://github.com/xingguanglang/astra-change/releases/download/v0.3.0/astra-team.pyz)，或用完整版的 `astra team`。支持任意语言的 Git 仓库。[查看三个工作树、合并预览和只读 MCP 接入教程](docs/team.zh-CN.md)。
+**想让多个 AI 同时改代码？** [下载独立版 Astra Team](https://github.com/xingguanglang/astra-change/releases/download/v0.4.0/astra-team.pyz)，或用完整版的 `astra team`。支持任意语言的 Git 仓库。[查看三个工作树、合并预览和只读 MCP 接入教程](docs/team.zh-CN.md)。
+
+### 三客户端实测
+
+Claude Code、Codex 和 Antigravity 在 Windows 上同时修改了这个项目。同一文件中三个函数的修改成功合并。同一行改成三个不同值时，工具阻止了合并。统一改法后，三个工作树重新同步，历史里仍能找到原来的提案。[查看三轮实测记录和限制](docs/live-trial.zh-CN.md)，或运行 `python tools/replay_clients.py`，离线回放三方的真实改动。
+
+0.4 版新增 `team connect`，为当前工作树生成 MCP 接入配置。给 `team sync --apply --expect` 传入预览返回的完整提交编号，复核期间有人提交了新改动，工具会拒绝应用与预览不同的结果。
 
 ## 从一键领取开始
 

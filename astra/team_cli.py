@@ -1,6 +1,7 @@
 """Explicit local coordination commands. No background daemon or repository publishing."""
 import json
 from pathlib import Path
+import sys
 import time
 
 
@@ -10,12 +11,17 @@ def add_command(sub):
 
 
 def configure(team):
+    team.epilog = (
+        "sync previews committed changes. --apply updates only the local integration branch. "
+        "sync 预览已提交的改动。--apply 只更新本地集成分支。"
+    )
     subcommands = team.add_subparsers(dest="operation", required=True)
     commands = {}
     for name, help_text in (
         ("start", "Create an isolated worktree for each agent / 创建独立工作树"),
         ("note", "Share intent and relative paths / 声明任务和预计修改的路径"),
         ("status", "List changes and overlapping work / 查看改动及重叠"),
+        ("connect", "Print worker-specific MCP settings / 生成当前工作树的只读 MCP 配置"),
         ("watch", "Watch for changes until interrupted / 持续查看重叠改动"),
         ("sync", "Preview committed changes, optionally update the local integration branch / 预览或应用"),
         ("pull", "Fast-forward the clean calling worker / 快进当前工作树"),
@@ -30,8 +36,13 @@ def configure(team):
     commands["start"].add_argument("--dir", type=Path, dest="directory", help="Empty parent outside the repository")
     commands["note"].add_argument("message", help="Single-line task note")
     commands["note"].add_argument("--files", nargs="*", default=[], help="Repository-relative files")
+    commands["connect"].add_argument("client", choices=("codex", "claude", "antigravity"))
     commands["watch"].add_argument("--interval", type=int, default=4, help="Seconds between scans (1–3600)")
     commands["sync"].add_argument("--apply", action="store_true", help="Update the local integration branch only")
+    commands["sync"].add_argument("--expect", metavar="COMMIT",
+                                  help="With --apply, require the full commit ID of the reviewed preview")
+    commands["sync"].add_argument("--require-changes", nargs="+", metavar="WORKER", default=(),
+                                  help="Require a committed file change from each named worker")
     return subcommands
 
 
@@ -51,10 +62,13 @@ def _display(data, as_json):
         if "head" in row:
             print(f"    {row['head'][:12]}  ahead {row['ahead']}  behind {row['behind']}  {_safe(row['note'])}")
             for label in ("files", "dirty", "changed"):
-                if row[label]:
+                if row.get(label):
                     print(f"    {label}  " + ", ".join(_safe(p) for p in row[label]))
     for entry in data.get("overlaps", []):
         print("  OVERLAP / 同时修改  " + _safe(entry["path"]) + "  " + ", ".join(entry["agents"]))
+    dirty_workers = sum(bool(row.get("dirty")) for row in data["workers"].values())
+    print(f"Workers: {len(data['workers'])} | With uncommitted files: {dirty_workers} | "
+          f"Overlapping paths: {len(data.get('overlaps', []))}")
     print(flush=True)
 
 
@@ -65,10 +79,20 @@ def run_team(args):
         result = team.start(repo, session, agents=args.agents, base=args.base, directory=args.directory)
     elif args.operation == "note":
         result = team.note(repo, session, args.message, args.files)
+    elif args.operation == "connect":
+        from .team_connect import connect
+        archive = getattr(globals().get("__loader__"), "archive", None)
+        result = connect(repo, session, args.client, archive=archive)
+        if not args.json:
+            print(_safe(result["instructions"]), file=sys.stderr)
+            config = result["config"]
+            print(config.rstrip() if isinstance(config, str) else json.dumps(config, ensure_ascii=False, indent=2))
+            return 0
     elif args.operation == "pull":
         result = team.pull(repo, session)
     elif args.operation == "sync":
-        result = team.sync(repo, session, publish=args.apply)
+        result = team.sync(repo, session, publish=args.apply, expect=getattr(args, "expect", None),
+                           require_changes=getattr(args, "require_changes", ()))
     elif args.operation == "watch":
         if not 1 <= args.interval <= 3600:
             raise ValueError("Watch interval must be 1–3600 seconds.")
@@ -81,8 +105,10 @@ def run_team(args):
                     previous = data
                 time.sleep(args.interval)
         except KeyboardInterrupt:
+            if not args.json:
+                print("Stopped watching / 已停止监看", file=sys.stderr, flush=True)
             return 0
     else:
         result = team.status(repo, session)
     _display(result, args.json)
-    return int(result.get("status") in ("conflict", "dirty"))
+    return int(result.get("status") in ("conflict", "dirty", "stale", "behind", "incomplete"))

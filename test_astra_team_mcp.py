@@ -66,6 +66,8 @@ class TeamMCPTests(unittest.IsolatedAsyncioTestCase):
         result = await self.call()
         self.status.assert_called_once_with(self.root, "checkout")
         self.assertIn("alpha + beta + gamma", result)
+        self.assertIn("多人已改 1 项", result)
+        self.assertIn("3 人已改", result)
         self.assertIn("src/Fees.cs", result)
         self.assertIn("working on overloads", result)
         self.assertNotIn("落后", result)
@@ -79,6 +81,44 @@ class TeamMCPTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("src/Fees.cs", warning)
         self.assertIn("未显示完", warning)
         self.assertEqual(list(self.root.iterdir()), [])
+
+    async def test_track_edits_per_path_and_count_each_worker_once(self):
+        workers = self.data["workers"]
+        files = ["shared.cs", "only-one.cs", "planned.cs", "committed.cs"]
+        self.data["overlaps"] = [dict(path=p, agents=list(workers)) for p in files]
+        for row in workers.values():
+            row.update(files=files, dirty=[], changed=[], note="shared.cs")
+        workers["alpha"].update(dirty=["shared.cs", "only-one.cs"],
+                                changed=["only-one.cs", "committed.cs"])
+        workers["beta"].update(changed=["shared.cs", "committed.cs"])
+        workers["gamma"].update(dirty=["elsewhere/planned.cs"])
+        result = await self.call()
+        self.assertIn("同文件重叠 4 项 · 多人已改 2 项", result)
+        lines = [line for line in result.splitlines() if line.startswith("重叠 ")]
+        self.assertEqual(lines, [
+            '重叠 "shared.cs" · alpha + beta + gamma · 2 人已改，1 人仅预告',
+            '重叠 "only-one.cs" · alpha + beta + gamma · 1 人已改，2 人仅预告',
+            '重叠 "planned.cs" · alpha + beta + gamma · 3 人仅预告',
+            '重叠 "committed.cs" · alpha + beta + gamma · 2 人已改，1 人仅预告',
+        ])
+        self.assertNotIn("冲突", result)
+
+    async def test_note_only_becomes_real_overlap_without_a_new_session(self):
+        workers = self.data["workers"]
+        for row in workers.values():
+            row.update(dirty=[], note="长"*1000)
+        for count in range(3):
+            if count:
+                workers[("alpha", "beta")[count-1]]["dirty"] = ["src/Fees.cs"]
+            text = await self.call(budget=256)
+            self.assertLessEqual(len(text), 256)
+            self.assertIn(f"多人已改 {int(count >= 2)} 项", text)
+            self.assertIn(f"{3-count} 人仅预告", text)
+            self.assertNotIn("/hidden/", text)
+        self.data["overlaps"] = []
+        empty = await self.call()
+        self.assertIn("同文件重叠 0 项", empty)
+        self.assertNotIn("多人已改", empty)
 
     async def test_untrusted_fields_cannot_embed_new_status_lines_or_absolute_paths(self):
         private = "Q:" + "\\private\\worktree"

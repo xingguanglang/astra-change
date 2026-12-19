@@ -26,6 +26,7 @@ def source_digest():
         names.update(p for p in (ROOT / folder).rglob("*")
                      if p.suffix in {".py", ".cs", ".toml", ".ps1"} and p.is_file())
     names.update(ROOT / name for name in ("pyproject.toml", "retrieval.py", "skeleton.py", "demo.py"))
+    names.update(ROOT / name for name in ("docs/live-trial.json", "docs/fixtures/team_cli_v030.txt"))
     h = sha256()
     for file in sorted(names, key=lambda p: p.relative_to(ROOT).as_posix()):
         h.update(file.relative_to(ROOT).as_posix().encode() + b"\0")

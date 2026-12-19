@@ -24,6 +24,7 @@ FILES = (
     "astra/storage.py",
     "astra/team.py",
     "astra/team_cli.py",
+    "astra/team_connect.py",
     "astra/team_entry.py",
     "astra/team_mcp.py",
     "astra/team_merge.py",

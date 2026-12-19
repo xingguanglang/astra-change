@@ -11,7 +11,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
 ROOT = Path(__file__).absolute().parents[1]
-DEFAULT = ROOT / "dist" / "astra-0.3.0.zip"
+DEFAULT = ROOT / "dist" / "astra-0.4.0.zip"
 
 # Deliberately enumerate each member. No glob or Git tracking rule can include
 # a new private experiment, cache file or unrelated report in the release.
@@ -19,7 +19,7 @@ MODULES = (
     "__init__", "__main__", "cli", "compiler", "conventions", "csharp", "demo_page",
     "graph", "index", "mcp_server", "pair", "pair_page", "planner", "policy",
     "prioritize", "report", "timings", "observed", "sarif", "coverlet", "doctor",
-    "team", "team_merge", "team_cli", "team_entry", "team_mcp", "storage",
+    "team", "team_merge", "team_cli", "team_connect", "team_entry", "team_mcp", "storage",
 )
 TESTS = (
     "test_astra", "test_astra_compiler", "test_astra_conventions", "test_astra_csharp", "test_astra_demo_page",
@@ -29,7 +29,7 @@ TESTS = (
     "test_astra_observed", "test_astra_pipeline", "test_astra_sarif", "test_astra_coverlet",
     "test_astra_memory", "test_astra_extensions", "test_astra_doctor", "test_astra_release",
     "test_astra_team", "test_astra_team_merge", "test_astra_team_mcp", "test_astra_team_demo",
-    "test_astra_team_plugin", "test_astra_team_zip",
+    "test_astra_team_plugin", "test_astra_team_zip", "test_astra_team_connect",
 )
 EXAMPLE = (
     "astra.toml", "run-tests.ps1", "Api/RewardController.cs",
@@ -46,6 +46,8 @@ FILES = (
     "docs/test-report.md", "docs/test-report.zh-CN.md", "docs/verification.json",
     "tools/run_checks.py", "tools/package_team.py",
     "docs/team.md", "docs/team.zh-CN.md", "docs/team-demo.json", "tools/demo_team.py",
+    "docs/live-trial.md", "docs/live-trial.zh-CN.md", "docs/live-trial.json",
+    "tools/replay_clients.py", "test_astra_live_replay.py", "docs/fixtures/team_cli_v030.txt",
     ".github/workflows/astra.yml", ".gitignore", "demo.py", "pyproject.toml",
     "retrieval.py", "skeleton.py", "tools/package_astra.py", "tools/verify_release.py",
     "benchmarks/public_replay.py", "benchmarks/README.md", "benchmarks/summary.json",

@@ -1,4 +1,4 @@
-# Astra v0.3.0 user guide
+# Astra v0.4.0 user guide
 
 [Project overview](../README.md) · [中文指南](guide.zh-CN.md) · [Architecture](architecture.md) · [Test report](test-report.md)
 

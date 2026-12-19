@@ -133,7 +133,7 @@ def _markers(local, tree, paths, left, right):
 
 
 def integrate(repo: Path, session: str, base: str, tips: dict[str, str], *,
-              publish: bool = False) -> dict:
+              publish: bool = False, expect: str | None = None, basis: str | None = None) -> dict:
     """Build an ordered chain of two-parent commits. Only publication changes refs."""
     if (not isinstance(tips, dict) or not tips or "integration" in tips
             or any(not isinstance(n, str) or not re.fullmatch("[a-z][a-z0-9-]{0,30}", n)
@@ -145,10 +145,18 @@ def integrate(repo: Path, session: str, base: str, tips: dict[str, str], *,
     if not width or any(not isinstance(sha, str) or not re.fullmatch(f"[0-9a-f]{{{width}}}", sha)
                         for sha in (base, *tips.values())):
         raise ValueError("需要完整的 Git 提交编号。")
+    if expect is not None:
+        if not publish:
+            raise ValueError("--expect requires --apply.")
+        if not isinstance(expect, str) or not re.fullmatch(f"[0-9a-fA-F]{{{width}}}", expect):
+            raise ValueError("--expect requires the full preview commit ID.")
+        expect = expect.lower()
     prefix = f"refs/heads/astra/{session}/"
     branch = prefix + "integration"
     workers = {prefix + agent: sha for agent, sha in tips.items()}
     previous = _previous(repo, branch, workers)
+    if basis is not None and basis != previous:
+        raise ValueError("Integration moved during the status check. Refresh and preview again.")
     result = dict(status="unchanged", previous=previous, commit=previous,
                   conflicts=[], conflict_markers=[], agent=None)
 
@@ -187,6 +195,10 @@ def integrate(repo: Path, session: str, base: str, tips: dict[str, str], *,
             current = local("commit-tree", tree.decode(), "-p", current, "-p", tip,
                             "-m", f"Astra {session}: integrate {agent}",
                             _timestamp=max(map(int, times)) + 1).stdout.decode().strip()
+    # Pin the result across two CLI invocations. _publish separately guards
+    # changes to any ref between this computation and the Git transaction.
+    if expect is not None and current != expect:
+        return dict(result, status="stale", commit=None, expected=expect, actual=current)
     if current == previous:
         return result
     if publish:

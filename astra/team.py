@@ -189,15 +189,26 @@ def status(repo: Path, session: str):
     return dict(state, integration_head=head, overlaps=overlaps)
 
 
-def sync(repo: Path, session: str, *, publish=False):
+def sync(repo: Path, session: str, *, publish=False, expect: str | None = None, require_changes=()):
+    if expect is not None and not publish:
+        raise ValueError("--expect requires --apply.")
     state = status(repo, session)
     rows = state["workers"]
+    if not isinstance(require_changes, (list, tuple)) or not all(
+            isinstance(agent, str) and agent in rows for agent in require_changes):
+        raise ValueError("--require-changes must name registered workers.")
     dirty = {a: row["dirty"] for a, row in rows.items() if row["dirty"]}
     if dirty:
         return dict(status="dirty", dirty=dirty, commit=None, conflicts=[],
                     previous=state["integration_head"])
+    # Notes, empty commits and a successful process exit are not file changes.
+    missing = sorted({agent for agent in require_changes if not rows[agent]["changed"]})
+    if missing:
+        return dict(status="incomplete", missing=missing, commit=None, conflicts=[],
+                    previous=state["integration_head"])
     tips = {a: row["head"] for a, row in rows.items()}
-    return integrate(Path(repo).resolve(), session, state["base"], tips, publish=publish)
+    return integrate(Path(repo).resolve(), session, state["base"], tips, publish=publish,
+                     expect=expect, basis=state["integration_head"])
 
 
 def pull(worktree: Path, session: str):
@@ -206,6 +217,15 @@ def pull(worktree: Path, session: str):
     agent = _caller(root, state)
     if _dirty(root):
         raise ValueError("Commit or set aside current edits before pulling the integrated version.")
-    target = _value(root, "rev-parse", "--verify", "refs/heads/" + state["integration"])
+    ref = "refs/heads/" + state["integration"]
+    target = _value(root, "rev-parse", "--verify", ref)
     git(root, "merge", "--no-edit", "--ff-only", target)
-    return dict(agent=agent, head=_value(root, "rev-parse", "HEAD"), integration_head=target)
+    # Another writer can publish during the fast-forward. Report the new tip
+    # without automatically pulling more code into the caller's working tree.
+    head = _value(root, "rev-parse", "HEAD")
+    latest = _value(root, "rev-parse", "--verify", ref)
+    behind = 0 if head == latest else int(_value(root, "rev-list", "--count", head + ".." + latest))
+    result = dict(agent=agent, head=head, integration_head=latest, behind=behind)
+    if behind:
+        result.update(status="behind", target=target)
+    return result

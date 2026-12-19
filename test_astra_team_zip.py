@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tomllib
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -32,7 +33,8 @@ class TeamZipTests(unittest.TestCase):
         self.isolated(package_team.ROOT / "tools/package_team.py", "--out", self.app)
         self.assertEqual(first, self.app.read_bytes())
         members = {"LICENSE", "astra/__init__.py", "astra/team.py", "astra/team_cli.py",
-                   "astra/team_merge.py", "astra/team_mcp.py", "astra/team_entry.py", "astra/storage.py"}
+                   "astra/team_merge.py", "astra/team_mcp.py", "astra/team_entry.py", "astra/storage.py",
+                   "astra/team_connect.py"}
         with ZipFile(self.app) as archive:
             self.assertEqual(archive.namelist(), sorted(members | {"__main__.py"}))
             for name in members:
@@ -49,6 +51,13 @@ class TeamZipTests(unittest.TestCase):
         git(repo, "commit", "--quiet", "--allow-empty", "-m", "baseline")
         state = json.loads(self.isolated(self.app, "start", repo, "demo", "--dir", work, "--json"))
         self.assertEqual(set(state["workers"]), {"claude", "codex", "antigravity"})
+        settings = tomllib.loads(self.isolated(self.app, "connect", work / "codex", "demo", "codex").decode())
+        server = settings["mcp_servers"]["astra_live"]
+        self.assertEqual(server["args"], ["-I", str(self.app.resolve()), "serve", str((work/"codex").resolve()), "demo"])
+        self.assertEqual(server["enabled_tools"], ["team_status"])
+        wrapper = json.loads(self.isolated(self.app, "connect", work/"claude", "demo", "claude", "--json"))
+        self.assertEqual(wrapper["worker"], "claude")
+        self.assertEqual(wrapper["config"]["mcpServers"]["astra_live"]["args"][1], str(self.app.resolve()))
         note = json.loads(self.isolated(self.app, "note", work / "codex", "demo", "Review fees",
                                         "--files", "Pricing.cs", "--json"))
         self.assertEqual(note["agent"], "codex")

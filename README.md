@@ -1,13 +1,19 @@
 # Astra Change
 
 [![Astra verification](https://github.com/xingguanglang/astra-change/actions/workflows/astra.yml/badge.svg)](https://github.com/xingguanglang/astra-change/actions/workflows/astra.yml)
-**v0.3.0** · Python 3.12+ · [MIT](LICENSE) · [简体中文](README.zh-CN.md)
+**v0.4.0** · Python 3.12+ · [MIT](LICENSE) · [简体中文](README.zh-CN.md)
 
 Astra is a local CLI and read-only MCP server for reviewing C# changes. Give it a task and a character budget to find relevant methods, callers, project rules and tests. After editing, compare the working tree with a Git commit to see which contracts changed and which tests to run first.
 
 [User guide](docs/guide.md) · [Architecture](docs/architecture.md) · [Test report](docs/test-report.md) · [Contributing](CONTRIBUTING.md)
 
-**Running multiple coding agents?** [Download Astra Team](https://github.com/xingguanglang/astra-change/releases/download/v0.3.0/astra-team.pyz) for any Git repository or use the built-in `astra team` command. [Start three worktrees, preview a merge and connect a read-only MCP client](docs/team.md).
+**Running multiple coding agents?** [Download Astra Team](https://github.com/xingguanglang/astra-change/releases/download/v0.4.0/astra-team.pyz) for any Git repository or use the built-in `astra team` command. [Start three worktrees, preview a merge and connect a read-only MCP client](docs/team.md).
+
+### Live trial with three clients
+
+Claude Code, Codex and Antigravity edited this project in parallel on Windows. Three changes to different functions landed together. Three different values for the same line stopped integration. After the clients agreed on a value, all three worktrees caught up without losing the original proposals. [Read the measurements and limits](docs/live-trial.md) or run `python tools/replay_clients.py` to replay the recorded diffs offline.
+
+Version 0.4 adds `team connect` to print a worktree-specific MCP configuration. Use `team sync --apply --expect` with the full preview commit to refuse a different result if a teammate commits while you review.
 
 ## Try the rewards example
 

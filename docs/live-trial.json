@@ -1,0 +1,366 @@
+{
+  "project": "xingguanglang/astra-change",
+  "revision": "46b232d8d556dcf870811f5f5b79594234112e77",
+  "release": "v0.3.0",
+  "artifact_sha256": "cfad62c9cdf85e84a97ea6cc35f98041de181dbb2740121aaa38f65ea9a8ad7d",
+  "target": "astra/team_cli.py",
+  "cli_versions": {
+    "codex": "0.179.0-alpha.5.1",
+    "claude": "2.1.332",
+    "agy": "1.5.25"
+  },
+  "note": "Three local CLI processes per round. Each CLI performed its assigned edit on disk. The coordinator provided task notes, validated the changes, recorded commits and ran sync and pull. Agent logs, IDs, config and absolute paths excluded.",
+  "pilot": "Initial run: Codex reported exit 0 with no file change. A malformed invocation then exited 2. The workspace-write approval profile and supplying the input file worked. The pilot is excluded from the three fresh rounds below.",
+  "rounds": [
+    {
+      "round": "clean",
+      "start_spread_ms": 2,
+      "concurrent_interval_seconds": 16.626,
+      "overlap_paths": [
+        {
+          "path": "astra/team_cli.py",
+          "agents": [
+            "antigravity",
+            "claude",
+            "codex"
+          ]
+        }
+      ],
+      "dirty_apply": "dirty",
+      "preview": "ready",
+      "apply": "merged",
+      "conflicts": [],
+      "conflict_markers": [],
+      "original_untouched": true,
+      "integration_before": "46b232d8d556dcf870811f5f5b79594234112e77",
+      "integration_after": "773c7be9b9fbf05932aec2a9c747f928c234a833",
+      "agents": [
+        {
+          "client": "codex",
+          "exit": 0,
+          "mcp_team_status_replies": 1,
+          "mcp_reply_seconds": 9.232,
+          "first_write_observed_seconds": 19.131,
+          "exit_seconds": 23.671,
+          "parent": "46b232d8d556dcf870811f5f5b79594234112e77",
+          "coordinator_commit": "822ca783de6c9c823a55dff4a73a8bad984570e8",
+          "file_sha256": "9384a385c0e509103bed140c8bab3eddd8ec85431853b0ec5800f4891a045973",
+          "diff": [
+            "diff --git a/astra/team_cli.py b/astra/team_cli.py",
+            "index a5badcb..1ada95f 100644",
+            "--- a/astra/team_cli.py",
+            "+++ b/astra/team_cli.py",
+            "@@ -51,10 +51,12 @@ def _display(data, as_json):",
+            "         if \"head\" in row:",
+            "             print(f\"    {row['head'][:12]}  ahead {row['ahead']}  behind {row['behind']}  {_safe(row['note'])}\")",
+            "             for label in (\"files\", \"dirty\", \"changed\"):",
+            "-                if row[label]:",
+            "+                if row.get(label):",
+            "                     print(f\"    {label}  \" + \", \".join(_safe(p) for p in row[label]))",
+            "     for entry in data.get(\"overlaps\", []):",
+            "         print(\"  OVERLAP / 同时修改  \" + _safe(entry[\"path\"]) + \"  \" + \", \".join(entry[\"agents\"]))",
+            "+    dirty_workers = sum(bool(row.get(\"dirty\")) for row in data[\"workers\"].values())",
+            "+    print(f\"Workers: {len(data['workers'])} | With uncommitted files: {dirty_workers} | Overlapping paths: {len(data.get('overlaps', []))}\")",
+            "     print(flush=True)"
+          ]
+        },
+        {
+          "client": "claude",
+          "exit": 0,
+          "mcp_team_status_replies": 1,
+          "mcp_reply_seconds": 9.88,
+          "first_write_observed_seconds": 13.593,
+          "exit_seconds": 16.628,
+          "parent": "46b232d8d556dcf870811f5f5b79594234112e77",
+          "coordinator_commit": "0ff813daa4730102a1fdf7dd1279b38b53e4dc1f",
+          "file_sha256": "8b59686ad44115bc27d5a978b414eecd091d853aa5a747cbfbcd11d41d1fc5be",
+          "diff": [
+            "diff --git a/astra/team_cli.py b/astra/team_cli.py",
+            "index a5badcb..2ec768c 100644",
+            "--- a/astra/team_cli.py",
+            "+++ b/astra/team_cli.py",
+            "@@ -10,6 +10,10 @@ def add_command(sub):",
+            " ",
+            " ",
+            " def configure(team):",
+            "+    team.epilog = (",
+            "+        \"sync previews commits; --apply updates only the local integration branch. \"",
+            "+        \"sync 仅预览提交；--apply 只更新本地集成分支。\"",
+            "+    )",
+            "     subcommands = team.add_subparsers(dest=\"operation\", required=True)",
+            "     commands = {}",
+            "     for name, help_text in ("
+          ]
+        },
+        {
+          "client": "antigravity",
+          "exit": 0,
+          "mcp_team_status_replies": 1,
+          "mcp_reply_seconds": 22.312,
+          "first_write_observed_seconds": 42.43,
+          "exit_seconds": 54.567,
+          "parent": "46b232d8d556dcf870811f5f5b79594234112e77",
+          "coordinator_commit": "a34af5d636a9ec6a900315e9b713b89a578b0d1d",
+          "file_sha256": "4d663a1e69897ace941b0765143125ac5902ee055886553376545d35c060c003",
+          "diff": [
+            "diff --git a/astra/team_cli.py b/astra/team_cli.py",
+            "index a5badcb..bc37c9b 100644",
+            "--- a/astra/team_cli.py",
+            "+++ b/astra/team_cli.py",
+            "@@ -81,6 +81,9 @@ def run_team(args):",
+            "                     previous = data",
+            "                 time.sleep(args.interval)",
+            "         except KeyboardInterrupt:",
+            "+            if not args.json:",
+            "+                import sys",
+            "+                print(\"Stopped watching / 已停止监控\", file=sys.stderr, flush=True)",
+            "             return 0",
+            "     else:",
+            "         result = team.status(repo, session)"
+          ]
+        }
+      ],
+      "all_fast_forwarded": true,
+      "sync_idempotent": true,
+      "validation": {
+        "platform": "Windows",
+        "python": "3.12.4",
+        "duration_seconds": 144.638,
+        "tests_run": 179,
+        "passed": 179,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "source_digest": "3ce43b5bcbaef2350ff035df5debea2c500347970084cfd176359fccf11c138f"
+      }
+    },
+    {
+      "round": "clash",
+      "start_spread_ms": 0,
+      "concurrent_interval_seconds": 14.809,
+      "overlap_paths": [
+        {
+          "path": "astra/team_cli.py",
+          "agents": [
+            "antigravity",
+            "claude",
+            "codex"
+          ]
+        }
+      ],
+      "dirty_apply": "dirty",
+      "preview": "conflict",
+      "apply": "conflict",
+      "conflicts": [
+        "astra/team_cli.py"
+      ],
+      "conflict_markers": [
+        {
+          "path": "astra/team_cli.py",
+          "lines": [
+            37,
+            39,
+            41
+          ]
+        }
+      ],
+      "original_untouched": true,
+      "integration_before": "773c7be9b9fbf05932aec2a9c747f928c234a833",
+      "integration_after": "773c7be9b9fbf05932aec2a9c747f928c234a833",
+      "agents": [
+        {
+          "client": "codex",
+          "exit": 0,
+          "mcp_team_status_replies": 1,
+          "mcp_reply_seconds": 9.635,
+          "first_write_observed_seconds": 16.669,
+          "exit_seconds": 19.908,
+          "parent": "773c7be9b9fbf05932aec2a9c747f928c234a833",
+          "coordinator_commit": "90afab9723ef7df7997e67d9e0cd3f3982b5a265",
+          "file_sha256": "6459b247270a0932db36fd64c4a927865d27c08e85e633b332982eadf10bf7a0",
+          "diff": [
+            "diff --git a/astra/team_cli.py b/astra/team_cli.py",
+            "index 7fa7459..9ec4edd 100644",
+            "--- a/astra/team_cli.py",
+            "+++ b/astra/team_cli.py",
+            "@@ -34,7 +34,7 @@ def configure(team):",
+            "     commands[\"start\"].add_argument(\"--dir\", type=Path, dest=\"directory\", help=\"Empty parent outside the repository\")",
+            "     commands[\"note\"].add_argument(\"message\", help=\"Single-line task note\")",
+            "     commands[\"note\"].add_argument(\"--files\", nargs=\"*\", default=[], help=\"Repository-relative files\")",
+            "-    commands[\"watch\"].add_argument(\"--interval\", type=int, default=4, help=\"Seconds between scans (1–3600)\")",
+            "+    commands[\"watch\"].add_argument(\"--interval\", type=int, default=2, help=\"Seconds between scans (1–3600)\")",
+            "     commands[\"sync\"].add_argument(\"--apply\", action=\"store_true\", help=\"Update the local integration branch only\")",
+            "     return subcommands"
+          ]
+        },
+        {
+          "client": "claude",
+          "exit": 0,
+          "mcp_team_status_replies": 1,
+          "mcp_reply_seconds": 9.879,
+          "first_write_observed_seconds": 12.29,
+          "exit_seconds": 14.809,
+          "parent": "773c7be9b9fbf05932aec2a9c747f928c234a833",
+          "coordinator_commit": "0a219a5e1691b7a2221835d3d1615d2b893d3883",
+          "file_sha256": "e937fa90333d87525e0799c8cc16cc2c77c5a37481e1a950ae8d5cc0e7051dcb",
+          "diff": [
+            "diff --git a/astra/team_cli.py b/astra/team_cli.py",
+            "index 7fa7459..c08017f 100644",
+            "--- a/astra/team_cli.py",
+            "+++ b/astra/team_cli.py",
+            "@@ -34,7 +34,7 @@ def configure(team):",
+            "     commands[\"start\"].add_argument(\"--dir\", type=Path, dest=\"directory\", help=\"Empty parent outside the repository\")",
+            "     commands[\"note\"].add_argument(\"message\", help=\"Single-line task note\")",
+            "     commands[\"note\"].add_argument(\"--files\", nargs=\"*\", default=[], help=\"Repository-relative files\")",
+            "-    commands[\"watch\"].add_argument(\"--interval\", type=int, default=4, help=\"Seconds between scans (1–3600)\")",
+            "+    commands[\"watch\"].add_argument(\"--interval\", type=int, default=5, help=\"Seconds between scans (1–3600)\")",
+            "     commands[\"sync\"].add_argument(\"--apply\", action=\"store_true\", help=\"Update the local integration branch only\")",
+            "     return subcommands"
+          ]
+        },
+        {
+          "client": "antigravity",
+          "exit": 0,
+          "mcp_team_status_replies": 1,
+          "mcp_reply_seconds": 20.9,
+          "first_write_observed_seconds": 27.378,
+          "exit_seconds": 39.447,
+          "parent": "773c7be9b9fbf05932aec2a9c747f928c234a833",
+          "coordinator_commit": "890657655233cc557618862c8f2c5bbdc647506f",
+          "file_sha256": "91cc136d82cacc5bc4d9049bac7f1ebc848f436c1d5eafc5f7440c24761eabb4",
+          "diff": [
+            "diff --git a/astra/team_cli.py b/astra/team_cli.py",
+            "index 7fa7459..f996c8f 100644",
+            "--- a/astra/team_cli.py",
+            "+++ b/astra/team_cli.py",
+            "@@ -34,7 +34,7 @@ def configure(team):",
+            "     commands[\"start\"].add_argument(\"--dir\", type=Path, dest=\"directory\", help=\"Empty parent outside the repository\")",
+            "     commands[\"note\"].add_argument(\"message\", help=\"Single-line task note\")",
+            "     commands[\"note\"].add_argument(\"--files\", nargs=\"*\", default=[], help=\"Repository-relative files\")",
+            "-    commands[\"watch\"].add_argument(\"--interval\", type=int, default=4, help=\"Seconds between scans (1–3600)\")",
+            "+    commands[\"watch\"].add_argument(\"--interval\", type=int, default=10, help=\"Seconds between scans (1–3600)\")",
+            "     commands[\"sync\"].add_argument(\"--apply\", action=\"store_true\", help=\"Update the local integration branch only\")",
+            "     return subcommands"
+          ]
+        }
+      ],
+      "all_proposals_preserved": true,
+      "previous_integration_preserved": true
+    },
+    {
+      "round": "repair",
+      "start_spread_ms": 0,
+      "concurrent_interval_seconds": 15.417,
+      "overlap_paths": [
+        {
+          "path": "astra/team_cli.py",
+          "agents": [
+            "antigravity",
+            "claude",
+            "codex"
+          ]
+        }
+      ],
+      "dirty_apply": "dirty",
+      "preview": "ready",
+      "apply": "merged",
+      "conflicts": [],
+      "conflict_markers": [],
+      "original_untouched": true,
+      "integration_before": "773c7be9b9fbf05932aec2a9c747f928c234a833",
+      "integration_after": "e17f5460180169a3ae0a80f5d2ddb53d651d5971",
+      "agents": [
+        {
+          "client": "codex",
+          "exit": 0,
+          "mcp_team_status_replies": 1,
+          "mcp_reply_seconds": 9.763,
+          "first_write_observed_seconds": 17.376,
+          "exit_seconds": 20.574,
+          "parent": "90afab9723ef7df7997e67d9e0cd3f3982b5a265",
+          "coordinator_commit": "6853460e3f8fac43d9266ce88aadbca81035decf",
+          "file_sha256": "f95e2b9ac3d986e83c348def4f41dae5838d661ad98201199adf1a659039e61d",
+          "diff": [
+            "diff --git a/astra/team_cli.py b/astra/team_cli.py",
+            "index 9ec4edd..2297475 100644",
+            "--- a/astra/team_cli.py",
+            "+++ b/astra/team_cli.py",
+            "@@ -34,7 +34,7 @@ def configure(team):",
+            "     commands[\"start\"].add_argument(\"--dir\", type=Path, dest=\"directory\", help=\"Empty parent outside the repository\")",
+            "     commands[\"note\"].add_argument(\"message\", help=\"Single-line task note\")",
+            "     commands[\"note\"].add_argument(\"--files\", nargs=\"*\", default=[], help=\"Repository-relative files\")",
+            "-    commands[\"watch\"].add_argument(\"--interval\", type=int, default=2, help=\"Seconds between scans (1–3600)\")",
+            "+    commands[\"watch\"].add_argument(\"--interval\", type=int, default=3, help=\"Seconds between scans (1–3600)\")",
+            "     commands[\"sync\"].add_argument(\"--apply\", action=\"store_true\", help=\"Update the local integration branch only\")",
+            "     return subcommands"
+          ]
+        },
+        {
+          "client": "claude",
+          "exit": 0,
+          "mcp_team_status_replies": 1,
+          "mcp_reply_seconds": 9.998,
+          "first_write_observed_seconds": 12.839,
+          "exit_seconds": 15.417,
+          "parent": "0a219a5e1691b7a2221835d3d1615d2b893d3883",
+          "coordinator_commit": "b50e70b7368c9d3ca0e9180bdfe03cbe2fd9c95a",
+          "file_sha256": "f95e2b9ac3d986e83c348def4f41dae5838d661ad98201199adf1a659039e61d",
+          "diff": [
+            "diff --git a/astra/team_cli.py b/astra/team_cli.py",
+            "index c08017f..2297475 100644",
+            "--- a/astra/team_cli.py",
+            "+++ b/astra/team_cli.py",
+            "@@ -34,7 +34,7 @@ def configure(team):",
+            "     commands[\"start\"].add_argument(\"--dir\", type=Path, dest=\"directory\", help=\"Empty parent outside the repository\")",
+            "     commands[\"note\"].add_argument(\"message\", help=\"Single-line task note\")",
+            "     commands[\"note\"].add_argument(\"--files\", nargs=\"*\", default=[], help=\"Repository-relative files\")",
+            "-    commands[\"watch\"].add_argument(\"--interval\", type=int, default=5, help=\"Seconds between scans (1–3600)\")",
+            "+    commands[\"watch\"].add_argument(\"--interval\", type=int, default=3, help=\"Seconds between scans (1–3600)\")",
+            "     commands[\"sync\"].add_argument(\"--apply\", action=\"store_true\", help=\"Update the local integration branch only\")",
+            "     return subcommands"
+          ]
+        },
+        {
+          "client": "antigravity",
+          "exit": 0,
+          "mcp_team_status_replies": 1,
+          "mcp_reply_seconds": 29.884,
+          "first_write_observed_seconds": 36.734,
+          "exit_seconds": 43.871,
+          "parent": "890657655233cc557618862c8f2c5bbdc647506f",
+          "coordinator_commit": "78feacf0dbcd5658f96aea5e91b5633cc4a6406a",
+          "file_sha256": "f95e2b9ac3d986e83c348def4f41dae5838d661ad98201199adf1a659039e61d",
+          "diff": [
+            "diff --git a/astra/team_cli.py b/astra/team_cli.py",
+            "index f996c8f..2297475 100644",
+            "--- a/astra/team_cli.py",
+            "+++ b/astra/team_cli.py",
+            "@@ -34,7 +34,7 @@ def configure(team):",
+            "     commands[\"start\"].add_argument(\"--dir\", type=Path, dest=\"directory\", help=\"Empty parent outside the repository\")",
+            "     commands[\"note\"].add_argument(\"message\", help=\"Single-line task note\")",
+            "     commands[\"note\"].add_argument(\"--files\", nargs=\"*\", default=[], help=\"Repository-relative files\")",
+            "-    commands[\"watch\"].add_argument(\"--interval\", type=int, default=10, help=\"Seconds between scans (1–3600)\")",
+            "+    commands[\"watch\"].add_argument(\"--interval\", type=int, default=3, help=\"Seconds between scans (1–3600)\")",
+            "     commands[\"sync\"].add_argument(\"--apply\", action=\"store_true\", help=\"Update the local integration branch only\")",
+            "     return subcommands"
+          ]
+        }
+      ],
+      "all_fast_forwarded": true,
+      "sync_idempotent": true,
+      "all_proposals_reachable": true,
+      "consensus_seconds": 3,
+      "validation": {
+        "platform": "Windows",
+        "python": "3.12.4",
+        "duration_seconds": 136.429,
+        "tests_run": 179,
+        "passed": 179,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "source_digest": "111ffb4a91fa5b0c78d1a4043003fdaf971190ef4a6ee6b3553ed2401205a82b"
+      }
+    }
+  ]
+}

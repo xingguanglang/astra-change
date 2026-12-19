@@ -1,12 +1,16 @@
-# Astra Change v0.3.0 test report
+# Astra Change v0.4.0 test report
 
 [简体中文](test-report.zh-CN.md) · [Test counts by module](verification.json) · [CI runs](https://github.com/xingguanglang/astra-change/actions/workflows/astra.yml)
 
 ## Release checks
 
-**179 of 179 tests passed** on Windows with Python 3.12.4 in 85.112 seconds. There were no failures, errors or skips. The suite also runs the standalone team archive with site packages disabled and connects to a status-only MCP server over stdio.
+**193 of 193 tests passed** on Windows with Python 3.12.4 in 392.429 seconds. There were no failures, errors or skips. The suite also runs the standalone team archive with site packages disabled and connects to a status-only MCP server over stdio.
 
 The Windows release run covers the CLI, a live MCP stdio connection, Git operations in disposable repositories, the bundled Roslyn helper, evidence import and report generation. [The machine record](verification.json) gives the UTC start time, Python version, elapsed time, source fingerprint and exact pass counts. CI creates a fresh record per operating system. Optional compiler tests can be skipped when the toolchain is absent.
+
+## Live client trial on v0.3.0
+
+[Three concurrent CLI clients](live-trial.md) edited this project in three rounds. All nine measured calls read the session via MCP and changed the target file. The clean merge and the recovered version each passed the 179 tests present in that revision. The version 0.4 suite can replay these diffs offline. Offline replays do not invoke the model clients.
 
 ## Can three clients edit one file?
 

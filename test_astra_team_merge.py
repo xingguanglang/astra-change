@@ -123,6 +123,24 @@ class IntegrationTests(unittest.TestCase):
             self.integrate(True)
         self.assertEqual(git(checkout, "rev-parse", "HEAD").decode().strip(), self.base)
 
+    def test_expected_commit_is_full_and_still_checked_on_unchanged_publish(self):
+        self.worker("codex", {FILE: b"updated\n"})
+        preview = self.integrate()["commit"]
+        for invalid in (preview[:8], "HEAD", "", False, "x" * len(preview)):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "--expect"):
+                integrate(self.repo, "demo", self.base, self.tips, publish=True, expect=invalid)
+        with self.assertRaisesRegex(ValueError, "--apply"):
+            integrate(self.repo, "demo", self.base, self.tips, expect=preview)
+        self.assertEqual(self.git("rev-parse", BRANCH).decode().strip(), self.base)
+        result = integrate(self.repo, "demo", self.base, self.tips, publish=True, expect=preview.upper())
+        self.assertEqual(result["commit"], preview)
+        repeat = integrate(self.repo, "demo", self.base, self.tips, publish=True, expect=preview)
+        self.assertEqual(repeat["status"], "unchanged")
+        stale = integrate(self.repo, "demo", self.base, self.tips, publish=True, expect=self.base)
+        self.assertEqual(stale["status"], "stale")
+        self.assertEqual(stale["actual"], preview)
+        self.assertEqual(self.git("rev-parse", BRANCH).decode().strip(), preview)
+
     def test_transaction_refuses_worker_or_integration_race(self):
         tip = self.worker("codex", {FILE: b"new\n"})
         self.git("update-ref", PREFIX + "idle", self.base)
